@@ -13,10 +13,13 @@ This file tells Claude (or any AI assistant) who Sachin is, what the goal is, ho
 - **Never overwrite Sachin's existing notes without asking.** Add new notes instead, and link them.
 
 ## 2. Who Sachin Is
-- ~6.7 years experience: **TCS (3.2 y) → Ramp Infotech (1.8 y) → Merck (~1.7 y, pharma, current)**.
+- ~6.5 years paid experience (from resume, 2026-12-11): **TCS Senior System Engineer (Jun 2019–Sep 2022)** → iNeuron Data Analyst course (2022–23 gap year) → **Data Analyst, Briller Soft Tech (Sep 2023–Jul 2025)** (Sachin also mentioned "Ramp Infotech": confirm) → **Digital Expert-2, Merck / Sigma Aldrich, Bengaluru (Jun 2025–now)**. B.Tech CS, Graphic Era Hill University (2015–19).
+- Profile today = data analytics + Power Platform/Power BI + Python automation (OCR 6 h → 3 min). **Key AI asset: contributed to ARIS AI Retrieval System (RAG chat, Qdrant) at Merck** → expand as main interview story. Has Azure Fabric exposure.
+- Gap to target = positioning, metrics, Python/backend engineering depth, shipped AI projects. Baseline: `AI Engineering Journey/07 Career/Current Resume Baseline (2026-12-11).md`.
+- Realistic routes: direct Senior AI Engineer at 50+ (harder) or two hops (AI Engineer ~35–50 LPA within ~6 months, then 50–70+). Prepare for route 1.
 - Current CTC ~**18 LPA**. Target: **50–70 LPA** AI/ML role in India (senior band).
 - Open to **big tech or startup**; decides on salary and environment → prepare for both.
-- **No cloud experience yet** → chosen cloud: **AWS** (light from Phase 1, deep in Phase 4).
+- **No cloud engineering experience yet** (only Azure Fabric for BI) → chosen cloud: **AWS** (light from Phase 1, deep in Phase 4).
 - Has learned DSA before (needs revision).
 - Pharma / life-sciences domain = an advantage (public pharma/regulatory data projects only; **never internal Merck data**).
 - Gets confused by model hype (e.g. Nemotron) → use the 3-Layer Rule and 5-Question Filter (see Deep Analysis note §5).
@@ -49,9 +52,20 @@ Built gradually; one capability per phase:
 
 **Rules:** orchestrator + narrow specialist agents; **human approval before anything is sent or published** (no auto-send); respect platform terms (official APIs, no ToS-violating scraping or auto-posting); per-agent observability and evals.
 
+## 6b. Two Flagship Resume Projects (both live MVP by ~Week 13)
+- **A. Pharma Regulatory & Clinical-Trials Copilot (RAG):** public FDA labels, ClinicalTrials.gov, PubMed; citations; hallucination/faithfulness evals; LoRA fine-tuned small open model vs frontier API comparison; AWS deploy. Public data only, never internal Merck data.
+- **B. Jarvis multi-agent career copilot** (section 6). Its Knowledge agent reuses Project A's retrieval library.
+- Each needs: live demo, HLD/LLD docs, metrics (evals, p95 latency, cost), blog + LinkedIn write-up.
+- Plan: `AI Engineering Journey/02 Projects/Flagship Resume Projects (Pharma RAG + Jarvis).md`.
+
 ## 7. Live Dashboard (built in a separate workstream)
 - Web dashboard hosted on **Vercel**, data stored as **Markdown in GitHub**, synced with this Obsidian vault.
 - Tracks daily progress, notes, ideas, portfolio, and a **wins log**. Jarvis agents plug into it later.
+- **Live:** https://ai-learning-hub-neon-alpha.vercel.app (public portfolio at `/portfolio`, diagnostics at `/api/health`).
+- **Repos (private):** app `sachinanm/ai-learning-hub`; data `sachinanm/ai-learning-vault` (this folder is the repo root).
+- **Sync:** `sync.ps1` in this folder, run every 5 min by Task Scheduler task `VaultSync`. The dashboard commits as `dashboard: ...`.
+- **Dashboard writes to:** `00-Dashboard/Study-Ledger.md`, `13-Daily-Logs/`, `00 Inbox/`, `18-Events/`, `19-Discussions/`, `07 Career/Wins-Log.md`, `20-Portfolio/`, `21-Agents/Queue/`. Keep their formats (see the app repo's CLAUDE.md).
+- **Every setup step** (GitHub token, Vercel env vars, fixes, PC sync): [[ADR-001 - Live Dashboard Setup (Vercel + GitHub + Obsidian)]] and `docs/SETUP-LOG.md` in the app repo.
 
 ## 8. Daily Rhythm & Build in Public
 - Daily block: Learn → Build (code + tests + commit) → Practice (DSA or design) → Explain (own words) → Share.
@@ -82,6 +96,23 @@ Built gradually; one capability per phase:
 - Formal Claude certifications (Associate / Developer / Architect) are only for Anthropic Partner Network organizations; revisit if an employer is a partner.
 - SKILL.md ladder: daily-log-reviewer (wk 2) → code-review-mentor (wk 4) → post-drafter (Phase 2, Jarvis Content agent) → jd-matcher (Jarvis Job-search agent).
 
-## 12. Decision Log
+## 11b. Certification Roadmap
+- Note: `AI Engineering Journey/07 Career/Certification Roadmap (2026-12-11).md`.
+- Anthropic Academy badges (wk 1–6, free) → AWS Certified AI Practitioner AIF-C01 (~wk 8–9, ~$100) → **AWS Certified Generative AI Developer – Professional AIP-C01** (~wk 18–21, ~$300, headline cert) → AWS Solutions Architect – Associate SAA-C03 (~wk 22–26, ~$150, general cloud + system design prep). Skip Cloud Practitioner. Optional: AWS ML Engineer Associate MLA-C02, Databricks GenAI Engineer Associate.
+- Paid certs are fine (budget OK); time is the constraint. Remove KPMG virtual internship from resume. Certs never replace shipped projects.
+
+## 12. Model Landscape
+- Note: `AI Engineering Journey/03 Engineering Concepts/Model Landscape - How to Understand Any New AI Model.md` (4-family map, 10 terms, 5-question filter, weekly topic schedule, personal model encyclopedia).
+- Rule: model news only in the Saturday 30-min slot; new names go to `00 Inbox/` during the week.
+
+## 13. Timeline
+- ~6 months: Week 1 = Sat 2026-12-12; start applying ~Week 13–14 (mid-March 2027); interview-ready ~Week 24 (end of May 2027).
+
+## 14. Decision Log
 - 2026-12-11: Mentor role set. Vault reviewed (planning strong, execution zero). Week 1 reset. Corrected 24-week path for senior applied AI roles. Jarvis = flagship. AWS chosen. Start 2026-12-12 with Python revision + DSA.
 - 2026-12-11: Added Claude track (Academy courses, skills ladder, certification check).
+- 2026-12-11: Live dashboard deployed on Vercel; vault pushed to private GitHub repo `ai-learning-vault` and synced from this PC.
+- 2026-12-11: Added Model Landscape note + Saturday model slot. Confirmed ~6-month timeline, applying from ~3 months.
+- 2026-12-11: Two flagship resume projects set: Pharma RAG copilot + Jarvis.
+- 2026-12-11: Resume reviewed; baseline note saved; profile corrected (analyst/low-code background, ARIS RAG as key story).
+- 2026-12-11: Certification roadmap set (Anthropic badges, AWS AI Practitioner, AWS GenAI Developer Pro).
