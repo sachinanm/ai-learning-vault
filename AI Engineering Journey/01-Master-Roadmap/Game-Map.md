@@ -54,7 +54,7 @@ quest: Concurrent API Fetcher — async httpx calls to public openFDA endpoints 
 - [x] pandas basics [Python]: analyse logs and eval results | ex: AY Day 25 (States game, data part) → load your daily-log hours into pandas, weekly totals and a chart
 - [x] TTL cache with injected clock [Backend]: Lesson 1, first Jarvis component | ex: Lesson 1 spec: TTLCache with FakeClock, 7 tests incl. the exact-expiry boundary
 - [x] Retries & backoff [Backend]: retry failures without hammering the server | ex: Exponential backoff with jitter; test the delay sequence with a fake sleep
-- [ ] Timeouts [Backend]: never wait forever on a dependency | ex: httpx timeout against a slow mock server; test it raises within 1 s
+- [x] Timeouts [Backend]: never wait forever on a dependency | ex: httpx timeout against a slow mock server; test it raises within 1 s
 - [ ] NeetCode: Arrays & Hashing, Two Pointers, Sliding Window [DSA]: ~10 problems | ex: Two Sum, Valid Anagram, Group Anagrams, Valid Palindrome, 3Sum, Buy/Sell Stock, Longest Substring Without Repeating
 - [ ] Model slot: the 4-family model map [LLM]: closed, open-weight, special-purpose, small | ex: Fill 3 rows of your Model Encyclopedia using the 5-question filter
 - [ ] Daily AI discussion habit started [Career]: topic + news + 3-bullet log | ex: Log 7 discussions with 3 bullets each in Daily AI Discussion
