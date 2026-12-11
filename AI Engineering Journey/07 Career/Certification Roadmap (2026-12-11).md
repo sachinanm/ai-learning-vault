@@ -25,6 +25,8 @@ tags:
 | [ ] | *Skip* | AWS Certified Cloud Practitioner | ~$100 | Not needed: AI Practitioner already gives the foundational AWS keyword |
 | [ ] | *Optional* | **AWS Certified Machine Learning Engineer – Associate (MLA-C02)** | ~$150 (beta was $75) | New version; general availability reported for **Jan 14, 2027**. More classical ML / SageMaker. Take only if targeting ML-engineer (not GenAI) roles |
 | [ ] | *Optional* | **Databricks Certified Generative AI Engineer Associate** | $200 | Good fit for your Lakehouse/Fabric background **if** you target data-platform-heavy companies. 90 min, 45 Qs. Skip by default |
+| [ ] | *Optional* (~Week 15–16, Mar–Apr 2027, after ML Dojo) | **NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)** | $125 | 1 h, 50–60 Qs on ML/LLM fundamentals, experimentation, trustworthy AI. Cheap, quick, and NVIDIA is a strong name on an LLM resume. Best value of the optional certs |
+| [ ] | *Optional* (after Week 24, only for Azure-heavy targets) | **Microsoft Azure AI Engineer Associate (successor to AI-102)** | ~$165 (check) | AI-102 retired on Jun 30, 2026; Microsoft's successor exam (reported as AI-103) covers Azure AI Foundry/OpenAI. Worth it if you target Azure shops (many pharma/enterprise GCCs, incl. your Fabric background). Confirm the exam code on Microsoft Learn first |
 
 **Budget:** paid certs are fine (Sachin confirmed 2026-12-11). The real limit is **time**, not money. Core: ~$550 for the three AWS exams (AI Practitioner, GenAI Developer Pro, Solutions Architect Associate); optional ones can be added after Week 21 if they fit the target role. Check AWS's current prices and any exam-discount benefits before booking.
 
@@ -46,7 +48,13 @@ Anthropic's proctored Claude certifications (Associate / Developer / Architect) 
 
 ## 3. Free Learning (no cert weight, but useful)
 - **DeepLearning.AI short courses** (1–2 h each): good for quick exposure to new tools. Learning only; don't list them as certifications.
-- **Hugging Face courses** (LLM, agents): useful in Phase 3 for open models + fine-tuning.
+- **Hugging Face courses** (LLM, agents): free course certificates; useful in Level 5 for open models + fine-tuning. Learning proof, not a formal cert.
+
+### Considered and skipped
+- Google Cloud Professional ML Engineer: a second cloud adds little; AWS is your cloud.
+- TensorFlow Developer certificate: discontinued.
+- Generic MOOC "professional certificates" (IBM, etc.): low signal for a 6.5-year profile.
+- Kubernetes (CKAD) / Terraform Associate: real skills, but not worth exam time for GenAI roles.
 
 ---
 
@@ -59,6 +67,8 @@ Anthropic's proctored Claude certifications (Associate / Developer / Architect) 
 - [HOW TO // AI — AWS AI certifications 2026](https://howtoai.com/aws-ai-certifications/) (third-party summary of AWS exams, codes, prices, dates)
 - [AWS — Solutions Architect Associate](https://aws.amazon.com/certification/certified-solution-architect-associate)
 - [Databricks — Generative AI Engineer Associate](https://www.databricks.com/learn/certification/genai-engineer-associate)
+- [NVIDIA — Generative AI LLMs Associate](https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/)
+- [Microsoft Learn — retired exams (AI-102)](https://learn.microsoft.com/en-us/credentials/retired-certification-exams)
 - [Anthropic Partner Academy — certifications](https://anthropic-partners.skilljar.com/page/partner-certifications)
 
 ## Related
