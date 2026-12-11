@@ -79,6 +79,8 @@ quest: Big Project 2: Pharma Label Pipeline — openFDA drug-label client, secti
 - [ ] ★ Tokenization [LLM]: how text becomes tokens | ex: Count tokens for 5 texts (English, Hindi, code, JSON) and compare with word counts
 - [ ] ★ Transformers [LLM]: the architecture behind every LLM | ex: Draw a transformer block from memory and explain each part in 5 lines
 - [ ] ★ Self-attention [LLM]: how tokens look at each other | ex: Compute attention for 3 tokens by hand in NumPy (Q, K, V, softmax)
+- [ ] Maths: vectors, dot product, matrices [ML]: the language of embeddings and attention | ex: NumPy: dot products, matrix multiply, norms by hand vs np on 5 examples | link: https://www.3blue1brown.com/topics/linear-algebra
+- [ ] Maths: softmax, exponentials, logs [ML]: how scores become probabilities | ex: Implement a numerically stable softmax and log-softmax; test with huge inputs
 - [ ] Context window [LLM]: how much the model can read at once | ex: Send a full FDA label, hit the limit, then write a fit_to_context() function
 - [ ] KV cache [LLM]: why long chats get slower and costlier | ex: Measure time-to-first-token vs per-token latency in your gateway and explain the gap
 - [ ] Temperature & top-p [LLM]: control randomness | ex: Same prompt at temperature 0, 0.7 and 1.0, 5 runs each; measure answer variety
@@ -140,7 +142,10 @@ quest: Eval Set v1 — 50 pharma questions with expected answers and sources
 - [ ] ★ LLM as a judge [Evals]: grade answers with a model | ex: Rubric judge prompt; check agreement with your own grades on 20 items
 - [ ] Faithfulness & answer relevance [Evals]: grounded and on-topic | ex: Score all 50 for faithfulness and relevance; set a pass threshold
 - [ ] Context precision & recall [Evals]: retrieval quality | ex: Context precision/recall per query; investigate the worst 5
+- [ ] Statistics: mean, median, variance, percentiles (p95) [ML]: describe latency, cost, scores | ex: pandas describe() on your gateway logs; report p50/p95 latency
+- [ ] Probability basics: distributions, Bayes' rule [ML]: reason about uncertainty | ex: Bayes on a drug-test example; simulate normal/binomial with NumPy
 - [ ] AWS basics: IAM + S3 [Cloud]: first steps on AWS | ex: Least-privilege IAM user; upload/download labels to S3 with boto3
+- [ ] AWS fundamentals: regions & AZs, shared responsibility, pricing [Cloud]: the mental model before services | ex: One-page note + diagram; set an AWS Budgets alert on day one
 - [ ] AWS Certified AI Practitioner (AIF-C01) [Cloud]: ~Week 8–9 | ex: 2 practice tests at 80%+, then book | link: https://aws.amazon.com/certification/certified-ai-practitioner/
 - [ ] Claude Platform 101 + Claude Code in action [LLM]: Anthropic Academy badges | ex: Complete it; try batching or prompt caching in your project | link: https://academy.claude.com/
 - [ ] Model slots: embeddings, Llama, Qwen & DeepSeek [LLM]: weekly deep look | ex: Encyclopedia rows + run one open model locally with Ollama
@@ -182,6 +187,7 @@ quest: Post Drafter agent — turns a daily log into a LinkedIn draft you approv
 - [ ] A2A protocol [Agents]: agents talking to agents | ex: Sketch Agent Cards for Jarvis agents from the A2A spec
 - [ ] Computer use [Agents]: agents operating apps | ex: Run a computer-use demo in a sandbox VM; list 3 risks you saw
 - [ ] Pairwise comparison & rubric scoring [Evals]: compare versions fairly | ex: Prompt v1 vs v2 pairwise on 30 items with a rubric judge
+- [ ] Statistics: sampling, confidence intervals, hypothesis tests [ML]: is v2 really better? | ex: Bootstrap a 95% CI for v1 vs v2 eval accuracy; paired t-test or McNemar with SciPy
 - [ ] Tool-call accuracy & trajectory evals [Evals]: did the agent act right? | ex: 20 tasks with expected tool calls; score the agent's trajectories
 - [ ] Regression suites & evals in CI [Evals]: block bad changes | ex: GitHub Action runs evals on every PR and fails below threshold
 - [ ] Tracing & prompt versioning [Evals]: see and version every step | ex: Trace every LLM/tool call (Langfuse or OpenTelemetry); version prompts in git
@@ -205,7 +211,16 @@ quest: Mini-GPT — transformer from scratch trained on a tiny dataset
 - [ ] ★ Train/val/test & overfitting [ML]: honest evaluation, no leakage | ex: Split a dataset properly, overtrain on purpose, plot train vs val curves
 - [ ] ★ Metrics: precision, recall, F1 [ML]: measure classifiers properly | ex: Confusion matrix and P/R/F1 by hand on 20 predictions, then with sklearn
 - [ ] ★ Loss & gradient descent [ML]: how models learn | ex: Gradient descent for linear regression in NumPy from scratch
+- [ ] Maths: derivatives, chain rule, gradients [ML]: how backprop works | ex: Hand-derive gradients for a 1-neuron model and check with PyTorch autograd | link: https://www.3blue1brown.com/topics/calculus
+- [ ] Bias-variance & regularization (L1/L2, dropout) [ML]: control overfitting | ex: Ridge vs Lasso vs plain regression; plot coefficients and val error
+- [ ] Cross-validation & hyperparameter tuning [ML]: choose models honestly | ex: 5-fold CV + GridSearchCV on XGBoost; report mean ± std
+- [ ] Feature engineering & class imbalance [ML]: better inputs, fair metrics | ex: Encode, scale, create features; handle imbalance with class weights/SMOTE; compare PR-AUC
 - [ ] Classical models: sklearn, XGBoost [ML]: when a cheap model beats an LLM | ex: Logistic regression vs XGBoost on tabular data (AY Day 81 housing-price style)
+- [ ] Algorithms: linear & logistic regression [ML]: the baseline every interview starts with | ex: Implement both from scratch in NumPy, match sklearn within 1%
+- [ ] Algorithms: decision trees, random forest, gradient boosting [ML]: workhorses of tabular ML | ex: Train all three on one dataset; compare accuracy, speed, feature importance
+- [ ] Algorithms: kNN, Naive Bayes, SVM [ML]: classic classifiers and when they fit | ex: Naive Bayes spam/sentiment classifier on text; compare with kNN and linear SVM
+- [ ] Algorithms: k-means, PCA [ML]: unsupervised grouping and compression | ex: k-means on your label embeddings; PCA to 2D and name each cluster
+- [ ] ROC-AUC, PR-AUC & calibration [ML]: threshold-free evaluation | ex: Plot ROC and PR curves for JD-fit model; calibrate probabilities
 - [ ] Statistics & A/B basics [ML]: confidence, significance | ex: Bootstrap a confidence interval for your eval accuracy; simulate an A/B test
 - [ ] PyTorch tensors & autograd [ML]: the training toolkit | ex: Tensors, autograd and a 2-layer MLP on MNIST
 - [ ] Transformer from scratch [ML]: attention in your own code | ex: Follow Karpathy's GPT lecture; train a char-level model on FDA text
@@ -253,6 +268,12 @@ quest: Open-model bench — vLLM vs API: cost per 1K requests and p95 latency
 - [ ] GPU memory & GPU vs API cost [Deployment]: the cost maths | ex: Memory maths for a 7B model at 16/8/4-bit + KV cache; check with nvidia-smi
 - [ ] Autoscaling, cold starts & serverless inference [Deployment]: handle traffic | ex: Same service on Lambda vs ECS; measure cold starts and scale-out
 - [ ] Model versioning, canary releases & shadow traffic [Deployment]: release safely | ex: 10% canary to v2; shadow-test v3 without serving it
+- [ ] MLOps: experiment tracking with MLflow [Deployment]: every run logged and comparable | ex: Log params, metrics and the LoRA model for 5 runs; compare in the MLflow UI | link: https://mlflow.org/docs/latest/index.html
+- [ ] MLOps: model registry & packaging [Deployment]: promote models from staging to prod | ex: Register JD-fit model v1/v2 in MLflow; load 'production' alias in the API
+- [ ] MLOps: data & pipeline versioning (DVC) [Deployment]: reproduce any result | ex: Version the eval set and training data with DVC; reproduce a run from a commit
+- [ ] MLOps: ML pipelines & retraining [Deployment]: automate train → evaluate → deploy | ex: GitHub Action retrains JD-fit weekly, deploys only if F1 improves
+- [ ] MLOps: data & model drift monitoring [Deployment]: catch silent degradation | ex: Evidently report comparing last month's vs this week's JD inputs
+- [ ] AWS SageMaker awareness [Cloud]: AWS's managed ML platform | ex: Read the SageMaker overview; map training, registry, endpoints to your MLflow setup
 - [ ] Drift monitoring & latency SLOs [Deployment]: know when it degrades | ex: Alerts when eval score or p95 latency crosses thresholds
 - [ ] Multi-region, fallback providers & cost dashboards [Deployment]: stay up and on budget | ex: Fail over Claude API ↔ Bedrock; daily cost dashboard
 - [ ] CI/CD, metrics & alerts, load balancing [Backend]: production basics | ex: GitHub Actions test→build→deploy; CloudWatch alarm on 5xx; ALB over 2 tasks
@@ -261,6 +282,9 @@ quest: Open-model bench — vLLM vs API: cost per 1K requests and p95 latency
 - [ ] TypeScript + Next.js AI chat UI (optional) [Backend]: the front end most AI products use | ex: Next.js chat page streaming from your gateway (your dashboard is already on Vercel)
 - [ ] Linux & shell basics [Deployment]: live comfortably on servers | ex: SSH into an EC2 box; debug your service with top, curl, logs
 - [ ] AWS: ECS/Lambda, Bedrock, CloudWatch [Cloud]: deploy both flagships | ex: Deploy both flagships with CloudWatch dashboards and a Bedrock option
+- [ ] AWS Well-Architected review [Cloud]: the 6 pillars applied to your system | ex: Score Pharma Copilot on all 6 pillars; fix the 2 weakest
+- [ ] Serverless vs containers + scaling on AWS [Cloud]: choose compute for each workload | ex: Decision record: why the gateway runs on ECS and scheduled Jarvis jobs on Lambda + EventBridge
+- [ ] Bedrock Knowledge Bases, Agents & Guardrails [Cloud]: managed GenAI building blocks | ex: Rebuild a mini Pharma Copilot with a Knowledge Base; compare quality and cost with yours
 - [ ] Claude with Amazon Bedrock + AI-native SDLC courses [Cloud]: Anthropic Academy badges | ex: Finish both; post the badge | link: https://academy.claude.com/
 - [ ] AWS Certified Generative AI Developer – Professional (AIP-C01) [Cloud]: headline cert, ~Week 18–21 | ex: 2 practice exams at 80%+, then book
 - [ ] Jarvis Outreach agent (drafts only, you send) [Agents]: completes Jarvis | ex: Draft 5 referral emails from job matches; you approve or edit each
@@ -309,6 +333,7 @@ badge: ☁️ Cloud Architect
 - [ ] ★ Compute: EC2, ECS, Lambda [Cloud]: pick the right one | ex: Same API on EC2, Fargate and Lambda; compare cost and ops effort
 - [ ] Storage & databases: S3, RDS, DynamoDB [Cloud]: data on AWS | ex: S3 lifecycle rules, RDS Postgres, DynamoDB sessions table
 - [ ] High availability & disaster recovery [Cloud]: multi-AZ designs | ex: Multi-AZ RDS + a backup-restore drill
+- [ ] Disaster recovery strategies [Cloud]: backup/restore, pilot light, warm standby, multi-site | ex: Write RTO/RPO for Pharma Copilot and pick a strategy
 - [ ] Cost optimisation on AWS [Cloud]: right-sizing, savings plans | ex: AWS Budgets alert; right-size one instance
 - [ ] SAA-C03 practice exams [Cloud]: score 80%+ before booking | ex: 3 full practice exams at 80%+ | link: https://aws.amazon.com/certification/certified-solution-architect-associate/
 
