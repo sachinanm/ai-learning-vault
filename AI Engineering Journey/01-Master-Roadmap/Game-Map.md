@@ -43,7 +43,7 @@ quest: Concurrent API Fetcher — async httpx calls to public openFDA endpoints 
 - [x] ★ Core types & comprehensions [Python]: strings, lists, dicts, sets, f-strings | ex: AY Days 2, 5 & 26 by hand (tip calculator, password generator, NATO comprehension) + Quest 1 text_utils with 5 tests
 - [ ] ★ Functions & scope [Python]: args/kwargs, closures, default-argument pitfall | ex: AY Days 8, 10, 12 (Caesar cipher, calculator, scope) + prompt_builder with keyword-only args and 4 tests
 - [ ] ★ Errors & exceptions [Python]: try/except, custom errors, fail loudly | ex: AY Day 13 debugging + Day 30 exceptions; raise PromptTooLongError and test it with pytest.raises
-- [x] Files, pathlib, JSON & .env [Python]: load documents and secrets safely | ex: AY Day 24 mail merge + Day 30 JSON (logic only, skip Tkinter); Notes Organizer reads every .md in your vault into JSON
+- [ ] Files, pathlib, JSON & .env [Python]: load documents and secrets safely | ex: AY Day 24 mail merge + Day 30 JSON (logic only, skip Tkinter); Notes Organizer reads every .md in your vault into JSON
 - [x] OOP & dataclasses [Python]: model messages and conversations | ex: AY Days 16–17 (OOP coffee machine, quiz game) → Note and Vault classes with __repr__ and __len__, tested
 - [x] Type hints & Pydantic [Python]: validate data at the boundary | ex: AY Day 34 type hints (skip the GUI) → LLMAnswer Pydantic model; test 3 invalid payloads
 - [x] Generators, decorators & context managers [Python]: streaming, retries, timing | ex: AY Days 54–55 decorator lessons → @retry(max_attempts=3), timer context manager, overlapping chunk generator, all tested
