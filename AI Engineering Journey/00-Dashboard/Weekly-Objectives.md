@@ -31,7 +31,7 @@ Each day has a **💬 topic** from your mentor. Bring **one AI news item** you s
 
 ## Week 2 (Dec 19 – Dec 25): Python Forge Days 8–10 + Capstone → Big Project 1 Starts
 - [ ] **Sat Dec 19 (Day 8):** ✅ Quest 4 *TTL Cache* ([[M04 - Lesson 1 - Anatomy of a Production LLM App (HLD + TTL Cache)]]) with fake clock + Lesson 1 design question · First LinkedIn post · DSA: 2 timed
-- [ ] **Sun Dec 20 (Day 9):** AY warm-up Days 33, 35, 37 · asyncio + httpx → ✅ Quest 5 *Concurrent API Fetcher* (public openFDA endpoints, timeouts, backoff, mocked tests) · DSA: 2
+- [ ] **Sun Dec 20 (Day 9):** AY warm-up Days 33, 35, 37 · asyncio + httpx → ✅ Quest 5 *Concurrent API Fetcher* (public openFDA endpoints, timeouts, backoff, mocked tests) · DSA: 2 · 🤖 Jarvis Lab V1 (prompt anatomy, CLAUDE.md)
 - [ ] **Mon Dec 21 (Day 10):** AY reference Days 39–40 · 🏆 Capstone *VaultSearch CLI*: index your vault, TF-IDF search from scratch, chunk + JSON export, argparse, logging, README, GitHub · **Python Forge boss**
 - [ ] **Tue Dec 22 (Day 11):** Big Project 1 *Jarvis Gateway*: FastAPI skeleton, Pydantic schemas, /health, API tests (HTTP & REST, API design)
 - [ ] **Wed Dec 23 (Day 12):** Big Project 1: /chat using your TTL cache + async client (mocked LLM), error formats, idempotency key · DSA: 1
@@ -41,7 +41,7 @@ Each day has a **💬 topic** from your mentor. Bring **one AI news item** you s
 
 ## Week 3 (Dec 26 – Jan 1): Big Project 1 Done → Big Project 2 (Pharma Label Pipeline)
 - [ ] **Sat Dec 26 (Day 15):** Big Project 1: structured outputs (schema + retry on invalid JSON) + token & cost counter · DSA: 2
-- [ ] **Sun Dec 27 (Day 16):** Big Project 1: token-bucket rate limiter + API-key auth + structured logging + README → ✅ *Jarvis Gateway* done · DSA: 2
+- [ ] **Sun Dec 27 (Day 16):** Big Project 1: token-bucket rate limiter + API-key auth + structured logging + README → ✅ *Jarvis Gateway* done · DSA: 2 · 🤖 Jarvis Lab V2 (spec-first prompting)
 - [ ] **Mon Dec 28 (Day 17):** Big Project 2 *Pharma Label Pipeline*: openFDA drug-label client, download ~200 labels, save raw JSON
 - [ ] **Tue Dec 29 (Day 18):** Big Project 2: parse sections (indications, warnings, dosage), clean text, Pydantic models + tests · DSA: 1
 - [ ] **Wed Dec 30 (Day 19):** Big Project 2: store in SQLite or Postgres (Docker) with indexes + transactions
@@ -51,7 +51,7 @@ Each day has a **💬 topic** from your mentor. Bring **one AI news item** you s
 
 ## Week 4 (Jan 2 – Jan 8): Big Project 2 Done + LLM Core + Demo Day
 - [ ] **Sat Jan 2 (Day 22):** Big Project 2: CLI + logging + tests to 80% + README → ✅ *Pharma Label Pipeline* done · DSA: 2 timed
-- [ ] **Sun Jan 3 (Day 23):** Embeddings + cosine similarity over your label chunks (bridge to RAG) · Building with the Claude API course · DSA: 2
+- [ ] **Sun Jan 3 (Day 23):** Embeddings + cosine similarity over your label chunks (bridge to RAG) · Building with the Claude API course · DSA: 2 · 🤖 Jarvis Lab V3 (loop prompting, Wins Logger)
 - [ ] **Mon Jan 4 (Day 24):** LLM core: tokenization, transformers, self-attention: read + explain in your own words
 - [ ] **Tue Jan 5 (Day 25):** LLM core: context window, KV cache, temperature/top-p, prompt caching: small experiments in your gateway · DSA: 1
 - [ ] **Wed Jan 6 (Day 26):** Dockerize both projects

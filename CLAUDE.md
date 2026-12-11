@@ -58,6 +58,10 @@ Built gradually; one capability per phase:
 - Each needs: live demo, HLD/LLD docs, metrics (evals, p95 latency, cost), blog + LinkedIn write-up.
 - Plan: `AI Engineering Journey/02 Projects/Flagship Resume Projects (Pharma RAG + Jarvis).md`.
 
+## 6c. Jarvis Lab (vibe coding with Claude) + Wins
+- Jarvis is built with Claude Code doing the typing, in 12 Sunday labs (~1.5 h, Dec 20 – Mar 7) that teach prompting, loop prompting, spec-first/plan mode, reviewing AI code, SKILL.md, context management, Claude API, subagents, MCP, hooks, debugging and prompt evals. Rule: Sachin must explain every file Claude writes. Hand-built projects (Forge quests, Gateway, Label Pipeline, Pharma Copilot) stay hand-written for fundamentals. Note: `AI Engineering Journey/01-Master-Roadmap/Jarvis Lab - Vibe Coding with Claude.md`; Game-Map Level 10 side track.
+- **Wins monitoring (mentor duty):** whenever Sachin shares code, tests, logs or demos, flag any "🏆 Win candidate" (shipped feature, measurable gain, badge/cert, strong post, hard bug solved) with a draft resume-impact line; after he confirms, log it in the dashboard's wins log.
+
 ## 7. Live Dashboard (built in a separate workstream)
 - Web dashboard hosted on **Vercel**, data stored as **Markdown in GitHub**, synced with this Obsidian vault.
 - Tracks daily progress, notes, ideas, portfolio, and a **wins log**. Jarvis agents plug into it later.
@@ -78,6 +82,7 @@ Built gradually; one capability per phase:
 - **Python sprint = exactly 10 hands-on revision days (Dec 12 – Dec 21)**: Sachin was good at Python, has been vibe coding; rebuild fluency by writing code by hand. 5 small quests + capstone (VaultSearch CLI). Then **2 big Python projects** (Days 11–22): Jarvis Gateway (FastAPI LLM gateway) and Pharma Label Pipeline (openFDA ingestion/parsing/chunking), Demo Day Jan 8. Then mentor-picked AI topics.
 - **Gamified roadmap (source of truth for levels/dates):** `AI Engineering Journey/01-Master-Roadmap/Game-Map.md` — 8 levels (Python Forge → Python Projects → Pharma RAG Quest → Agent Arena → ML Dojo → Production Citadel → System Design Summit → Bonus Cloud Architect), each with quests, a boss and a badge; all 160 Source A concepts + DSA, ML, Cloud, Career. Dashboard parses it: keep format (`## Level N · Name · Weeks a-b`, `emoji:`, `goal:`, `boss:`, `badge:`, `quest:` lines, `- [ ] ★ Skill [Area]: meaning`; areas: Python, DSA, Backend, LLM, RAG, Agents, Evals, AI System Design, AI Security, Deployment, ML, Cloud, Career).
 - Every Game-Map skill line ends with `| ex: <exercise>` (dashboard shows it as a practice chip). Gap check vs Krish Naik + roadmap.sh and Angela Yu (AY) 100 Days mapping: `AI Engineering Journey/01-Master-Roadmap/Roadmap Gap Check & Angela Yu Mapping (2026-12-11).md`. Sachin owns Angela Yu's course; use AY days as by-hand warm-ups in Level 1.
+- Tech stack (rings core/working/awareness/bonus, with level + why): `AI Engineering Journey/01-Master-Roadmap/Tech-Stack.md`. Agentic orchestration patterns are core (Level 4). Rust is a bonus Level 9 (Jun–Aug 2027, after the switch), not needed for GenAI roles.
 - Source A PDF (160 concepts): `AI Engineering Journey/16-Resources/Source A - AI Engineer Roadmap (160 concepts).pdf`.
 - **Daily 15-min AI discussion:** mentor gives a 💬 topic each day; Sachin brings one news item; brainstorm in chat; log 3 bullets. Topics live in `AI Engineering Journey/00-Dashboard/Daily-Topics.md` (heading format `## YYYY-MM-DD · Title`, then Watch/read, Discuss, Log bullets; written through 2027-01-01, add more ahead). How-to: `04 Daily Logs/Daily AI Discussion.md`.
 
@@ -127,3 +132,6 @@ Built gradually; one capability per phase:
 - 2026-12-11: Plan redesigned: 10-day Python sprint then AI topics; daily AI discussion topic; Weekly-Objectives holds weeks 1–3.
 - 2026-12-11: Gamified Game-Map created from Source A + all additions; Python sprint = revision with quests + capstone, then 2 big Python projects; Weekly-Objectives weeks 1–4 rewritten.
 - 2026-12-11: Final gap check (added 11 skills: classic NLP, LSTM, LangGraph, CrewAI awareness, speech/vision, responsible AI, Streamlit, git PRs, pandas, Linux, SQL drills); exercises for all 191 skills; AY mapping for Python Forge.
+- 2026-12-11: Tech-Stack.md added; Game-Map gained orchestration patterns, agent SDKs, Kubernetes, Terraform, optional TypeScript/Next.js, and bonus Level 9 Rust.
+- 2026-12-11: Added maths (linear algebra L2, probability/descriptive stats L3, inferential stats L4, calculus L5), ML concepts + algorithms (L5) and MLOps (MLflow, registry, DVC, retraining, drift, SageMaker awareness; L6) to Game-Map and Tech-Stack.
+- 2026-12-11: Jarvis Lab side track (12 Sunday vibe-coding labs) + mentor wins-monitoring duty added.

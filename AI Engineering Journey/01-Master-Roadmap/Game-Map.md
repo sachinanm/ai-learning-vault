@@ -353,3 +353,26 @@ quest: CLI in Rust — rewrite VaultSearch CLI in Rust and compare speed
 - [ ] Cargo, crates & testing [Backend]: Rust's uv + pytest | ex: cargo new, cargo test with 5 tests
 - [ ] Async Rust with tokio [Backend]: concurrent I/O | ex: Fetch 5 URLs concurrently with reqwest + tokio
 - [ ] PyO3 + maturin [Python]: call Rust from Python | ex: Expose a Rust chunk() function to Python and benchmark it
+
+## Level 10 · Side Track: Jarvis Lab (Vibe Coding with Claude) · Weeks 2-13
+emoji: 🤖
+goal: Build Jarvis with Claude Code doing the typing, and learn AI-native engineering: prompting, loop prompting, skills, subagents, MCP, hooks. Rule: explain every file Claude writes.
+boss: Jarvis MVP demo — orchestrator + Knowledge, Post Drafter and Job-search agents with an approval queue, built in 12 Sunday labs
+badge: 🤖 AI-Native Engineer
+quest: Wins Logger — capture a win and turn it into a resume line (Lab V3)
+quest: Prompt Library — 12 prompts that worked, with why (one per lab)
+
+*Sundays, Dec 20, 2026 – Mar 7, 2027 (~1.5 h each). Details: [[Jarvis Lab - Vibe Coding with Claude]]*
+
+- [ ] ★ Prompt anatomy [LLM]: context, task, constraints, output format, examples | ex: Lab V1: write the Jarvis CLAUDE.md and a 5-part prompt for the repo skeleton
+- [ ] ★ Spec-first prompting & plan mode [LLM]: plan before code | ex: Lab V2: mini PRD with Claude, split into 10 tasks
+- [ ] ★ Loop prompting [LLM]: plan → implement → test → review → repeat | ex: Lab V3: build Wins Logger in 5 small loops, tests first
+- [ ] Reviewing AI-written code [Agents]: explain, critique, simplify | ex: Lab V4: explain 3 files, remove one over-engineered piece
+- [ ] Making Skills (SKILL.md) & slash commands [Agents]: reusable Claude workflows | ex: Lab V5: daily-log-reviewer + win-spotter skills
+- [ ] Context management in Claude Code [Agents]: memory files, compaction, fresh sessions | ex: Lab V6: build the Knowledge agent in 2 focused sessions
+- [ ] Claude API in your own app [LLM]: templates, structured outputs, tool use | ex: Lab V7: Post Drafter with approval | link: https://docs.anthropic.com/
+- [ ] Subagents & parallel work [Agents]: split big tasks | ex: Lab V8: Job-search agent querying 3 sources in parallel
+- [ ] MCP with Claude Code [Agents]: connect tools and data | ex: Lab V9: Jarvis MCP server (vault, wins, posts) | link: https://modelcontextprotocol.io/
+- [ ] Hooks & quality gates [Deployment]: auto tests and lint on every edit | ex: Lab V10: hook runs pytest + ruff after each change
+- [ ] Debugging with Claude [Agents]: reproduce, hypothesise, verify | ex: Lab V11: fix 2 orchestrator bugs with a written root cause
+- [ ] Agent system prompts & prompt evals [Evals]: test prompts like code | ex: Lab V12: 20-case eval for the Post Drafter prompt
