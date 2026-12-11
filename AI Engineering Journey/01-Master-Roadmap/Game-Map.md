@@ -96,7 +96,7 @@ quest: Big Project 2: Pharma Label Pipeline — openFDA drug-label client, secti
 - [ ] Speech & vision APIs [LLM]: transcribe and describe | ex: Transcribe a 1-min voice note with a speech-to-text API, then summarise it with Claude
 - [ ] Streaming [LLM]: show tokens as they arrive | ex: CLI chatbot that prints tokens live with a running token counter (Source A Area 2 build)
 - [ ] Fine-tune vs prompt [LLM]: when prompting is enough | ex: One-page decision guide with 3 pharma scenarios
-- [ ] Claude 101 + Claude Code 101 + AI Fluency courses [LLM]: Anthropic Academy badges | ex: Finish all three, post the badges, note 3 tips you'll use daily | link: https://academy.claude.com/
+- [ ] Claude 101 + Claude Code 101 + AI Fluency + AI Capabilities & Limitations + Choosing the Right Claude Model [LLM]: Anthropic Academy badges | ex: Finish all three, post the badges, note 3 tips you'll use daily | link: https://academy.claude.com/
 - [ ] Building with the Claude API course [LLM]: Anthropic Academy badge | ex: Complete it and port one lesson exercise into your gateway | link: https://academy.claude.com/
 - [ ] First SKILL.md: daily-log-reviewer [Agents]: your first agent skill | ex: Write daily-log-reviewer SKILL.md and test it on 3 of your logs
 - [ ] Model slots: Claude, GPT, Gemini families [LLM]: weekly 30-min deep look | ex: Encyclopedia rows for each family's big/medium/small tiers
@@ -319,6 +319,10 @@ quest: 10 system design write-ups in 15-Architecture-Decisions
 - [ ] ML & GenAI interview question bank [ML]: rapid-fire answers | ex: Answer 100 ML/GenAI questions aloud; log weak ones in 17-Revision
 - [ ] Behavioural stories (STAR) incl. ARIS & gap year [Career]: tell it confidently | ex: 6 stories: ARIS, OCR automation, gap year, conflict, failure, leadership
 - [ ] Offer negotiation prep [Career]: target 50–70 LPA | ex: Research bands for 10 target companies; rehearse a counter-offer script
+- [ ] Discovery & use-case qualification [Career]: find the problem worth solving (FDE skill) | ex: Mock discovery call with a friend about a real team problem; write the current workflow and where time is lost
+- [ ] Pilot design & baseline [Career]: narrow scope, success metric, measure before you build | ex: 1-page pilot plan for SOP search at a pharma team (based on ARIS, no confidential data): scope, metric, baseline, 6-week plan
+- [ ] Adoption & handover [Career]: training, docs, next workload | ex: Write the handover doc + 3-min walkthrough video for Pharma Copilot
+- [ ] FDE-style case study [Career]: one problem end to end | ex: Case study for Pharma Copilot: problem, baseline, architecture, evals, security note, results, next steps
 
 ## Level 8 · Bonus: Cloud Architect · Weeks 22-26
 emoji: ☁️

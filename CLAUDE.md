@@ -13,9 +13,9 @@ This file tells Claude (or any AI assistant) who Sachin is, what the goal is, ho
 - **Never overwrite Sachin's existing notes without asking.** Add new notes instead, and link them.
 
 ## 2. Who Sachin Is
-- ~6.5 years paid experience (from resume, 2026-12-11): **TCS Senior System Engineer (Jun 2019–Sep 2022)** → iNeuron Data Analyst course (2022–23 gap year) → **Data Analyst, Briller Soft Tech (Sep 2023–Jul 2025)** (Sachin also mentioned "Ramp Infotech": confirm) → **Digital Expert-2, Merck / Sigma Aldrich, Bengaluru (Jun 2025–now)**. B.Tech CS, Graphic Era Hill University (2015–19).
+- ~6.5 years paid experience (from resume, 2026-12-11): **TCS Senior System Engineer (Jun 2019–Sep 2022)** → iNeuron Data Analyst course (2022–23 gap year) → **Data Analyst, Briller Soft Tech (Sep 2023–Jul 2025)** (Briller Soft Tech is the India subsidiary of Ramp Infotech, Ireland — same employer, confirmed 2026-12-11) → **Digital Expert-2, Merck / Sigma Aldrich, Bengaluru (Jun 2025–now)**. B.Tech CS, Graphic Era Hill University (2015–19).
 - Profile today = data analytics + Power Platform/Power BI + Python automation (OCR 6 h → 3 min). **Key AI asset: contributed to ARIS AI Retrieval System (RAG chat, Qdrant) at Merck** → expand as main interview story. Has Azure Fabric exposure.
-- Gap to target = positioning, metrics, Python/backend engineering depth, shipped AI projects. Baseline: `AI Engineering Journey/07 Career/Current Resume Baseline (2026-12-11).md`.
+- Gap to target = positioning, metrics, Python/backend engineering depth, shipped AI projects. Baseline: `AI Engineering Journey/07 Career/Current Resume Baseline (2026-12-11).md`. Resume v2 draft: `07 Career/Resume v2 - Quick-Fix Draft (2026-12-11).md`.
 - Realistic routes: direct Senior AI Engineer at 50+ (harder) or two hops (AI Engineer ~35–50 LPA within ~6 months, then 50–70+). Prepare for route 1.
 - Current CTC ~**18 LPA**. Target: **50–70 LPA** AI/ML role in India (senior band).
 - Open to **big tech or startup**; decides on salary and environment → prepare for both.
@@ -60,7 +60,7 @@ Built gradually; one capability per phase:
 
 ## 6c. Jarvis Lab (vibe coding with Claude) + Wins
 - Jarvis is built with Claude Code doing the typing, in 12 Sunday labs (~1.5 h, Dec 20 – Mar 7) that teach prompting, loop prompting, spec-first/plan mode, reviewing AI code, SKILL.md, context management, Claude API, subagents, MCP, hooks, debugging and prompt evals. Rule: Sachin must explain every file Claude writes. Hand-built projects (Forge quests, Gateway, Label Pipeline, Pharma Copilot) stay hand-written for fundamentals. Note: `AI Engineering Journey/01-Master-Roadmap/Jarvis Lab - Vibe Coding with Claude.md`; Game-Map Level 10 side track.
-- **Wins monitoring (mentor duty):** whenever Sachin shares code, tests, logs or demos, flag any "🏆 Win candidate" (shipped feature, measurable gain, badge/cert, strong post, hard bug solved) with a draft resume-impact line; after he confirms, log it in the dashboard's wins log.
+- **Wins monitoring (mentor duty):** whenever Sachin shares code, tests, logs or demos, flag any "🏆 Win candidate" (shipped feature, measurable gain, badge/cert, strong post, hard bug solved) with a draft resume-impact line; preferred: append `- [ ] YYYY-MM-DD | Win as resume impact | Category | evidence-url-or-blank` to `AI Engineering Journey/07 Career/Win-Candidates.md` (shows on /wins; one tap logs it). Or, after he confirms in chat, append a row to `AI Engineering Journey/07 Career/Wins-Log.md`: `| YYYY-MM-DD | Win | Category | Evidence URL or empty | yes/no |` (Category: Learning, Project, Certification, Content, Interview, Career; Public = yes only if Sachin OKs it).
 
 ## 7. Live Dashboard (built in a separate workstream)
 - Web dashboard hosted on **Vercel**, data stored as **Markdown in GitHub**, synced with this Obsidian vault.
@@ -109,9 +109,13 @@ Built gradually; one capability per phase:
 - Formal Claude certifications (Associate / Developer / Architect) are only for Anthropic Partner Network organizations; revisit if an employer is a partner.
 - SKILL.md ladder: daily-log-reviewer (wk 2) → code-review-mentor (wk 4) → post-drafter (Phase 2, Jarvis Content agent) → jd-matcher (Jarvis Job-search agent).
 
+## 11a. FDE angle
+- Claude FDE learning path PDF saved in `16-Resources/Claude FDE Guide and Roadmap.pdf`. Its 8 free Academy courses are merged into the Claude Track (all done by ~Week 8, aligned to Jarvis Lab); 3 courses are partner-only.
+- Forward Deployed Engineer / AI Solutions Engineer is a strong second target title for Sachin (stakeholder-facing background, pharma domain, ARIS). Delivery skills (discovery, pilot design, baseline, adoption, case study) added to Game-Map Level 7. Keep "simplest thing that works" as a Jarvis design rule.
+
 ## 11b. Certification Roadmap
 - Note: `AI Engineering Journey/07 Career/Certification Roadmap (2026-12-11).md`.
-- Anthropic Academy badges (wk 1–6, free) → AWS Certified AI Practitioner AIF-C01 (~wk 8–9, ~$100) → **AWS Certified Generative AI Developer – Professional AIP-C01** (~wk 18–21, ~$300, headline cert) → AWS Solutions Architect – Associate SAA-C03 (~wk 22–26, ~$150, general cloud + system design prep). Skip Cloud Practitioner. Optional: AWS ML Engineer Associate MLA-C02, Databricks GenAI Engineer Associate.
+- Anthropic Academy badges (wk 1–6, free) → AWS Certified AI Practitioner AIF-C01 (~wk 8–9, ~$100) → **AWS Certified Generative AI Developer – Professional AIP-C01** (~wk 18–21, ~$300, headline cert) → AWS Solutions Architect – Associate SAA-C03 (~wk 22–26, ~$150, general cloud + system design prep). Skip Cloud Practitioner. Optional: AWS ML Engineer Associate MLA-C02, Databricks GenAI Engineer Associate, NVIDIA NCA-GENL ($125, ~wk 15–16, best-value optional), Azure AI Engineer successor to AI-102 (only for Azure-heavy targets).
 - Paid certs are fine (budget OK); time is the constraint. Remove KPMG virtual internship from resume. Certs never replace shipped projects.
 
 ## 12. Model Landscape
@@ -135,3 +139,4 @@ Built gradually; one capability per phase:
 - 2026-12-11: Tech-Stack.md added; Game-Map gained orchestration patterns, agent SDKs, Kubernetes, Terraform, optional TypeScript/Next.js, and bonus Level 9 Rust.
 - 2026-12-11: Added maths (linear algebra L2, probability/descriptive stats L3, inferential stats L4, calculus L5), ML concepts + algorithms (L5) and MLOps (MLflow, registry, DVC, retraining, drift, SageMaker awareness; L6) to Game-Map and Tech-Stack.
 - 2026-12-11: Jarvis Lab side track (12 Sunday vibe-coding labs) + mentor wins-monitoring duty added.
+- 2026-12-11: FDE path merged (8 free courses into Claude Track; FDE delivery skills in Level 7; FDE/AI Solutions Engineer as second target title).
