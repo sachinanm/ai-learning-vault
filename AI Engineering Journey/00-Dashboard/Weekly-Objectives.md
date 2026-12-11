@@ -20,7 +20,7 @@ Each day has a **💬 topic** from your mentor. Bring **one AI news item** you s
 
 ## Week 1 (Dec 12 – Dec 18): Python Forge — Revision by Hand, Days 1–7
 *AY = Angela Yu 100 Days of Code: 30–45 min by-hand warm-up, then the quest ([[Roadmap Gap Check & Angela Yu Mapping (2026-12-11)]]). Revision, not from zero: write every line yourself (no vibe coding / no AI autocomplete during the sprint), test it, commit it. Roadmap: [[Game-Map]].*
-- [ ] **Sat Dec 12 (Day 1):** AY warm-up Days 2, 5, 26 · Python revision: setup uv + pytest + git; strings, f-strings, lists, dicts, comprehensions → start Quest 1 *Prompt Toolkit* (`text_utils.py` + tests) · DSA: 2 Arrays & Hashing
+- [x] **Sat Dec 12 (Day 1):** AY warm-up Days 2, 5, 26 · Python revision: setup uv + pytest + git; strings, f-strings, lists, dicts, comprehensions → start Quest 1 *Prompt Toolkit* (`text_utils.py` + tests) · DSA: 2 Arrays & Hashing
 - [ ] **Sun Dec 13 (Day 2):** AY warm-up Days 8, 10, 12 · Python revision: functions (args/kwargs, scope, closures, lambdas) + errors & custom exceptions → finish ✅ Quest 1 *Prompt Toolkit* (`prompt_builder.py` + pytest.raises) · DSA: 2 Two Pointers
 - [ ] **Mon Dec 14 (Day 3):** AY warm-up Days 24, 30 · Python revision: pathlib, files, JSON, CSV, .env → start Quest 2 *Notes Organizer* (scan your vault's markdown files, tests with tmp_path)
 - [ ] **Tue Dec 15 (Day 4):** AY warm-up Days 16, 17 · Python revision: OOP, @dataclass, properties, dunder methods → finish ✅ Quest 2 *Notes Organizer* (Note/Vault classes, tags + wikilinks → JSON report) · DSA: 1
