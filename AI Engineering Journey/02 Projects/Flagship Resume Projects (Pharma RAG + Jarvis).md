@@ -22,10 +22,11 @@ tags:
 
 | Milestone | Weeks | What ships |
 | :--- | :---: | :--- |
-| v1 | 3–6 | Ingest public FDA labels → chunking → hybrid search (keyword + embeddings) → answers **with citations** → FastAPI + simple UI, deployed |
-| v1.1 | 7–10 | Eval set (50–100 Q&A), faithfulness/hallucination metrics, reranking; add ClinicalTrials.gov + PubMed |
-| v2 | 11–14 | LoRA fine-tune a small open model; compare quality / cost / latency vs a frontier API (Claude) on your eval set |
-| v3 | 15–18 | AWS deploy (Bedrock option), tracing, cost dashboard, PII/injection guardrails |
+| v0 | 3–4 | Pharma Label Pipeline (Big Python Project 2): openFDA ingestion, parsing, chunking |
+| v1 | 5–8 | Ingest public FDA labels → chunking → hybrid search (keyword + embeddings) → answers **with citations** → FastAPI + simple UI, deployed |
+| v1.1 | 9–12 | Eval set (50–100 Q&A), faithfulness/hallucination metrics, reranking; add ClinicalTrials.gov + PubMed |
+| v2 | 13–15 | LoRA fine-tune a small open model; compare quality / cost / latency vs a frontier API (Claude) on your eval set |
+| v3 | 16–20 | AWS deploy (Bedrock option), tracing, cost dashboard, PII/injection guardrails |
 
 **Never use internal Merck data or documents.**
 
@@ -38,11 +39,11 @@ tags:
 
 | Milestone | Weeks | What ships |
 | :--- | :---: | :--- |
-| Gateway | 1–2 | Cache, LLM client with retries, `/chat` API, rate limiter (Lesson 1 onwards) |
-| Knowledge agent | 3–6 | RAG over your vault (**reuses Project A's retrieval library**: one engine, two apps) |
-| MVP | 7–10 | Orchestrator + **Content agent** (post drafts) + **Job-search agent**; approval queue; eval per agent |
-| Fit scorer | 11–13 | Classical ML / small model scoring JD ↔ profile |
-| Production | 15–18 | **Outreach agent** (drafts only, you approve and send), AWS deploy, tracing, cost tracking |
+| Gateway | 2–3 | Big Python Project 1: FastAPI gateway with cache, LLM client, Claude streaming, rate limiter |
+| Knowledge agent | 5–8 | RAG over your vault (**reuses Project A's retrieval library**: one engine, two apps) |
+| MVP | 9–12 | Orchestrator + **Content agent** (post drafts) + **Job-search agent**; approval queue; eval per agent |
+| Fit scorer | 13–15 | Classical ML / small model scoring JD ↔ profile |
+| Production | 16–20 | **Outreach agent** (drafts only, you approve and send), AWS deploy, tracing, cost tracking |
 
 **Rules:** human approval before any email/post is sent; official APIs and site terms only; no auto-posting where platforms forbid it.
 

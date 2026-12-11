@@ -111,3 +111,39 @@ note: "One section per day. Heading format: ## YYYY-MM-DD · Title. The dashboar
 - **Watch/read:** [[Deep Analysis & Corrected Path (2026-12-11)]]
 - **Discuss:** Draft your public 2027 goals post: what will you build and ship?
 - **Log:** what it is · why it matters · my opinion
+
+## 2027-01-02 · Open data for AI projects
+- **Watch/read:** openFDA API docs (drug labels endpoint)
+- **Discuss:** What public pharma data could power a useful AI tool? What are the licensing and quality risks?
+- **Log:** what it is · why it matters · my opinion
+
+## 2027-01-03 · How embeddings are trained
+- **Watch/read:** Any explainer on contrastive learning / sentence embeddings
+- **Discuss:** Why would a general embedding model struggle with drug names? How would you test it?
+- **Log:** what it is · why it matters · my opinion
+
+## 2027-01-04 · Attention, intuitively
+- **Watch/read:** A visual explainer of self-attention
+- **Discuss:** Explain self-attention to a non-engineer in 3 sentences.
+- **Log:** what it is · why it matters · my opinion
+
+## 2027-01-05 · Why context windows keep growing
+- **Watch/read:** Any article on long-context models
+- **Discuss:** If models read 1M tokens, do we still need RAG? Argue both sides.
+- **Log:** what it is · why it matters · my opinion
+
+## 2027-01-06 · Docker and reproducibility
+- **Watch/read:** Docker getting-started docs
+- **Discuss:** Why do AI teams care so much about reproducible environments?
+- **Log:** what it is · why it matters · my opinion
+
+## 2027-01-07 · Showing your work
+- **Watch/read:** Look at 3 strong AI-engineer GitHub READMEs
+- **Discuss:** What makes a project README convince a hiring manager in 30 seconds?
+- **Log:** what it is · why it matters · my opinion
+
+## 2027-01-08 · Week recap: top AI news
+- **Watch/read:** Your inbox + one newsletter
+- **Discuss:** One news item, one opinion, one post idea.
+- **Log:** what it is · why it matters · my opinion
+

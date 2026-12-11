@@ -75,7 +75,9 @@ Built gradually; one capability per phase:
 
 ## 8b. Daily Plan & Discussion
 - Daily plan (one line per day, dashboard format `- [ ] **Sat Dec 12 (Day 1):** ...`, week headings `## Week N (Mon D – Mon D): Title`) lives in `AI Engineering Journey/00-Dashboard/Weekly-Objectives.md`. The live dashboard reads it; keep the format. The vault is a git repo auto-synced to GitHub every 5 min (sync.ps1): avoid conflicting edits.
-- **Python sprint = exactly 10 hands-on days (Dec 12 – Dec 21)**, code + pytest daily, capstone on Day 10. From Day 11, mentor picks AI topics/skills.
+- **Python sprint = exactly 10 hands-on revision days (Dec 12 – Dec 21)**: Sachin was good at Python, has been vibe coding; rebuild fluency by writing code by hand. 5 small quests + capstone (VaultSearch CLI). Then **2 big Python projects** (Days 11–22): Jarvis Gateway (FastAPI LLM gateway) and Pharma Label Pipeline (openFDA ingestion/parsing/chunking), Demo Day Jan 8. Then mentor-picked AI topics.
+- **Gamified roadmap (source of truth for levels/dates):** `AI Engineering Journey/01-Master-Roadmap/Game-Map.md` — 8 levels (Python Forge → Python Projects → Pharma RAG Quest → Agent Arena → ML Dojo → Production Citadel → System Design Summit → Bonus Cloud Architect), each with quests, a boss and a badge; all 160 Source A concepts + DSA, ML, Cloud, Career. Dashboard parses it: keep format (`## Level N · Name · Weeks a-b`, `emoji:`, `goal:`, `boss:`, `badge:`, `quest:` lines, `- [ ] ★ Skill [Area]: meaning`; areas: Python, DSA, Backend, LLM, RAG, Agents, Evals, AI System Design, AI Security, Deployment, ML, Cloud, Career).
+- Source A PDF (160 concepts): `AI Engineering Journey/16-Resources/Source A - AI Engineer Roadmap (160 concepts).pdf`.
 - **Daily 15-min AI discussion:** mentor gives a 💬 topic each day; Sachin brings one news item; brainstorm in chat; log 3 bullets. Topics live in `AI Engineering Journey/00-Dashboard/Daily-Topics.md` (heading format `## YYYY-MM-DD · Title`, then Watch/read, Discuss, Log bullets; written through 2027-01-01, add more ahead). How-to: `04 Daily Logs/Daily AI Discussion.md`.
 
 ## 9. Where Things Live
@@ -122,3 +124,4 @@ Built gradually; one capability per phase:
 - 2026-12-11: Resume reviewed; baseline note saved; profile corrected (analyst/low-code background, ARIS RAG as key story).
 - 2026-12-11: Certification roadmap set (Anthropic badges, AWS AI Practitioner, AWS GenAI Developer Pro).
 - 2026-12-11: Plan redesigned: 10-day Python sprint then AI topics; daily AI discussion topic; Weekly-Objectives holds weeks 1–3.
+- 2026-12-11: Gamified Game-Map created from Source A + all additions; Python sprint = revision with quests + capstone, then 2 big Python projects; Weekly-Objectives weeks 1–4 rewritten.
