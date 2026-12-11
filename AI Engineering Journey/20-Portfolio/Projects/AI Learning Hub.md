@@ -21,5 +21,5 @@ started: "2026-12-11"
 
 ## Milestones
 - [x] **v1 (Day 0):** Dashboard live on Vercel, vault as database, two-way PC sync
-- [x] **v1.1 (Day 0):** Redesign, focus timer, phone install, topic of the day
+- [ ] **v1.1 (Day 0):** Redesign, focus timer, phone install, topic of the day
 - [ ] **v1.2:** Two-way Google Calendar, DSA + certification tracker, post composer
