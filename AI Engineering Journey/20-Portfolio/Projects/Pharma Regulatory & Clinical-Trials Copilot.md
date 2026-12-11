@@ -21,7 +21,7 @@ target: "Live MVP by Week 13 (mid-March 2027)"
 - [ ] **v1 (Weeks 3–6):** Ingest public FDA labels → chunking → hybrid search → answers with citations → FastAPI + simple UI, deployed
 - [ ] **v1.1 (Weeks 7–10):** Eval set (50–100 Q&A), faithfulness/hallucination metrics, reranking; add ClinicalTrials.gov + PubMed
 - [ ] **v2 (Weeks 11–14):** LoRA fine-tune a small open model; compare quality / cost / latency vs a frontier API on the eval set
-- [x] **v3 (Weeks 15–18):** AWS deploy, tracing, cost dashboard, PII / prompt-injection guardrails
+- [ ] **v3 (Weeks 15–18):** AWS deploy, tracing, cost dashboard, PII / prompt-injection guardrails
 
 ## Resume-ready checklist
 - [ ] Public repo with README + architecture diagram
