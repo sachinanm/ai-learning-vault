@@ -19,20 +19,20 @@ weekly-commitment: 21 hours
 Each day has a **💬 topic** from your mentor. Bring **one AI news item** you saw that day. We brainstorm in chat; you log 3 bullets (what it is, why it matters, your opinion) in the day's log / dashboard. Good discussions become posts. Details: [[Daily AI Discussion]].
 
 ## Week 1 (Dec 12 – Dec 18): Python Forge — Revision by Hand, Days 1–7
-*Revision, not from zero: write every line yourself (no vibe coding / no AI autocomplete during the sprint), test it, commit it. Roadmap: [[Game-Map]].*
-- [ ] **Sat Dec 12 (Day 1):** Python revision: setup uv + pytest + git; strings, f-strings, lists, dicts, comprehensions → start Quest 1 *Prompt Toolkit* (`text_utils.py` + tests) · DSA: 2 Arrays & Hashing
-- [ ] **Sun Dec 13 (Day 2):** Python revision: functions (args/kwargs, scope, closures, lambdas) + errors & custom exceptions → finish ✅ Quest 1 *Prompt Toolkit* (`prompt_builder.py` + pytest.raises) · DSA: 2 Two Pointers
-- [ ] **Mon Dec 14 (Day 3):** Python revision: pathlib, files, JSON, CSV, .env → start Quest 2 *Notes Organizer* (scan your vault's markdown files, tests with tmp_path)
-- [ ] **Tue Dec 15 (Day 4):** Python revision: OOP, @dataclass, properties, dunder methods → finish ✅ Quest 2 *Notes Organizer* (Note/Vault classes, tags + wikilinks → JSON report) · DSA: 1
-- [ ] **Wed Dec 16 (Day 5):** Python revision: type hints + Pydantic → start Quest 3 *LLM Response Validator* (validate fake LLM JSON, test invalid cases)
-- [ ] **Thu Dec 17 (Day 6):** Python revision: generators, decorators, context managers → finish ✅ Quest 3 (`@retry`, timer, generator chunker, all tested) · DSA: 1 Sliding Window
+*AY = Angela Yu 100 Days of Code: 30–45 min by-hand warm-up, then the quest ([[Roadmap Gap Check & Angela Yu Mapping (2026-12-11)]]). Revision, not from zero: write every line yourself (no vibe coding / no AI autocomplete during the sprint), test it, commit it. Roadmap: [[Game-Map]].*
+- [ ] **Sat Dec 12 (Day 1):** AY warm-up Days 2, 5, 26 · Python revision: setup uv + pytest + git; strings, f-strings, lists, dicts, comprehensions → start Quest 1 *Prompt Toolkit* (`text_utils.py` + tests) · DSA: 2 Arrays & Hashing
+- [ ] **Sun Dec 13 (Day 2):** AY warm-up Days 8, 10, 12 · Python revision: functions (args/kwargs, scope, closures, lambdas) + errors & custom exceptions → finish ✅ Quest 1 *Prompt Toolkit* (`prompt_builder.py` + pytest.raises) · DSA: 2 Two Pointers
+- [ ] **Mon Dec 14 (Day 3):** AY warm-up Days 24, 30 · Python revision: pathlib, files, JSON, CSV, .env → start Quest 2 *Notes Organizer* (scan your vault's markdown files, tests with tmp_path)
+- [ ] **Tue Dec 15 (Day 4):** AY warm-up Days 16, 17 · Python revision: OOP, @dataclass, properties, dunder methods → finish ✅ Quest 2 *Notes Organizer* (Note/Vault classes, tags + wikilinks → JSON report) · DSA: 1
+- [ ] **Wed Dec 16 (Day 5):** AY warm-up Day 34 · Python revision: type hints + Pydantic → start Quest 3 *LLM Response Validator* (validate fake LLM JSON, test invalid cases)
+- [ ] **Thu Dec 17 (Day 6):** AY warm-up Days 54–55 decorators · Python revision: generators, decorators, context managers → finish ✅ Quest 3 (`@retry`, timer, generator chunker, all tested) · DSA: 1 Sliding Window
 - [ ] **Fri Dec 18 (Day 7):** pytest deep dive (fixtures, parametrize, mocking) → raise Quests 1–3 to 80% coverage + weekly review
 - **Week 1 Exit Gate:** 3 quests done, tested, committed; daily logs with real hours.
 
 ## Week 2 (Dec 19 – Dec 25): Python Forge Days 8–10 + Capstone → Big Project 1 Starts
 - [ ] **Sat Dec 19 (Day 8):** ✅ Quest 4 *TTL Cache* ([[M04 - Lesson 1 - Anatomy of a Production LLM App (HLD + TTL Cache)]]) with fake clock + Lesson 1 design question · First LinkedIn post · DSA: 2 timed
-- [ ] **Sun Dec 20 (Day 9):** asyncio + httpx → ✅ Quest 5 *Concurrent API Fetcher* (public openFDA endpoints, timeouts, backoff, mocked tests) · DSA: 2
-- [ ] **Mon Dec 21 (Day 10):** 🏆 Capstone *VaultSearch CLI*: index your vault, TF-IDF search from scratch, chunk + JSON export, argparse, logging, README, GitHub · **Python Forge boss**
+- [ ] **Sun Dec 20 (Day 9):** AY warm-up Days 33, 35, 37 · asyncio + httpx → ✅ Quest 5 *Concurrent API Fetcher* (public openFDA endpoints, timeouts, backoff, mocked tests) · DSA: 2
+- [ ] **Mon Dec 21 (Day 10):** AY reference Days 39–40 · 🏆 Capstone *VaultSearch CLI*: index your vault, TF-IDF search from scratch, chunk + JSON export, argparse, logging, README, GitHub · **Python Forge boss**
 - [ ] **Tue Dec 22 (Day 11):** Big Project 1 *Jarvis Gateway*: FastAPI skeleton, Pydantic schemas, /health, API tests (HTTP & REST, API design)
 - [ ] **Wed Dec 23 (Day 12):** Big Project 1: /chat using your TTL cache + async client (mocked LLM), error formats, idempotency key · DSA: 1
 - [ ] **Thu Dec 24 (Day 13):** Big Project 1: first real Claude API call (key in .env) + streaming via SSE · Claude 101 course

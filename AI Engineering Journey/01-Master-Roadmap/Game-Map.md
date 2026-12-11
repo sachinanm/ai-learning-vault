@@ -23,6 +23,8 @@ source: "Source A (160 concepts, 8 areas) + mentor additions (Python, DSA, ML, C
 
 **Milestones**: 2026-12-21 Python Forge done (VaultSearch CLI) · 2026-12-27 Jarvis Gateway live · 2027-01-02 Pharma Label Pipeline live · 2027-01-08 Demo Day · 2027-02-05 Pharma Copilot v1 live · 2027-03-05 Jarvis MVP live · 2027-03-13 🚀 start applying · 2027-04-30 both flagships on AWS · 2027-05-28 interview-ready · 2027-06-11 AWS SAA.
 
+**Practice**: every skill line ends with `| ex:` — a hands-on exercise. **AY = Angela Yu's 100 Days of Code (Python)** day numbers: use those days as by-hand warm-ups in Level 1; skip the Turtle, Tkinter-UI, Selenium and web-design days. Gap check vs Krish Naik's Agentic AI roadmap and roadmap.sh: [[Roadmap Gap Check & Angela Yu Mapping (2026-12-11)]].
+
 **Flagship projects**: [[Flagship Resume Projects (Pharma RAG + Jarvis)]] · Source A PDF: `16-Resources/Source A - AI Engineer Roadmap (160 concepts).pdf`
 
 ## Level 1 · Python Forge · Weeks 1-2
@@ -38,22 +40,24 @@ quest: Concurrent API Fetcher — async httpx calls to public openFDA endpoints 
 
 *Dec 12 – Dec 21, 2026 (Days 1–10)*
 
-- [ ] ★ Core types & comprehensions [Python]: strings, lists, dicts, sets, f-strings
-- [ ] ★ Functions & scope [Python]: args/kwargs, closures, default-argument pitfall
-- [ ] ★ Errors & exceptions [Python]: try/except, custom errors, fail loudly
-- [ ] Files, pathlib, JSON & .env [Python]: load documents and secrets safely
-- [ ] OOP & dataclasses [Python]: model messages and conversations
-- [ ] Type hints & Pydantic [Python]: validate data at the boundary
-- [ ] Generators, decorators & context managers [Python]: streaming, retries, timing
-- [ ] pytest: fixtures, parametrize, mocking [Python]: prove your code works
-- [ ] asyncio + httpx [Python]: many API calls at once without blocking
-- [ ] uv, git & ruff workflow [Python]: a clean, reproducible project
-- [ ] TTL cache with injected clock [Backend]: Lesson 1, first Jarvis component
-- [ ] Retries & backoff [Backend]: retry failures without hammering the server
-- [ ] Timeouts [Backend]: never wait forever on a dependency
-- [ ] NeetCode: Arrays & Hashing, Two Pointers, Sliding Window [DSA]: ~10 problems
-- [ ] Model slot: the 4-family model map [LLM]: closed, open-weight, special-purpose, small
-- [ ] Daily AI discussion habit started [Career]: topic + news + 3-bullet log
+- [ ] ★ Core types & comprehensions [Python]: strings, lists, dicts, sets, f-strings | ex: AY Days 2, 5 & 26 by hand (tip calculator, password generator, NATO comprehension) + Quest 1 text_utils with 5 tests
+- [ ] ★ Functions & scope [Python]: args/kwargs, closures, default-argument pitfall | ex: AY Days 8, 10, 12 (Caesar cipher, calculator, scope) + prompt_builder with keyword-only args and 4 tests
+- [ ] ★ Errors & exceptions [Python]: try/except, custom errors, fail loudly | ex: AY Day 13 debugging + Day 30 exceptions; raise PromptTooLongError and test it with pytest.raises
+- [ ] Files, pathlib, JSON & .env [Python]: load documents and secrets safely | ex: AY Day 24 mail merge + Day 30 JSON (logic only, skip Tkinter); Notes Organizer reads every .md in your vault into JSON
+- [ ] OOP & dataclasses [Python]: model messages and conversations | ex: AY Days 16–17 (OOP coffee machine, quiz game) → Note and Vault classes with __repr__ and __len__, tested
+- [ ] Type hints & Pydantic [Python]: validate data at the boundary | ex: AY Day 34 type hints (skip the GUI) → LLMAnswer Pydantic model; test 3 invalid payloads
+- [ ] Generators, decorators & context managers [Python]: streaming, retries, timing | ex: AY Days 54–55 decorator lessons → @retry(max_attempts=3), timer context manager, overlapping chunk generator, all tested
+- [ ] pytest: fixtures, parametrize, mocking [Python]: prove your code works | ex: Parametrize 10 chunker cases, a temp-vault fixture, mock sleep inside @retry
+- [ ] asyncio + httpx [Python]: many API calls at once without blocking | ex: AY Days 33 & 35 (API endpoints, keys, env vars) with requests, then rewrite with async httpx + gather for 5 openFDA calls
+- [ ] uv, git & ruff workflow [Python]: a clean, reproducible project | ex: New repo with uv init, ruff + pytest in a pre-commit hook, 5 meaningful commits
+- [ ] Git branches & pull requests [Python]: work like a team | ex: Feature branch per quest, open a PR to yourself, review the diff, merge
+- [ ] pandas basics [Python]: analyse logs and eval results | ex: AY Day 25 (States game, data part) → load your daily-log hours into pandas, weekly totals and a chart
+- [ ] TTL cache with injected clock [Backend]: Lesson 1, first Jarvis component | ex: Lesson 1 spec: TTLCache with FakeClock, 7 tests incl. the exact-expiry boundary
+- [ ] Retries & backoff [Backend]: retry failures without hammering the server | ex: Exponential backoff with jitter; test the delay sequence with a fake sleep
+- [ ] Timeouts [Backend]: never wait forever on a dependency | ex: httpx timeout against a slow mock server; test it raises within 1 s
+- [ ] NeetCode: Arrays & Hashing, Two Pointers, Sliding Window [DSA]: ~10 problems | ex: Two Sum, Valid Anagram, Group Anagrams, Valid Palindrome, 3Sum, Buy/Sell Stock, Longest Substring Without Repeating
+- [ ] Model slot: the 4-family model map [LLM]: closed, open-weight, special-purpose, small | ex: Fill 3 rows of your Model Encyclopedia using the 5-question filter
+- [ ] Daily AI discussion habit started [Career]: topic + news + 3-bullet log | ex: Log 7 discussions with 3 bullets each in Daily AI Discussion
 
 ## Level 2 · Python Projects · Weeks 2-4
 emoji: 🛠️
@@ -65,36 +69,37 @@ quest: Big Project 2: Pharma Label Pipeline — openFDA drug-label client, secti
 
 *Dec 22, 2026 – Jan 8, 2027 (Days 11–28)*
 
-- [ ] ★ HTTP & REST [Backend]: methods, status codes, resources
-- [ ] ★ API design [Backend]: endpoints, versioning, pagination, error formats
-- [ ] ★ Auth: JWT / OAuth [Backend]: who the user is and what they may do
-- [ ] Rate limiting [Backend]: token bucket in front of /chat
-- [ ] Idempotency [Backend]: same request twice, same result
-- [ ] WebSockets / SSE [Backend]: stream tokens to the client
-- [ ] Logging [Backend]: structured, searchable logs
-- [ ] ★ Tokenization [LLM]: how text becomes tokens
-- [ ] ★ Transformers [LLM]: the architecture behind every LLM
-- [ ] ★ Self-attention [LLM]: how tokens look at each other
-- [ ] Context window [LLM]: how much the model can read at once
-- [ ] KV cache [LLM]: why long chats get slower and costlier
-- [ ] Temperature & top-p [LLM]: control randomness
-- [ ] System prompts [LLM]: set the model's role and rules
-- [ ] Few-shot prompting [LLM]: teach by examples
-- [ ] Structured outputs [LLM]: reliable JSON with Pydantic
-- [ ] Function calling [LLM]: let the model request tools
-- [ ] Reasoning models [LLM]: think-before-answer models and their cost
-- [ ] Prompt caching [LLM]: reuse repeated prompt prefixes cheaply
-- [ ] Token pricing [LLM]: estimate cost per request
-- [ ] Hallucinations [LLM]: why they happen and how to reduce them
-- [ ] Multimodal input [LLM]: images and documents as input
-- [ ] Streaming [LLM]: show tokens as they arrive
-- [ ] Fine-tune vs prompt [LLM]: when prompting is enough
-- [ ] Claude 101 + Claude Code 101 + AI Fluency courses [LLM]: Anthropic Academy badges
-- [ ] Building with the Claude API course [LLM]: Anthropic Academy badge
-- [ ] First SKILL.md: daily-log-reviewer [Agents]: your first agent skill
-- [ ] Model slots: Claude, GPT, Gemini families [LLM]: weekly 30-min deep look
-- [ ] NeetCode: Stack, Binary Search [DSA]: ~10 problems
-- [ ] First LinkedIn post + resume quick fixes [Career]: headline, one page, numbers
+- [ ] ★ HTTP & REST [Backend]: methods, status codes, resources | ex: curl GET/POST against your FastAPI app; explain every status code you get
+- [ ] ★ API design [Backend]: endpoints, versioning, pagination, error formats | ex: Design /v1/chat request, response and error JSON; tests for 400, 422 and 429
+- [ ] ★ Auth: JWT / OAuth [Backend]: who the user is and what they may do | ex: API-key header auth on the gateway, then a JWT-protected route with an expiry test
+- [ ] Rate limiting [Backend]: token bucket in front of /chat | ex: Token bucket per API key in front of /chat; test 429 after a burst using a fake clock
+- [ ] Idempotency [Backend]: same request twice, same result | ex: Idempotency-Key header returns the stored response for duplicates; test a double POST
+- [ ] WebSockets / SSE [Backend]: stream tokens to the client | ex: Stream Claude tokens via SSE; consume them in a test with httpx streaming
+- [ ] Logging [Backend]: structured, searchable logs | ex: JSON logs with request_id, latency_ms, tokens; trace one request end to end
+- [ ] ★ Tokenization [LLM]: how text becomes tokens | ex: Count tokens for 5 texts (English, Hindi, code, JSON) and compare with word counts
+- [ ] ★ Transformers [LLM]: the architecture behind every LLM | ex: Draw a transformer block from memory and explain each part in 5 lines
+- [ ] ★ Self-attention [LLM]: how tokens look at each other | ex: Compute attention for 3 tokens by hand in NumPy (Q, K, V, softmax)
+- [ ] Context window [LLM]: how much the model can read at once | ex: Send a full FDA label, hit the limit, then write a fit_to_context() function
+- [ ] KV cache [LLM]: why long chats get slower and costlier | ex: Measure time-to-first-token vs per-token latency in your gateway and explain the gap
+- [ ] Temperature & top-p [LLM]: control randomness | ex: Same prompt at temperature 0, 0.7 and 1.0, 5 runs each; measure answer variety
+- [ ] System prompts [LLM]: set the model's role and rules | ex: Strict pharma-safety system prompt; test 5 off-topic questions it must refuse
+- [ ] Few-shot prompting [LLM]: teach by examples | ex: Classify 20 label sentences zero-shot vs 3-shot; compare accuracy
+- [ ] Structured outputs [LLM]: reliable JSON with Pydantic | ex: Extract {drug, dose, warnings} from labels into Pydantic; retry on validation error
+- [ ] Function calling [LLM]: let the model request tools | ex: Give Claude a get_drug_label(name) tool and run the tool-use loop yourself
+- [ ] Reasoning models [LLM]: think-before-answer models and their cost | ex: Tricky dosage maths with and without extended thinking; compare accuracy, latency, cost
+- [ ] Prompt caching [LLM]: reuse repeated prompt prefixes cheaply | ex: Cache a long system prompt; log input-token cost before and after
+- [ ] Token pricing [LLM]: estimate cost per request | ex: Cost calculator (tokens × price per model); estimate 10k queries/day
+- [ ] Hallucinations [LLM]: why they happen and how to reduce them | ex: 10 questions with vs without retrieved context; count fabricated facts
+- [ ] Multimodal input [LLM]: images and documents as input | ex: Send a screenshot of a label table and extract it to JSON
+- [ ] Speech & vision APIs [LLM]: transcribe and describe | ex: Transcribe a 1-min voice note with a speech-to-text API, then summarise it with Claude
+- [ ] Streaming [LLM]: show tokens as they arrive | ex: CLI chatbot that prints tokens live with a running token counter (Source A Area 2 build)
+- [ ] Fine-tune vs prompt [LLM]: when prompting is enough | ex: One-page decision guide with 3 pharma scenarios
+- [ ] Claude 101 + Claude Code 101 + AI Fluency courses [LLM]: Anthropic Academy badges | ex: Finish all three, post the badges, note 3 tips you'll use daily
+- [ ] Building with the Claude API course [LLM]: Anthropic Academy badge | ex: Complete it and port one lesson exercise into your gateway
+- [ ] First SKILL.md: daily-log-reviewer [Agents]: your first agent skill | ex: Write daily-log-reviewer SKILL.md and test it on 3 of your logs
+- [ ] Model slots: Claude, GPT, Gemini families [LLM]: weekly 30-min deep look | ex: Encyclopedia rows for each family's big/medium/small tiers
+- [ ] NeetCode: Stack, Binary Search [DSA]: ~10 problems | ex: Valid Parentheses, Min Stack, Daily Temperatures, Binary Search, Search Rotated Array, Koko Eating Bananas
+- [ ] First LinkedIn post + resume quick fixes [Career]: headline, one page, numbers | ex: Post "I built a TTL cache…" with a code screenshot and one number
 
 ## Level 3 · Pharma RAG Quest · Weeks 5-8
 emoji: 📚
@@ -106,40 +111,41 @@ quest: Eval Set v1 — 50 pharma questions with expected answers and sources
 
 *Jan 9 – Feb 5, 2027*
 
-- [ ] ★ Embeddings [RAG]: meaning as vectors
-- [ ] ★ Cosine similarity [RAG]: how close two meanings are
-- [ ] ★ Chunking [RAG]: split documents the right way
-- [ ] Vector databases [RAG]: Qdrant (your ARIS experience)
-- [ ] pgvector [RAG]: vectors inside Postgres
-- [ ] HNSW index [RAG]: fast approximate search
-- [ ] Metadata filters [RAG]: filter by drug, date, section
-- [ ] BM25 [RAG]: classic keyword search
-- [ ] Hybrid search [RAG]: keyword + semantic together
-- [ ] Reranking [RAG]: reorder results with a stronger model
-- [ ] Query rewriting [RAG]: fix vague user questions
-- [ ] HyDE [RAG]: search with a hypothetical answer
-- [ ] Contextual retrieval [RAG]: add context to chunks before embedding
-- [ ] Parent-child chunks [RAG]: search small, return big
-- [ ] Document parsing [RAG]: PDFs, tables, sections
-- [ ] Citations [RAG]: show the source of every answer
-- [ ] GraphRAG [RAG]: retrieval over entity graphs
-- [ ] Agentic RAG [RAG]: the agent decides what to retrieve
-- [ ] Recall@k [RAG]: did we find the right chunk?
-- [ ] MRR & nDCG [RAG]: how high the right answer ranks
-- [ ] Postgres, indexes & transactions [Backend]: the default database done right
-- [ ] Redis caching [Backend]: hot data in memory
-- [ ] Docker [Backend]: package the app to run anywhere
-- [ ] ★ Golden datasets [Evals]: your 50-question test set
-- [ ] ★ Error analysis [Evals]: read failures, find patterns
-- [ ] ★ LLM as a judge [Evals]: grade answers with a model
-- [ ] Faithfulness & answer relevance [Evals]: grounded and on-topic
-- [ ] Context precision & recall [Evals]: retrieval quality
-- [ ] AWS basics: IAM + S3 [Cloud]: first steps on AWS
-- [ ] AWS Certified AI Practitioner (AIF-C01) [Cloud]: ~Week 8–9
-- [ ] Claude Platform 101 + Claude Code in action [LLM]: Anthropic Academy badges
-- [ ] Model slots: embeddings, Llama, Qwen & DeepSeek [LLM]: weekly deep look
-- [ ] NeetCode: Linked List, Trees [DSA]: ~15 problems
-- [ ] Blog post #1: Pharma Copilot architecture [Career]: HLD + eval numbers
+- [ ] ★ Embeddings [RAG]: meaning as vectors | ex: Embed 200 label chunks; plot them in 2D with PCA and spot clusters
+- [ ] ★ Cosine similarity [RAG]: how close two meanings are | ex: Implement cosine from scratch (M02) and verify against NumPy on 100 pairs
+- [ ] ★ Chunking [RAG]: split documents the right way | ex: Fixed vs overlap vs section-aware chunking on 10 labels: chunk counts and hit rate
+- [ ] Vector databases [RAG]: Qdrant (your ARIS experience) | ex: Load chunks into Qdrant (Docker), query top-5 with payloads
+- [ ] pgvector [RAG]: vectors inside Postgres | ex: Same data in Postgres + pgvector; compare code and speed with Qdrant
+- [ ] HNSW index [RAG]: fast approximate search | ex: Tune HNSW m/ef in Qdrant; chart recall vs latency
+- [ ] Metadata filters [RAG]: filter by drug, date, section | ex: Filter by drug and section; test the wrong-drug leak case
+- [ ] BM25 [RAG]: classic keyword search | ex: BM25 scoring (rank_bm25 or your own) vs your TF-IDF capstone
+- [ ] Hybrid search [RAG]: keyword + semantic together | ex: Reciprocal Rank Fusion of BM25 + vectors; Recall@5 vs each alone
+- [ ] Reranking [RAG]: reorder results with a stronger model | ex: Cross-encoder reranker on the top-20; measure the MRR change
+- [ ] Query rewriting [RAG]: fix vague user questions | ex: LLM rewrites 20 vague questions; compare retrieval before and after
+- [ ] HyDE [RAG]: search with a hypothetical answer | ex: Embed a hypothetical answer and search with it; compare with the plain query
+- [ ] Contextual retrieval [RAG]: add context to chunks before embedding | ex: Prepend a 1-line document summary to each chunk before embedding; measure recall
+- [ ] Parent-child chunks [RAG]: search small, return big | ex: Index small chunks, return the parent section; compare answer quality
+- [ ] Document parsing [RAG]: PDFs, tables, sections | ex: Parse 5 PDF labels with tables (use your OCR experience), keeping section headers
+- [ ] Citations [RAG]: show the source of every answer | ex: Every answer cites [label, section]; test the cited text really contains the claim
+- [ ] GraphRAG [RAG]: retrieval over entity graphs | ex: Tiny drug→interaction graph from 20 labels; answer one multi-hop question
+- [ ] Agentic RAG [RAG]: the agent decides what to retrieve | ex: Model searches again when confidence is low; log its decisions
+- [ ] Recall@k [RAG]: did we find the right chunk? | ex: Recall@1/5/10 on your 50-question set
+- [ ] MRR & nDCG [RAG]: how high the right answer ranks | ex: Implement MRR and nDCG from scratch; report before/after reranking
+- [ ] Postgres, indexes & transactions [Backend]: the default database done right | ex: Labels + chunks schema with indexes; EXPLAIN ANALYZE a slow query and fix it; ingest inside a transaction
+- [ ] Redis caching [Backend]: hot data in memory | ex: Cache retrieval results in Redis with TTL; measure hit rate
+- [ ] Docker [Backend]: package the app to run anywhere | ex: Dockerfile + docker-compose (app + Qdrant + Postgres) started with one command
+- [ ] Streamlit or Gradio demo UI [Python]: a demo anyone can click | ex: Streamlit front-end for Pharma Copilot with clickable source links
+- [ ] ★ Golden datasets [Evals]: your 50-question test set | ex: 50 pharma Q&A with expected answer and source section
+- [ ] ★ Error analysis [Evals]: read failures, find patterns | ex: Label 30 failures by type (retrieval miss, wrong chunk, hallucination); fix the top type
+- [ ] ★ LLM as a judge [Evals]: grade answers with a model | ex: Rubric judge prompt; check agreement with your own grades on 20 items
+- [ ] Faithfulness & answer relevance [Evals]: grounded and on-topic | ex: Score all 50 for faithfulness and relevance; set a pass threshold
+- [ ] Context precision & recall [Evals]: retrieval quality | ex: Context precision/recall per query; investigate the worst 5
+- [ ] AWS basics: IAM + S3 [Cloud]: first steps on AWS | ex: Least-privilege IAM user; upload/download labels to S3 with boto3
+- [ ] AWS Certified AI Practitioner (AIF-C01) [Cloud]: ~Week 8–9 | ex: 2 practice tests at 80%+, then book
+- [ ] Claude Platform 101 + Claude Code in action [LLM]: Anthropic Academy badges | ex: Complete it; try batching or prompt caching in your project
+- [ ] Model slots: embeddings, Llama, Qwen & DeepSeek [LLM]: weekly deep look | ex: Encyclopedia rows + run one open model locally with Ollama
+- [ ] NeetCode: Linked List, Trees [DSA]: ~15 problems | ex: Reverse List, Merge Two Lists, List Cycle, Invert Tree, Max Depth, Level Order, Validate BST
+- [ ] Blog post #1: Pharma Copilot architecture [Career]: HLD + eval numbers | ex: 1,000-word post with HLD diagram and eval table
 
 ## Level 4 · Agent Arena · Weeks 9-12
 emoji: 🤖
@@ -151,36 +157,38 @@ quest: Post Drafter agent — turns a daily log into a LinkedIn draft you approv
 
 *Feb 6 – Mar 5, 2027*
 
-- [ ] ★ Tool calling [Agents]: the model uses your functions
-- [ ] ★ Agent loop [Agents]: think, act, observe, repeat
-- [ ] ★ ReAct [Agents]: reasoning + acting pattern
-- [ ] Planning [Agents]: break goals into steps
-- [ ] Reflection [Agents]: self-critique and retry
-- [ ] Short-term memory [Agents]: the current conversation
-- [ ] Long-term memory [Agents]: remember across sessions
-- [ ] MCP servers [Agents]: expose tools to any agent
-- [ ] MCP clients [Agents]: connect agents to tools
-- [ ] Context engineering [Agents]: put the right info in the window
-- [ ] Context compaction [Agents]: summarise to stay within limits
-- [ ] Multi-agent handoffs [Agents]: pass work between agents
-- [ ] Orchestrator-worker [Agents]: Jarvis's core pattern
-- [ ] State & checkpoints [Agents]: resume after failure
-- [ ] Human in the loop [Agents]: you approve before anything is sent
-- [ ] Stop conditions [Agents]: know when to stop
-- [ ] Error recovery [Agents]: handle tool failures gracefully
-- [ ] Agent frameworks [Agents]: LangGraph after building raw
-- [ ] A2A protocol [Agents]: agents talking to agents
-- [ ] Computer use [Agents]: agents operating apps
-- [ ] Pairwise comparison & rubric scoring [Evals]: compare versions fairly
-- [ ] Tool-call accuracy & trajectory evals [Evals]: did the agent act right?
-- [ ] Regression suites & evals in CI [Evals]: block bad changes
-- [ ] Tracing & prompt versioning [Evals]: see and version every step
-- [ ] Message queues, background jobs & webhooks [Backend]: async work for agents
-- [ ] Claude courses: tool use, MCP intro + advanced, agent skills, subagents, evals [Agents]: Anthropic Academy badges
-- [ ] SKILL.md: code-review-mentor + post-drafter [Agents]: Jarvis Content agent seed
-- [ ] Model slots: Mistral, Nemotron, small models, model cards [LLM]: weekly deep look
-- [ ] NeetCode: Graphs, Heaps [DSA]: ~15 problems
-- [ ] Resume rewrite + LinkedIn repositioning [Career]: lead with AI projects (Week 12)
+- [ ] ★ Tool calling [Agents]: the model uses your functions | ex: 3 tools (search_jobs, read_vault, draft_post) with JSON schemas, each unit-tested
+- [ ] ★ Agent loop [Agents]: think, act, observe, repeat | ex: Think→act→observe loop in under 60 lines, no framework
+- [ ] ★ ReAct [Agents]: reasoning + acting pattern | ex: Add Thought/Action/Observation logs; solve a 2-step task
+- [ ] Planning [Agents]: break goals into steps | ex: Plan-then-execute vs no plan on 10 tasks; compare success
+- [ ] Reflection [Agents]: self-critique and retry | ex: Critic step reviews a draft post and requests one revision
+- [ ] Short-term memory [Agents]: the current conversation | ex: Last N turns + summary; test it remembers a fact from turn 1
+- [ ] Long-term memory [Agents]: remember across sessions | ex: Store preferences in SQLite or a vector store; recall them next session
+- [ ] MCP servers [Agents]: expose tools to any agent | ex: MCP server exposing vault_search and daily_log tools
+- [ ] MCP clients [Agents]: connect agents to tools | ex: Connect Claude Desktop or your agent to your MCP server and call both tools
+- [ ] Context engineering [Agents]: put the right info in the window | ex: Decide what goes in the Job-search agent's window; measure tokens per call
+- [ ] Context compaction [Agents]: summarise to stay within limits | ex: Auto-summarise history past 4k tokens; test key facts survive
+- [ ] Multi-agent handoffs [Agents]: pass work between agents | ex: Job-search agent hands a role to the Outreach drafter with a structured payload
+- [ ] Orchestrator-worker [Agents]: Jarvis's core pattern | ex: Orchestrator routes 10 requests to the right worker; log routing accuracy
+- [ ] State & checkpoints [Agents]: resume after failure | ex: Persist state after each step; kill the process and resume mid-task
+- [ ] Human in the loop [Agents]: you approve before anything is sent | ex: Approval queue: drafts wait for your "approve" before anything leaves
+- [ ] Stop conditions [Agents]: know when to stop | ex: Max steps, budget and done-detection; test that a looping prompt stops
+- [ ] Error recovery [Agents]: handle tool failures gracefully | ex: Inject tool failures (timeout, 500); agent retries or degrades gracefully
+- [ ] Agent frameworks [Agents]: LangGraph after building raw | ex: Read LangGraph's core concepts and map them onto your raw agent loop
+- [ ] LangChain / LangGraph hands-on [Agents]: the framework most job posts name | ex: Rebuild the Post Drafter in LangGraph; compare code size and control with your raw version
+- [ ] CrewAI / AutoGen awareness [Agents]: other popular multi-agent frameworks | ex: Read the docs; 5-line comparison table vs LangGraph
+- [ ] A2A protocol [Agents]: agents talking to agents | ex: Sketch Agent Cards for Jarvis agents from the A2A spec
+- [ ] Computer use [Agents]: agents operating apps | ex: Run a computer-use demo in a sandbox VM; list 3 risks you saw
+- [ ] Pairwise comparison & rubric scoring [Evals]: compare versions fairly | ex: Prompt v1 vs v2 pairwise on 30 items with a rubric judge
+- [ ] Tool-call accuracy & trajectory evals [Evals]: did the agent act right? | ex: 20 tasks with expected tool calls; score the agent's trajectories
+- [ ] Regression suites & evals in CI [Evals]: block bad changes | ex: GitHub Action runs evals on every PR and fails below threshold
+- [ ] Tracing & prompt versioning [Evals]: see and version every step | ex: Trace every LLM/tool call (Langfuse or OpenTelemetry); version prompts in git
+- [ ] Message queues, background jobs & webhooks [Backend]: async work for agents | ex: Job queue (RQ, Celery or asyncio) for job-search runs + a webhook receiver
+- [ ] Claude courses: tool use, MCP intro + advanced, agent skills, subagents, evals [Agents]: Anthropic Academy badges | ex: Finish all; post 2 badges
+- [ ] SKILL.md: code-review-mentor + post-drafter [Agents]: Jarvis Content agent seed | ex: Write both skills; test each on 3 real inputs
+- [ ] Model slots: Mistral, Nemotron, small models, model cards [LLM]: weekly deep look | ex: Encyclopedia rows; read one model card end to end
+- [ ] NeetCode: Graphs, Heaps [DSA]: ~15 problems | ex: Number of Islands, Clone Graph, Course Schedule, Kth Largest, Top K Frequent, Merge K Lists
+- [ ] Resume rewrite + LinkedIn repositioning [Career]: lead with AI projects (Week 12) | ex: AI headline + Projects section; get 2 peer reviews
 
 ## Level 5 · ML Dojo · Weeks 13-15
 emoji: 🧠
@@ -192,21 +200,23 @@ quest: Mini-GPT — transformer from scratch trained on a tiny dataset
 
 *Mar 6 – Mar 26, 2027*
 
-- [ ] ★ Train/val/test & overfitting [ML]: honest evaluation, no leakage
-- [ ] ★ Metrics: precision, recall, F1 [ML]: measure classifiers properly
-- [ ] ★ Loss & gradient descent [ML]: how models learn
-- [ ] Classical models: sklearn, XGBoost [ML]: when a cheap model beats an LLM
-- [ ] Statistics & A/B basics [ML]: confidence, significance
-- [ ] PyTorch tensors & autograd [ML]: the training toolkit
-- [ ] Transformer from scratch [ML]: attention in your own code
-- [ ] Hugging Face models & datasets [ML]: read model cards, load models
-- [ ] LoRA [LLM]: cheap fine-tuning with small adapters
-- [ ] Quantization [LLM]: 8-bit / 4-bit models
-- [ ] Distillation [LLM]: big model teaches small model
-- [ ] JD-fit scoring model [ML]: Jarvis ranks jobs for you
-- [ ] Model slots: Ollama vs vLLM, quantization, benchmarks [LLM]: weekly deep look
-- [ ] NeetCode: Dynamic Programming basics [DSA]: ~10 problems
-- [ ] 🚀 Start applying + referrals (Mar 13) [Career]: Job Hunt unlocked
+- [ ] ★ Train/val/test & overfitting [ML]: honest evaluation, no leakage | ex: Split a dataset properly, overtrain on purpose, plot train vs val curves
+- [ ] ★ Metrics: precision, recall, F1 [ML]: measure classifiers properly | ex: Confusion matrix and P/R/F1 by hand on 20 predictions, then with sklearn
+- [ ] ★ Loss & gradient descent [ML]: how models learn | ex: Gradient descent for linear regression in NumPy from scratch
+- [ ] Classical models: sklearn, XGBoost [ML]: when a cheap model beats an LLM | ex: Logistic regression vs XGBoost on tabular data (AY Day 81 housing-price style)
+- [ ] Statistics & A/B basics [ML]: confidence, significance | ex: Bootstrap a confidence interval for your eval accuracy; simulate an A/B test
+- [ ] PyTorch tensors & autograd [ML]: the training toolkit | ex: Tensors, autograd and a 2-layer MLP on MNIST
+- [ ] Transformer from scratch [ML]: attention in your own code | ex: Follow Karpathy's GPT lecture; train a char-level model on FDA text
+- [ ] Hugging Face models & datasets [ML]: read model cards, load models | ex: Load a model and dataset from Hugging Face, run inference, read the model card
+- [ ] Classic NLP: BoW, TF-IDF, Word2vec [ML]: text to numbers before LLMs | ex: Train Word2vec (gensim) on FDA label text; find nearest words to 'hepatotoxicity'
+- [ ] RNN / LSTM intuition [ML]: why transformers replaced them | ex: Tiny char-level LSTM in PyTorch + one-page note on its limits
+- [ ] LoRA [LLM]: cheap fine-tuning with small adapters | ex: LoRA fine-tune a small open model on 500 pharma Q&A pairs (Colab GPU)
+- [ ] Quantization [LLM]: 8-bit / 4-bit models | ex: Same model in 16-bit vs 4-bit: memory, speed, quality
+- [ ] Distillation [LLM]: big model teaches small model | ex: Train the small model on Claude's answers; compare with the base model
+- [ ] JD-fit scoring model [ML]: Jarvis ranks jobs for you | ex: Label 100 JDs fit/no-fit, train a classifier, report F1
+- [ ] Model slots: Ollama vs vLLM, quantization, benchmarks [LLM]: weekly deep look | ex: Run Ollama locally and benchmark tokens/sec
+- [ ] NeetCode: Dynamic Programming basics [DSA]: ~10 problems | ex: Climbing Stairs, House Robber, Coin Change, LIS, Word Break
+- [ ] 🚀 Start applying + referrals (Mar 13) [Career]: Job Hunt unlocked | ex: 10 targeted applications + 5 referral requests per week
 
 ## Level 6 · Production Citadel · Weeks 16-20
 emoji: 🏰
@@ -218,37 +228,39 @@ quest: Open-model bench — vLLM vs API: cost per 1K requests and p95 latency
 
 *Mar 27 – Apr 30, 2027*
 
-- [ ] ★ Prompt injection [AI Security]: inputs that hijack the model
-- [ ] ★ Indirect injection [AI Security]: attacks hidden in documents and web pages
-- [ ] ★ Jailbreaks [AI Security]: bypassing safety rules
-- [ ] OWASP LLM Top 10 [AI Security]: the standard risk list
-- [ ] Input guardrails & output validation [AI Security]: check both ends
-- [ ] PII redaction & data leakage [AI Security]: critical in pharma
-- [ ] Least-privilege tools & tool sandboxing [AI Security]: limit what agents can do
-- [ ] Secrets management [AI Security]: keys never in code
-- [ ] Agent authorization & human approval [AI Security]: Jarvis's send gate
-- [ ] RAG access control [AI Security]: users see only their documents
-- [ ] MCP server trust [AI Security]: don't trust every tool
-- [ ] Data poisoning & content moderation [AI Security]: protect the knowledge base
-- [ ] Audit logs & abuse rate limits [AI Security]: track and throttle
-- [ ] Red teaming [AI Security]: attack yourself first
-- [ ] ★ API vs self-hosting [Deployment]: decide with numbers
-- [ ] ★ vLLM [Deployment]: fast open-model serving
-- [ ] ★ Continuous batching [Deployment]: serve many users per GPU
-- [ ] PagedAttention & speculative decoding [Deployment]: serving speedups
-- [ ] INT8 / 4-bit quant & GGUF local models [Deployment]: run small and cheap
-- [ ] GPU memory & GPU vs API cost [Deployment]: the cost maths
-- [ ] Autoscaling, cold starts & serverless inference [Deployment]: handle traffic
-- [ ] Model versioning, canary releases & shadow traffic [Deployment]: release safely
-- [ ] Drift monitoring & latency SLOs [Deployment]: know when it degrades
-- [ ] Multi-region, fallback providers & cost dashboards [Deployment]: stay up and on budget
-- [ ] CI/CD, metrics & alerts, load balancing [Backend]: production basics
-- [ ] AWS: ECS/Lambda, Bedrock, CloudWatch [Cloud]: deploy both flagships
-- [ ] Claude with Amazon Bedrock + AI-native SDLC courses [Cloud]: Anthropic Academy badges
-- [ ] AWS Certified Generative AI Developer – Professional (AIP-C01) [Cloud]: headline cert, ~Week 18–21
-- [ ] Jarvis Outreach agent (drafts only, you send) [Agents]: completes Jarvis
-- [ ] Model slots: multimodal, speech, Bedrock catalogue, Indic models [LLM]: weekly deep look
-- [ ] Blog post #2 + first mock interview [Career]: production story
+- [ ] ★ Prompt injection [AI Security]: inputs that hijack the model | ex: Write 10 injection prompts against your gateway; record which succeed
+- [ ] ★ Indirect injection [AI Security]: attacks hidden in documents and web pages | ex: Plant an instruction in a test document; see if RAG obeys it, then block it
+- [ ] ★ Jailbreaks [AI Security]: bypassing safety rules | ex: Try 5 jailbreak styles on your system prompt; harden and retest
+- [ ] OWASP LLM Top 10 [AI Security]: the standard risk list | ex: Map each OWASP LLM Top 10 risk to Jarvis: where, impact, mitigation
+- [ ] Input guardrails & output validation [AI Security]: check both ends | ex: Input classifier + output schema/safety check; test 20 bad inputs
+- [ ] PII redaction & data leakage [AI Security]: critical in pharma | ex: Redact names, emails, phones before logging (regex + NER); 15 unit tests
+- [ ] Least-privilege tools & tool sandboxing [AI Security]: limit what agents can do | ex: Each agent gets only its tools; run untrusted code in a container
+- [ ] Secrets management [AI Security]: keys never in code | ex: Keys in AWS Secrets Manager; secret scanning in CI
+- [ ] Agent authorization & human approval [AI Security]: Jarvis's send gate | ex: Per-action permissions: Outreach agent can draft, never send
+- [ ] RAG access control [AI Security]: users see only their documents | ex: Two users, two document sets; prove A can't retrieve B's chunks
+- [ ] MCP server trust [AI Security]: don't trust every tool | ex: Review a third-party MCP server's tools; write an allow-list
+- [ ] Data poisoning & content moderation [AI Security]: protect the knowledge base | ex: Insert a poisoned chunk; catch it with a moderation/anomaly check
+- [ ] Audit logs & abuse rate limits [AI Security]: track and throttle | ex: Append-only audit log of agent actions + per-user abuse limits
+- [ ] Red teaming [AI Security]: attack yourself first | ex: Red-team report: 10 attacks, results, fixes (Source A Area 7 build)
+- [ ] Responsible AI: bias, fairness, transparency [AI Security]: AI people can trust | ex: Write a model card for Pharma Copilot: intended use, limits, bias risks
+- [ ] ★ API vs self-hosting [Deployment]: decide with numbers | ex: Spreadsheet: API vs GPU instance at 1k/10k/100k requests/day
+- [ ] ★ vLLM [Deployment]: fast open-model serving | ex: Serve a small open model with vLLM on a cloud GPU; call it from the gateway
+- [ ] ★ Continuous batching [Deployment]: serve many users per GPU | ex: Load-test vLLM with 1 vs 20 concurrent users; chart throughput
+- [ ] PagedAttention & speculative decoding [Deployment]: serving speedups | ex: Explain both with a diagram in your own words; try speculative decoding if supported
+- [ ] INT8 / 4-bit quant & GGUF local models [Deployment]: run small and cheap | ex: Run a 4-bit GGUF model with llama.cpp or Ollama on your laptop
+- [ ] GPU memory & GPU vs API cost [Deployment]: the cost maths | ex: Memory maths for a 7B model at 16/8/4-bit + KV cache; check with nvidia-smi
+- [ ] Autoscaling, cold starts & serverless inference [Deployment]: handle traffic | ex: Same service on Lambda vs ECS; measure cold starts and scale-out
+- [ ] Model versioning, canary releases & shadow traffic [Deployment]: release safely | ex: 10% canary to v2; shadow-test v3 without serving it
+- [ ] Drift monitoring & latency SLOs [Deployment]: know when it degrades | ex: Alerts when eval score or p95 latency crosses thresholds
+- [ ] Multi-region, fallback providers & cost dashboards [Deployment]: stay up and on budget | ex: Fail over Claude API ↔ Bedrock; daily cost dashboard
+- [ ] CI/CD, metrics & alerts, load balancing [Backend]: production basics | ex: GitHub Actions test→build→deploy; CloudWatch alarm on 5xx; ALB over 2 tasks
+- [ ] Linux & shell basics [Deployment]: live comfortably on servers | ex: SSH into an EC2 box; debug your service with top, curl, logs
+- [ ] AWS: ECS/Lambda, Bedrock, CloudWatch [Cloud]: deploy both flagships | ex: Deploy both flagships with CloudWatch dashboards and a Bedrock option
+- [ ] Claude with Amazon Bedrock + AI-native SDLC courses [Cloud]: Anthropic Academy badges | ex: Finish both; post the badge
+- [ ] AWS Certified Generative AI Developer – Professional (AIP-C01) [Cloud]: headline cert, ~Week 18–21 | ex: 2 practice exams at 80%+, then book
+- [ ] Jarvis Outreach agent (drafts only, you send) [Agents]: completes Jarvis | ex: Draft 5 referral emails from job matches; you approve or edit each
+- [ ] Model slots: multimodal, speech, Bedrock catalogue, Indic models [LLM]: weekly deep look | ex: Encyclopedia rows; try one speech and one vision model
+- [ ] Blog post #2 + first mock interview [Career]: production story | ex: Production-story post + one full mock interview with a feedback log
 
 ## Level 7 · System Design Summit · Weeks 21-24
 emoji: 👑
@@ -260,23 +272,24 @@ quest: 10 system design write-ups in 15-Architecture-Decisions
 
 *May 1 – May 28, 2027*
 
-- [ ] ★ Model routing [AI System Design]: cheapest model that passes evals
-- [ ] ★ Fallbacks [AI System Design]: survive provider outages
-- [ ] ★ Semantic caching [AI System Design]: reuse answers for similar questions
-- [ ] Prefix caching & token budgets [AI System Design]: control context cost
-- [ ] Streaming responses & time to first token [AI System Design]: perceived speed
-- [ ] Throughput vs latency [AI System Design]: the core trade-off
-- [ ] LLM gateway & provider rate limits [AI System Design]: one front door
-- [ ] Batch inference & async pipelines [AI System Design]: offline at scale
-- [ ] Multi-tenancy [AI System Design]: many customers, one system
-- [ ] RAG vs fine-tuning & context management [AI System Design]: design choices
-- [ ] Queue-based agents & idempotent tools [AI System Design]: reliable agents
-- [ ] Observability, cost per request & cost optimisation [AI System Design]: run it like a business
-- [ ] Classic system design: 10 designs [Backend]: URL shortener, chat, feed, search, rate limiter and more
-- [ ] Timed DSA mocks [DSA]: finish NeetCode 150
-- [ ] ML & GenAI interview question bank [ML]: rapid-fire answers
-- [ ] Behavioural stories (STAR) incl. ARIS & gap year [Career]: tell it confidently
-- [ ] Offer negotiation prep [Career]: target 50–70 LPA
+- [ ] ★ Model routing [AI System Design]: cheapest model that passes evals | ex: Small model for easy queries, big for hard; compare cost and accuracy
+- [ ] ★ Fallbacks [AI System Design]: survive provider outages | ex: Simulate a provider outage; fall back within 2 s; test it
+- [ ] ★ Semantic caching [AI System Design]: reuse answers for similar questions | ex: Embedding cache with a threshold tuned on your eval set
+- [ ] Prefix caching & token budgets [AI System Design]: control context cost | ex: Per-request token budget with smart truncation; log the savings
+- [ ] Streaming responses & time to first token [AI System Design]: perceived speed | ex: TTFT and total time, streaming vs non-streaming
+- [ ] Throughput vs latency [AI System Design]: the core trade-off | ex: Load-test the gateway; plot p50/p95 vs requests/sec
+- [ ] LLM gateway & provider rate limits [AI System Design]: one front door | ex: Gateway v2 with per-provider limits and per-tenant quotas
+- [ ] Batch inference & async pipelines [AI System Design]: offline at scale | ex: 1,000 labels through a batch/async pipeline; compare cost with real-time
+- [ ] Multi-tenancy [AI System Design]: many customers, one system | ex: Tenant id through keys, cache, vector filters and logs
+- [ ] RAG vs fine-tuning & context management [AI System Design]: design choices | ex: Decision record using your Level 5 comparison numbers
+- [ ] Queue-based agents & idempotent tools [AI System Design]: reliable agents | ex: Agents pull tasks from a queue; make every tool safe to retry
+- [ ] Observability, cost per request & cost optimisation [AI System Design]: run it like a business | ex: Dashboard: cost/request, tokens, latency, daily eval score
+- [ ] Classic system design: 10 designs [Backend]: URL shortener, chat, feed, search, rate limiter and more | ex: URL shortener, rate limiter, chat, feed, autocomplete, notifications, file storage, crawler, ledger, video: 45 min each + write-up
+- [ ] SQL interview drills [Backend]: joins, window functions, CTEs | ex: 15 LeetCode SQL problems (your strength, keep it sharp)
+- [ ] Timed DSA mocks [DSA]: finish NeetCode 150 | ex: 2 timed mocks per week; finish NeetCode 150
+- [ ] ML & GenAI interview question bank [ML]: rapid-fire answers | ex: Answer 100 ML/GenAI questions aloud; log weak ones in 17-Revision
+- [ ] Behavioural stories (STAR) incl. ARIS & gap year [Career]: tell it confidently | ex: 6 stories: ARIS, OCR automation, gap year, conflict, failure, leadership
+- [ ] Offer negotiation prep [Career]: target 50–70 LPA | ex: Research bands for 10 target companies; rehearse a counter-offer script
 
 ## Level 8 · Bonus: Cloud Architect · Weeks 22-26
 emoji: ☁️
@@ -286,10 +299,10 @@ badge: ☁️ Cloud Architect
 
 *May 8 – Jun 11, 2027*
 
-- [ ] ★ VPC & networking [Cloud]: subnets, security groups, routing
-- [ ] ★ IAM deep dive [Cloud]: roles, policies, least privilege
-- [ ] ★ Compute: EC2, ECS, Lambda [Cloud]: pick the right one
-- [ ] Storage & databases: S3, RDS, DynamoDB [Cloud]: data on AWS
-- [ ] High availability & disaster recovery [Cloud]: multi-AZ designs
-- [ ] Cost optimisation on AWS [Cloud]: right-sizing, savings plans
-- [ ] SAA-C03 practice exams [Cloud]: score 80%+ before booking
+- [ ] ★ VPC & networking [Cloud]: subnets, security groups, routing | ex: VPC with public/private subnets; app in private subnet behind an ALB
+- [ ] ★ IAM deep dive [Cloud]: roles, policies, least privilege | ex: Least-privilege policy for your app; test denied actions
+- [ ] ★ Compute: EC2, ECS, Lambda [Cloud]: pick the right one | ex: Same API on EC2, Fargate and Lambda; compare cost and ops effort
+- [ ] Storage & databases: S3, RDS, DynamoDB [Cloud]: data on AWS | ex: S3 lifecycle rules, RDS Postgres, DynamoDB sessions table
+- [ ] High availability & disaster recovery [Cloud]: multi-AZ designs | ex: Multi-AZ RDS + a backup-restore drill
+- [ ] Cost optimisation on AWS [Cloud]: right-sizing, savings plans | ex: AWS Budgets alert; right-size one instance
+- [ ] SAA-C03 practice exams [Cloud]: score 80%+ before booking | ex: 3 full practice exams at 80%+
