@@ -38,19 +38,13 @@ That's it. The live web dashboard is being built separately; until it's ready, *
 
 ---
 
-## Week 1 (Sat Dec 12 → Sat Dec 19): Python Revision + DSA + First Build
-| ✔ | Day | Hours | Learn (Krish Naik / notes) | Build / Practice | DSA |
-| :---: | :--- | :---: | :--- | :--- | :--- |
-| [ ] | **Sat Dec 12** (Day 1) | 3–4 | Python basics revision: data types, strings, lists, dicts, sets, loops, comprehensions, functions | Finish the 3 drills in `02 Projects/python-7day-sprint/day01_basics.py` and run it | 2 easy: Arrays & Hashing |
-| [ ] | **Sun Dec 13** (Day 2) | 3–4 | OOP (classes, inheritance), exceptions (`try/except`), files + JSON, modules | Set up `ai-engineer-journey`: `uv init`, add `pytest`, write 1 test that passes, `git commit` | 2 easy: Two Pointers |
-| [ ] | **Mon Dec 14** (Day 3) | 2–3 | Type hints, `@dataclass`, decorators, generators (`yield`) | Rewrite Day 1 drills with type hints + pytest tests | 1 easy |
-| [ ] | **Tue Dec 15** (Day 4) | 2–3 | Read [[M04 - Lesson 1 - Anatomy of a Production LLM App (HLD + TTL Cache)]] §1–4 (the architecture) | Start `TTLCache` (just `set`/`get`) | — |
-| [ ] | **Wed Dec 16** (Day 5) | 2–3 | Lesson 1 §5 (fake clock) | Finish `TTLCache` + all tests green + commit | 1 easy/medium: Sliding Window |
-| [ ] | **Thu Dec 17** (Day 6) | 2–3 | Pydantic basics (Krish Naik or docs) | Answer Lesson 1 §6 "Explain" questions in your own words | 1 medium |
-| [ ] | **Fri Dec 18** (Day 7) | 2 | Catch-up day (finish anything pending) | Paste TTLCache code to Claude for review | — |
-| [ ] | **Sat Dec 19** (Day 8) | 3–4 | Weekly review (`14-Weekly-Reviews/`) + Lesson 1 §7 design question + **30-min model slot** ([[Model Landscape - How to Understand Any New AI Model]]) | First LinkedIn post: "I built a TTL cache, here's what I learned" | 2 timed problems |
+## The Daily Plan Lives in One Place
+Open **[[Weekly-Objectives]]** (also shown on your live dashboard). Each day line has: the Python/AI task, the DSA problems, and a 💬 discussion topic.
+- **Days 1–10 (Dec 12 – Dec 21): Python hands-on sprint**: code + pytest every day, ending with a capstone pushed to GitHub.
+- **Day 11 onward:** AI engineering topics and skills chosen by your mentor (Jarvis gateway, Claude API, embeddings, RAG, Pharma Copilot...).
+- **Every day:** 15-min AI discussion → [[Daily AI Discussion]].
 
-**Video rule:** watch only the topic of the day, at 1.5x, then close it and code. If you already know a topic, skip the video and go straight to the drill.
+**Video rule:** watch only the topic of the day (Krish Naik), at 1.5x, then close it and code. If you already know it, skip the video.
 
 ---
 

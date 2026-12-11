@@ -73,6 +73,11 @@ Built gradually; one capability per phase:
 - Posting: **GitHub daily, X daily (short TIL), LinkedIn 3x/week, blog every 2–3 weeks.** Only post about things actually built/tested. Claude may draft outlines; Sachin rewrites in his own voice and approves before posting.
 - Details: [[Daily Learn-and-Post Rhythm]].
 
+## 8b. Daily Plan & Discussion
+- Daily plan (one line per day, dashboard format `- [ ] **Sat Dec 12 (Day 1):** ...`, week headings `## Week N (Mon D – Mon D): Title`) lives in `AI Engineering Journey/00-Dashboard/Weekly-Objectives.md`. The live dashboard reads it; keep the format. The vault is a git repo auto-synced to GitHub every 5 min (sync.ps1): avoid conflicting edits.
+- **Python sprint = exactly 10 hands-on days (Dec 12 – Dec 21)**, code + pytest daily, capstone on Day 10. From Day 11, mentor picks AI topics/skills.
+- **Daily 15-min AI discussion:** mentor gives a 💬 topic each day; Sachin brings one news item; brainstorm in chat; log 3 bullets. Topics live in `AI Engineering Journey/00-Dashboard/Daily-Topics.md` (heading format `## YYYY-MM-DD · Title`, then Watch/read, Discuss, Log bullets; written through 2027-01-01, add more ahead). How-to: `04 Daily Logs/Daily AI Discussion.md`.
+
 ## 9. Where Things Live
 | What | Where |
 | :--- | :--- |
@@ -116,3 +121,4 @@ Built gradually; one capability per phase:
 - 2026-12-11: Two flagship resume projects set: Pharma RAG copilot + Jarvis.
 - 2026-12-11: Resume reviewed; baseline note saved; profile corrected (analyst/low-code background, ARIS RAG as key story).
 - 2026-12-11: Certification roadmap set (Anthropic badges, AWS AI Practitioner, AWS GenAI Developer Pro).
+- 2026-12-11: Plan redesigned: 10-day Python sprint then AI topics; daily AI discussion topic; Weekly-Objectives holds weeks 1–3.
