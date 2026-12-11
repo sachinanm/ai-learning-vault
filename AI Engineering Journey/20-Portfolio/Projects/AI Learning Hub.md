@@ -20,6 +20,6 @@ started: "2026-12-11"
 **Highlights:** signed-cookie auth, conflict-retrying writes, .ics calendar feed, public portfolio generated from vault notes, human-in-the-loop queue designed for future agents.
 
 ## Milestones
-- [x] **v1 (Day 0):** Dashboard live on Vercel, vault as database, two-way PC sync
+- [ ] **v1 (Day 0):** Dashboard live on Vercel, vault as database, two-way PC sync
 - [ ] **v1.1 (Day 0):** Redesign, focus timer, phone install, topic of the day
 - [ ] **v1.2:** Two-way Google Calendar, DSA + certification tracker, post composer
