@@ -45,7 +45,7 @@ quest: Concurrent API Fetcher — async httpx calls to public openFDA endpoints 
 - [ ] ★ Errors & exceptions [Python]: try/except, custom errors, fail loudly | ex: AY Day 13 debugging + Day 30 exceptions; raise PromptTooLongError and test it with pytest.raises
 - [x] Files, pathlib, JSON & .env [Python]: load documents and secrets safely | ex: AY Day 24 mail merge + Day 30 JSON (logic only, skip Tkinter); Notes Organizer reads every .md in your vault into JSON
 - [x] OOP & dataclasses [Python]: model messages and conversations | ex: AY Days 16–17 (OOP coffee machine, quiz game) → Note and Vault classes with __repr__ and __len__, tested
-- [ ] Type hints & Pydantic [Python]: validate data at the boundary | ex: AY Day 34 type hints (skip the GUI) → LLMAnswer Pydantic model; test 3 invalid payloads
+- [x] Type hints & Pydantic [Python]: validate data at the boundary | ex: AY Day 34 type hints (skip the GUI) → LLMAnswer Pydantic model; test 3 invalid payloads
 - [ ] Generators, decorators & context managers [Python]: streaming, retries, timing | ex: AY Days 54–55 decorator lessons → @retry(max_attempts=3), timer context manager, overlapping chunk generator, all tested
 - [ ] pytest: fixtures, parametrize, mocking [Python]: prove your code works | ex: Parametrize 10 chunker cases, a temp-vault fixture, mock sleep inside @retry
 - [ ] asyncio + httpx [Python]: many API calls at once without blocking | ex: AY Days 33 & 35 (API endpoints, keys, env vars) with requests, then rewrite with async httpx + gather for 5 openFDA calls
