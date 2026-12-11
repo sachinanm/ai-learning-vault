@@ -18,7 +18,7 @@ target: "MVP by Week 10, production by Week 18"
 **Why:** multi-agent orchestration, tool calling, MCP, evals, human-in-the-loop safety and cloud deployment, in a system used every day. The AI Learning Hub dashboard is its control room (approval queue).
 
 ## Milestones
-- [ ] **Gateway (Weeks 1–2):** Cache, LLM client with retries, `/chat` API, rate limiter
+- [x] **Gateway (Weeks 1–2):** Cache, LLM client with retries, `/chat` API, rate limiter
 - [x] **Knowledge agent (Weeks 3–6):** RAG over the learning vault (reuses the Pharma Copilot retrieval library)
 - [ ] **MVP (Weeks 7–10):** Orchestrator + Content agent (post drafts) + Job-search agent; approval queue; eval per agent
 - [ ] **Fit scorer (Weeks 11–13):** Classical ML / small model scoring JD ↔ profile
