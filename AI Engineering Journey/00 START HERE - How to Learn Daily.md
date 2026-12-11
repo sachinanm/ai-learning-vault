@@ -48,7 +48,7 @@ That's it. The live web dashboard is being built separately; until it's ready, *
 | [ ] | **Wed Dec 16** (Day 5) | 2–3 | Lesson 1 §5 (fake clock) | Finish `TTLCache` + all tests green + commit | 1 easy/medium: Sliding Window |
 | [ ] | **Thu Dec 17** (Day 6) | 2–3 | Pydantic basics (Krish Naik or docs) | Answer Lesson 1 §6 "Explain" questions in your own words | 1 medium |
 | [ ] | **Fri Dec 18** (Day 7) | 2 | Catch-up day (finish anything pending) | Paste TTLCache code to Claude for review | — |
-| [ ] | **Sat Dec 19** (Day 8) | 3–4 | Weekly review (`14-Weekly-Reviews/`) + Lesson 1 §7 design question | First LinkedIn post: "I built a TTL cache, here's what I learned" | 2 timed problems |
+| [ ] | **Sat Dec 19** (Day 8) | 3–4 | Weekly review (`14-Weekly-Reviews/`) + Lesson 1 §7 design question + **30-min model slot** ([[Model Landscape - How to Understand Any New AI Model]]) | First LinkedIn post: "I built a TTL cache, here's what I learned" | 2 timed problems |
 
 **Video rule:** watch only the topic of the day, at 1.5x, then close it and code. If you already know a topic, skip the video and go straight to the drill.
 
@@ -58,4 +58,11 @@ That's it. The live web dashboard is being built separately; until it's ready, *
 - Big picture plan: [[Deep Analysis & Corrected Path (2026-12-11)]]
 - Why we reset: [[Mentor-Checkpoint 2026-12-11]]
 - Posting routine: [[Daily Learn-and-Post Rhythm]]
+- Confused by a new model name? [[Model Landscape - How to Understand Any New AI Model]] (drop new names in `00 Inbox/`, look at them Saturday)
+- Claude courses & skills: [[Claude Track - Skills, Claude Code, API & Certification]]
+
+## Timeline at a Glance
+- **Week 1 starts:** Sat Dec 12, 2026
+- **Start applying:** ~Week 13–14 (**mid-March 2027**), once Projects 1 & 2 are live
+- **Interview-ready:** ~Week 24 (**end of May 2027**), about 6 months
 - Rules for Claude: `CLAUDE.md` at the vault root
