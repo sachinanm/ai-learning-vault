@@ -16,7 +16,7 @@ The very first simple sample I tried broke it. Not an edge case. The basic happy
 
 Here's what I learned:
 
-The agent wrote the code and the tests from the same assumptions about how my data would look. When an assumption is wrong, the code is wrong and the tests are wrong in the same way. So everything still passes.
+The agent wrote the code and the tests from the same assumptions. When an assumption is wrong, the code is wrong and the tests are wrong in the same way. So everything still passes.
 
 Green tests don't prove the code works. They prove the code matches what the tests expected.
 
