@@ -19,3 +19,7 @@ If an LLM only predicts the next token, how can it write working code? Where doe
 **Weak spot:** which testing layers catch security flaws that normal tests miss → static scanners (Bandit, Semgrep), dependency scanning (pip-audit), and human review. Added to Game-Map Level 6.
 
 **Post idea:** "I thought I was fine-tuning ARIS. I was actually doing evaluation." (draft on the Posts board)
+
+### 2026-12-12 15:17 · Sachin
+
+Good
