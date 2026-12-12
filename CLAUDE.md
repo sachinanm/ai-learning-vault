@@ -142,3 +142,4 @@ Built gradually; one capability per phase:
 - 2026-12-11: FDE path merged (8 free courses into Claude Track; FDE delivery skills in Level 7; FDE/AI Solutions Engineer as second target title).
 - 2026-12-12: Added Andrew Ng AI Prompting course (DeepLearning.AI, ~2.5 h) on Days 13-14 next to the first Claude API call; skipped the 22 h freeCodeCamp GenAI Essentials full run. Added workflow automation (n8n core-working, Make/Zapier, Flowise/Langflow/Dify) to Level 4 + Tech-Stack; rule: build it in code first, then compare with low-code.
 - 2026-12-12: Angela Yu changed from picked days to sequential, 4 days per study day (Days 1–40 in Python Forge), per Sachin.
+- 2026-12-12: Added resources: Learn Git Branching (Day 7), FastAPI tutorial (Day 8), DataLemur + StrataScratch (SQL drills), StatQuest + 3Blue1Brown neural nets (ML Dojo), Hugging Face LLM/Agents courses + LangChain Academy LangGraph (Level 4).

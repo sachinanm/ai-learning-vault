@@ -50,7 +50,7 @@ quest: Concurrent API Fetcher — async httpx calls to public openFDA endpoints 
 - [ ] pytest: fixtures, parametrize, mocking [Python]: prove your code works | ex: Parametrize 10 chunker cases, a temp-vault fixture, mock sleep inside @retry | link: https://docs.pytest.org/en/stable/how-to/index.html
 - [ ] asyncio + httpx [Python]: many API calls at once without blocking | ex: AY Days 33 & 35 (API endpoints, keys, env vars) with requests, then rewrite with async httpx + gather for 5 openFDA calls | link: https://www.python-httpx.org/async/
 - [ ] uv, git & ruff workflow [Python]: a clean, reproducible project | ex: New repo with uv init, ruff + pytest in a pre-commit hook, 5 meaningful commits | link: https://docs.astral.sh/uv/
-- [ ] Git branches & pull requests [Python]: work like a team | ex: Feature branch per quest, open a PR to yourself, review the diff, merge
+- [ ] Git branches & pull requests [Python]: work like a team | ex: Feature branch per quest, open a PR to yourself, review the diff, merge; first play Learn Git Branching (Main + Remote levels) | link: https://learngitbranching.js.org/
 - [ ] pandas basics [Python]: analyse logs and eval results | ex: AY Day 25 (States game, data part) → load your daily-log hours into pandas, weekly totals and a chart | link: https://pandas.pydata.org/docs/user_guide/10min.html
 - [ ] TTL cache with injected clock [Backend]: Lesson 1, first Jarvis component | ex: Lesson 1 spec: TTLCache with FakeClock, 7 tests incl. the exact-expiry boundary
 - [ ] Retries & backoff [Backend]: retry failures without hammering the server | ex: Exponential backoff with jitter; test the delay sequence with a fake sleep
@@ -142,7 +142,7 @@ quest: Eval Set v1 — 50 pharma questions with expected answers and sources
 - [ ] ★ LLM as a judge [Evals]: grade answers with a model | ex: Rubric judge prompt; check agreement with your own grades on 20 items
 - [ ] Faithfulness & answer relevance [Evals]: grounded and on-topic | ex: Score all 50 for faithfulness and relevance; set a pass threshold
 - [ ] Context precision & recall [Evals]: retrieval quality | ex: Context precision/recall per query; investigate the worst 5
-- [ ] Statistics: mean, median, variance, percentiles (p95) [ML]: describe latency, cost, scores | ex: pandas describe() on your gateway logs; report p50/p95 latency
+- [ ] Statistics: mean, median, variance, percentiles (p95) [ML]: describe latency, cost, scores | ex: pandas describe() on your gateway logs; report p50/p95 latency | link: https://www.youtube.com/@statquest
 - [ ] Probability basics: distributions, Bayes' rule [ML]: reason about uncertainty | ex: Bayes on a drug-test example; simulate normal/binomial with NumPy
 - [ ] AWS basics: IAM + S3 [Cloud]: first steps on AWS | ex: Least-privilege IAM user; upload/download labels to S3 with boto3
 - [ ] AWS fundamentals: regions & AZs, shared responsibility, pricing [Cloud]: the mental model before services | ex: One-page note + diagram; set an AWS Budgets alert on day one
@@ -181,8 +181,10 @@ quest: Post Drafter agent — turns a daily log into a LinkedIn draft you approv
 - [ ] Human in the loop [Agents]: you approve before anything is sent | ex: Approval queue: drafts wait for your "approve" before anything leaves
 - [ ] Stop conditions [Agents]: know when to stop | ex: Max steps, budget and done-detection; test that a looping prompt stops
 - [ ] Error recovery [Agents]: handle tool failures gracefully | ex: Inject tool failures (timeout, 500); agent retries or degrades gracefully
+- [ ] Hugging Face LLM Course + Agents Course [Agents]: free courses on transformers, open models and agents (smolagents) | ex: Do the Agents Course units 1-2 and earn the certificate; build its dummy agent and compare with your raw loop | link: https://huggingface.co/learn/agents-course
 - [ ] Agent frameworks [Agents]: LangGraph after building raw | ex: Read LangGraph's core concepts and map them onto your raw agent loop
 - [ ] LangChain / LangGraph hands-on [Agents]: the framework most job posts name | ex: Rebuild the Post Drafter in LangGraph; compare code size and control with your raw version | link: https://langchain-ai.github.io/langgraph/
+- [ ] LangChain Academy: Intro to LangGraph [Agents]: free official course (state, memory, human-in-the-loop) | ex: Finish the course; port one module's pattern into Jarvis | link: https://academy.langchain.com/courses/intro-to-langgraph
 - [ ] Workflow automation: n8n, Make, Zapier [Agents]: low-code pipelines with triggers, webhooks and LLM nodes (your Power Automate skills transfer) | ex: Self-host n8n in Docker: RSS feed → Claude summary → vault note → you approve in Slack/Telegram | link: https://docs.n8n.io/
 - [ ] n8n AI Agent node & low-code agent builders (Flowise, Langflow, Dify) [Agents]: agents without code | ex: Rebuild the Post Drafter as an n8n AI Agent workflow; compare with your code version on cost, control and evals
 - [ ] Code vs low-code decision [AI System Design]: when to use n8n/Make and when to write Python | ex: 1-page decision table (volume, logic, testing, cost, vendor lock-in); n8n calls your Jarvis Gateway via webhook
@@ -215,6 +217,7 @@ quest: Mini-GPT — transformer from scratch trained on a tiny dataset
 - [ ] ★ Metrics: precision, recall, F1 [ML]: measure classifiers properly | ex: Confusion matrix and P/R/F1 by hand on 20 predictions, then with sklearn
 - [ ] ★ Loss & gradient descent [ML]: how models learn | ex: Gradient descent for linear regression in NumPy from scratch
 - [ ] Maths: derivatives, chain rule, gradients [ML]: how backprop works | ex: Hand-derive gradients for a 1-neuron model and check with PyTorch autograd | link: https://www.3blue1brown.com/topics/calculus
+- [ ] Neural networks intuition: 3Blue1Brown + StatQuest [ML]: what a network, gradient descent and backprop really do | ex: Watch 3Blue1Brown's Neural Networks series + StatQuest's neural-net videos; draw the forward and backward pass for a 2-layer net and explain it in 5 lines | link: https://www.3blue1brown.com/topics/neural-networks
 - [ ] Bias-variance & regularization (L1/L2, dropout) [ML]: control overfitting | ex: Ridge vs Lasso vs plain regression; plot coefficients and val error
 - [ ] Cross-validation & hyperparameter tuning [ML]: choose models honestly | ex: 5-fold CV + GridSearchCV on XGBoost; report mean ± std
 - [ ] Feature engineering & class imbalance [ML]: better inputs, fair metrics | ex: Encode, scale, create features; handle imbalance with class weights/SMOTE; compare PR-AUC
@@ -224,7 +227,7 @@ quest: Mini-GPT — transformer from scratch trained on a tiny dataset
 - [ ] Algorithms: kNN, Naive Bayes, SVM [ML]: classic classifiers and when they fit | ex: Naive Bayes spam/sentiment classifier on text; compare with kNN and linear SVM
 - [ ] Algorithms: k-means, PCA [ML]: unsupervised grouping and compression | ex: k-means on your label embeddings; PCA to 2D and name each cluster
 - [ ] ROC-AUC, PR-AUC & calibration [ML]: threshold-free evaluation | ex: Plot ROC and PR curves for JD-fit model; calibrate probabilities
-- [ ] Statistics & A/B basics [ML]: confidence, significance | ex: Bootstrap a confidence interval for your eval accuracy; simulate an A/B test
+- [ ] Statistics & A/B basics [ML]: confidence, significance | ex: Bootstrap a confidence interval for your eval accuracy; simulate an A/B test | link: https://www.youtube.com/@statquest
 - [ ] PyTorch tensors & autograd [ML]: the training toolkit | ex: Tensors, autograd and a 2-layer MLP on MNIST
 - [ ] Transformer from scratch [ML]: attention in your own code | ex: Follow Karpathy's GPT lecture; train a char-level model on FDA text
 - [ ] Hugging Face models & datasets [ML]: read model cards, load models | ex: Load a model and dataset from Hugging Face, run inference, read the model card | link: https://huggingface.co/learn
@@ -317,7 +320,7 @@ quest: 10 system design write-ups in 15-Architecture-Decisions
 - [ ] Queue-based agents & idempotent tools [AI System Design]: reliable agents | ex: Agents pull tasks from a queue; make every tool safe to retry
 - [ ] Observability, cost per request & cost optimisation [AI System Design]: run it like a business | ex: Dashboard: cost/request, tokens, latency, daily eval score
 - [ ] Classic system design: 10 designs [Backend]: URL shortener, chat, feed, search, rate limiter and more | ex: URL shortener, rate limiter, chat, feed, autocomplete, notifications, file storage, crawler, ledger, video: 45 min each + write-up
-- [ ] SQL interview drills [Backend]: joins, window functions, CTEs | ex: 15 LeetCode SQL problems (your strength, keep it sharp)
+- [ ] SQL interview drills [Backend]: joins, window functions, CTEs | ex: 15 problems on DataLemur + StrataScratch (window functions, CTEs, real company questions); 2 a week from Level 3 on | link: https://datalemur.com/
 - [ ] Timed DSA mocks [DSA]: finish NeetCode 150 | ex: 2 timed mocks per week; finish NeetCode 150 | link: https://neetcode.io/practice
 - [ ] ML & GenAI interview question bank [ML]: rapid-fire answers | ex: Answer 100 ML/GenAI questions aloud; log weak ones in 17-Revision
 - [ ] Behavioural stories (STAR) incl. ARIS & gap year [Career]: tell it confidently | ex: 6 stories: ARIS, OCR automation, gap year, conflict, failure, leadership
