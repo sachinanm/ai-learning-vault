@@ -22,6 +22,8 @@ level: Python Forge
 
 **Files:** `pyproject.toml` = what you want · `uv.lock` = exact versions you got (commit it) · `.venv/` = installed env (never commit, put in `.gitignore`).
 
+![[uv-two-projects.png]]
+
 ## 2. git: the daily loop
 `git status` → `git add -p` (review hunks) → `git commit -m "feat: text_utils slugify + tests"` → `git push`. Branch per quest: `git switch -c quest-1-prompt-toolkit`. Undo unstaged changes: `git restore file`. See history: `git log --oneline -10`.
 
