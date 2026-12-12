@@ -142,6 +142,7 @@ quest: Eval Set v1 — 50 pharma questions with expected answers and sources
 - [ ] Context precision & recall [Evals]: retrieval quality | ex: Context precision/recall per query; investigate the worst 5
 - [ ] Statistics: mean, median, variance, percentiles (p95) [ML]: describe latency, cost, scores | ex: pandas describe() on your gateway logs; report p50/p95 latency | link: https://www.youtube.com/@statquest
 - [ ] Probability basics: distributions, Bayes' rule [ML]: reason about uncertainty | ex: Bayes on a drug-test example; simulate normal/binomial with NumPy
+- [ ] 📐 Maths for ML (DeepLearning.AI), Course 1: Linear Algebra [ML]: structured maths spine, ~1.5 h/week in Level 3; watch 3Blue1Brown first for intuition | ex: Finish the course labs; then compute cosine similarity of 5 embedding pairs by hand in NumPy and explain why it ranks them | link: https://www.deeplearning.ai/courses/mathematics-for-machine-learning-and-data-science-specialization/
 - [ ] AWS basics: IAM + S3 [Cloud]: first steps on AWS | ex: Least-privilege IAM user; upload/download labels to S3 with boto3
 - [ ] AWS fundamentals: regions & AZs, shared responsibility, pricing [Cloud]: the mental model before services | ex: One-page note + diagram; set an AWS Budgets alert on day one
 - [ ] AWS Certified AI Practitioner (AIF-C01) [Cloud]: ~Week 8–9 | ex: 2 practice tests at 80%+, then book | link: https://aws.amazon.com/certification/certified-ai-practitioner/
@@ -192,6 +193,7 @@ quest: Post Drafter agent — turns a daily log into a LinkedIn draft you approv
 - [ ] Computer use [Agents]: agents operating apps | ex: Run a computer-use demo in a sandbox VM; list 3 risks you saw
 - [ ] Pairwise comparison & rubric scoring [Evals]: compare versions fairly | ex: Prompt v1 vs v2 pairwise on 30 items with a rubric judge
 - [ ] Statistics: sampling, confidence intervals, hypothesis tests [ML]: is v2 really better? | ex: Bootstrap a 95% CI for v1 vs v2 eval accuracy; paired t-test or McNemar with SciPy
+- [ ] 📐 Maths for ML, Course 3: Probability & Statistics + 🧠 Andrew Ng ML Specialization, Course 1 (supervised: regression, classification) [ML]: stats spine + ML spine start, ~3 h/week; StatQuest videos when a topic feels hard | ex: Finish both courses' labs; build logistic regression from scratch in NumPy and match sklearn's accuracy | link: https://www.deeplearning.ai/courses/machine-learning-specialization/
 - [ ] Tool-call accuracy & trajectory evals [Evals]: did the agent act right? | ex: 20 tasks with expected tool calls; score the agent's trajectories
 - [ ] Regression suites & evals in CI [Evals]: block bad changes | ex: GitHub Action runs evals on every PR and fails below threshold
 - [ ] Tracing & prompt versioning [Evals]: see and version every step | ex: Trace every LLM/tool call (Langfuse or OpenTelemetry); version prompts in git
@@ -217,6 +219,8 @@ quest: Mini-GPT — transformer from scratch trained on a tiny dataset
 - [ ] ★ Loss & gradient descent [ML]: how models learn | ex: Gradient descent for linear regression in NumPy from scratch
 - [ ] Maths: derivatives, chain rule, gradients [ML]: how backprop works | ex: Hand-derive gradients for a 1-neuron model and check with PyTorch autograd | link: https://www.3blue1brown.com/topics/calculus
 - [ ] Neural networks intuition: 3Blue1Brown + StatQuest [ML]: what a network, gradient descent and backprop really do | ex: Watch 3Blue1Brown's Neural Networks series + StatQuest's neural-net videos; draw the forward and backward pass for a 2-layer net and explain it in 5 lines | link: https://www.3blue1brown.com/topics/neural-networks
+- [ ] 🧠 Andrew Ng ML Specialization, Course 2 (neural nets, decision trees, ML advice) + 📐 Maths for ML, Course 2: Calculus [ML]: finish the ML + maths spine in ML Dojo; Course 3 (unsupervised, recommenders, RL) is optional after your switch | ex: Finish both; train a small NN and a tree model on one tabular dataset and explain bias vs variance from your learning curves | link: https://www.deeplearning.ai/courses/machine-learning-specialization/
+- [ ] Kaggle Learn: Intro to ML + Intermediate ML [ML]: free hands-on practice next to the courses | ex: Finish both micro-courses and submit to one beginner Kaggle competition | link: https://www.kaggle.com/learn
 - [ ] Bias-variance & regularization (L1/L2, dropout) [ML]: control overfitting | ex: Ridge vs Lasso vs plain regression; plot coefficients and val error
 - [ ] Cross-validation & hyperparameter tuning [ML]: choose models honestly | ex: 5-fold CV + GridSearchCV on XGBoost; report mean ± std
 - [ ] Feature engineering & class imbalance [ML]: better inputs, fair metrics | ex: Encode, scale, create features; handle imbalance with class weights/SMOTE; compare PR-AUC
