@@ -23,7 +23,7 @@ source: "Source A (160 concepts, 8 areas) + mentor additions (Python, DSA, ML, C
 
 **Milestones**: 2026-12-21 Python Forge done (VaultSearch CLI) · 2026-12-27 Jarvis Gateway live · 2027-01-02 Pharma Label Pipeline live · 2027-01-08 Demo Day · 2027-02-05 Pharma Copilot v1 live · 2027-03-05 Jarvis MVP live · 2027-03-13 🚀 start applying · 2027-04-30 both flagships on AWS · 2027-05-28 interview-ready · 2027-06-11 AWS SAA.
 
-**Practice**: every skill line ends with `| ex:` — a hands-on exercise. **AY = Angela Yu's 100 Days of Code (Python)** day numbers: use those days as by-hand warm-ups in Level 1; skip the Turtle, Tkinter-UI, Selenium and web-design days. Gap check vs Krish Naik's Agentic AI roadmap and roadmap.sh: [[Roadmap Gap Check & Angela Yu Mapping (2026-12-11)]].
+**Practice**: every skill line ends with `| ex:` — a hands-on exercise. **AY = Angela Yu's 100 Days of Code (Python)** day numbers: done in order, 4 days per Forge day (Days 1–40); the day numbers in exercises below are extra references; skip the Turtle, Tkinter-UI, Selenium and web-design days. Gap check vs Krish Naik's Agentic AI roadmap and roadmap.sh: [[Roadmap Gap Check & Angela Yu Mapping (2026-12-11)]].
 
 **Flagship projects**: [[Flagship Resume Projects (Pharma RAG + Jarvis)]] · Source A PDF: `16-Resources/Source A - AI Engineer Roadmap (160 concepts).pdf`
 
