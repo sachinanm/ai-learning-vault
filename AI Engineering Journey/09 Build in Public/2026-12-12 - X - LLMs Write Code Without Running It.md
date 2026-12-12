@@ -6,12 +6,12 @@ post-date: "2026-12-12"
 link: ""
 ---
 
-# Post: An LLM never runs the code it writes
+# Post: My AI agent said it was tested
 
-An LLM never runs the code it writes.
+My AI agent said the sync feature was "tested". The first simple sample I tried broke it.
 
-It knows what working code looks like, not what it does. Vibe-coded apps compile and demo, yet hide missing edge cases, weak architecture and security holes.
+LLMs know what working code looks like, not what it does. Vibe-coded apps demo well, yet hide bugs, weak design and security holes.
 
-So I treat AI code like a junior's PR: tests, Semgrep, review.
+So I treat AI code like a junior's PR.
 
 #AIEngineering
