@@ -6,30 +6,31 @@ post-date: ""
 link: ""
 ---
 
-# Post: My AI agent said it was tested
+# Post: All green, still broken
 
-My AI agent told me the sync feature of my learning dashboard was "tested and working."
+My AI agent built a sync feature for my learning dashboard, wrote the tests, ran them, and told me: "tested and working."
+
+All green. ✅
 
 The very first simple sample I tried broke it. Not an edge case. The basic happy path.
 
-That moment taught me more than any tutorial this week.
+Here's what I learned:
 
-An LLM writes code by predicting it, not by running it. It has learned what working code looks like, not what it actually does. Even agents that can run tests often test what they imagine, not what real data looks like.
+The agent wrote the code and the tests from the same assumptions about how my data would look. When an assumption is wrong, the code is wrong and the tests are wrong in the same way. So everything still passes.
 
-That's why vibe-coded apps demo beautifully and then fail quietly:
-→ logic that was never really checked
-→ architecture nobody designed
-→ security holes nobody scanned for
+Green tests don't prove the code works. They prove the code matches what the tests expected.
 
-So here's how I'm working from now on. I treat AI-written code like a pull request from a fast but junior teammate:
-✅ Real tests with real samples
-✅ Static security scans (Semgrep, Bandit)
-✅ My own review of the design before I trust it
+That's the hidden risk of vibe coding. It demos well, while the real logic, the design and the security were never checked against reality.
 
-AI can write the code. Owning the design, the logic and the testing is still my job.
+So here's how I'm working from now on:
+✅ Test with real samples, not only generated ones
+✅ Read the tests, not just the "passed" count
+✅ Review the design myself before I trust it
+
+AI can write the code and even run it. Knowing what "correct" means for the real use case is still my job.
 
 I'm documenting my journey to becoming an AI Engineer, one honest lesson at a time.
 
-Have you had AI-generated code that looked right but wasn't?
+Have you seen AI-written code pass every test and still fail on real data?
 
 #AIEngineering #GenAI #Python #BuildInPublic

@@ -6,12 +6,14 @@ post-date: "2026-12-12"
 link: ""
 ---
 
-# Post: My AI agent said it was tested
+# Post: All green, still broken
 
-My AI agent said the sync feature was "tested". The first simple sample I tried broke it.
+My AI agent built a feature, wrote tests, ran them. All green. It said "working."
 
-LLMs know what working code looks like, not what it does. Vibe-coded apps demo well, yet hide bugs, weak design and security holes.
+My first simple real sample broke it.
 
-So I treat AI code like a junior's PR.
+The tests came from the same assumptions as the code. Wrong assumption = wrong code + wrong tests, still green.
+
+Real data is the real test.
 
 #AIEngineering
