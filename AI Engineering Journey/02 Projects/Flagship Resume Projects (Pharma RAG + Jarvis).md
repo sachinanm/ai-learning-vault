@@ -49,6 +49,10 @@ tags:
 
 ---
 
+> **Update 2026-12-12:** a third, ML-depth project (Drug Safety Signal Predictor) and the full skill/cert coverage are in [[Project Coverage Map (2026-12-12)]].
+
+---
+
 ## What Each Project Must Have Before It Goes on the Resume
 - [ ] Public GitHub repo with clean README + architecture diagram
 - [ ] **Live demo** link (or a 2-minute demo video)

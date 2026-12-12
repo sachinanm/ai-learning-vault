@@ -18,10 +18,12 @@ target: "Live MVP by Week 13 (mid-March 2027)"
 **Why:** uses pharma domain knowledge on **public data only** to solve real regulatory / medical-information search, and proves RAG + evals + fine-tuning + cost thinking.
 
 ## Milestones
-- [ ] **v1 (Weeks 3–6):** Ingest public FDA labels → chunking → hybrid search → answers with citations → FastAPI + simple UI, deployed
-- [ ] **v1.1 (Weeks 7–10):** Eval set (50–100 Q&A), faithfulness/hallucination metrics, reranking; add ClinicalTrials.gov + PubMed
-- [ ] **v2 (Weeks 11–14):** LoRA fine-tune a small open model; compare quality / cost / latency vs a frontier API on the eval set
-- [ ] **v3 (Weeks 15–18):** AWS deploy, tracing, cost dashboard, PII / prompt-injection guardrails
+- [ ] **v0 (Weeks 3–4):** Pharma Label Pipeline: openFDA ingestion, section parser, Pydantic models, chunking
+- [ ] **v1 (Weeks 5–8):** Hybrid search (BM25 + embeddings) → cited answers → FastAPI + simple UI, deployed; 50-question eval set
+- [ ] **v1.1 (Weeks 9–12):** Faithfulness/hallucination metrics, reranking; add ClinicalTrials.gov + PubMed
+- [ ] **v2 (Weeks 13–15):** LoRA fine-tune a small open model + quantization; serve with vLLM (try NVIDIA NIM); quality/cost/latency vs Claude
+- [ ] **v3 (Weeks 16–20):** AWS: Bedrock Knowledge Bases + Guardrails vs own RAG, OpenSearch Serverless/pgvector, Terraform VPC + ALB + ECS + RDS, tracing, cost dashboard, PII/injection guardrails, Semgrep/Bandit in CI
+- [ ] **FDE case study (Weeks 21–24):** discovery doc, baseline, pilot plan, results, handover doc + Well-Architected review
 
 ## Resume-ready checklist
 - [ ] Public repo with README + architecture diagram

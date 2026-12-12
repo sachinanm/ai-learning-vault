@@ -56,7 +56,8 @@ Built gradually; one capability per phase:
 - **A. Pharma Regulatory & Clinical-Trials Copilot (RAG):** public FDA labels, ClinicalTrials.gov, PubMed; citations; hallucination/faithfulness evals; LoRA fine-tuned small open model vs frontier API comparison; AWS deploy. Public data only, never internal Merck data.
 - **B. Jarvis multi-agent career copilot** (section 6). Its Knowledge agent reuses Project A's retrieval library.
 - Each needs: live demo, HLD/LLD docs, metrics (evals, p95 latency, cost), blog + LinkedIn write-up.
-- Plan: `AI Engineering Journey/02 Projects/Flagship Resume Projects (Pharma RAG + Jarvis).md`.
+- Plan: `AI Engineering Journey/02 Projects/Flagship Resume Projects (Pharma RAG + Jarvis).md`. Skill/cert coverage: `02 Projects/Project Coverage Map (2026-12-12).md`.
+- **C. Drug Safety Signal Predictor (FAERS)** (Weeks 13–20): classical ML + maths + MLOps + SageMaker on public openFDA adverse-event data; Jarvis fit scorer reuses its pipeline.
 
 ## 6c. Jarvis Lab (vibe coding with Claude) + Wins
 - Jarvis is built with Claude Code doing the typing, in 12 Sunday labs (~1.5 h, Dec 20 – Mar 7) that teach prompting, loop prompting, spec-first/plan mode, reviewing AI code, SKILL.md, context management, Claude API, subagents, MCP, hooks, debugging and prompt evals. Rule: Sachin must explain every file Claude writes. Hand-built projects (Forge quests, Gateway, Label Pipeline, Pharma Copilot) stay hand-written for fundamentals. Note: `AI Engineering Journey/01-Master-Roadmap/Jarvis Lab - Vibe Coding with Claude.md`; Game-Map Level 10 side track.
@@ -145,3 +146,4 @@ Built gradually; one capability per phase:
 - 2026-12-12: Added resources: Learn Git Branching (Day 7), FastAPI tutorial (Day 8), DataLemur + StrataScratch (SQL drills), StatQuest + 3Blue1Brown neural nets (ML Dojo), Hugging Face LLM/Agents courses + LangChain Academy LangGraph (Level 4).
 - 2026-12-12: DSA removed from Weeks 1–4 (Python Forge + Python Projects); starts Week 5 with Level 3. Game-Map NeetCode lines shifted: L3 arrays/two pointers/sliding window + stack/binary search, L4 linked list/trees, L5 graphs/heaps, L6 DP, L7 timed mocks.
 - 2026-12-12: ML + maths spine chosen: DeepLearning.AI Maths for ML (C1 Linear Algebra in L3, C3 Prob & Stats in L4, C2 Calculus in L5) + Andrew Ng ML Specialization (C1 in L4, C2 in L5, C3 optional later) + Kaggle Learn practice; StatQuest/3Blue1Brown for intuition, Krish Naik stats as backup. Angela Yu Days 41+ not needed.
+- 2026-12-12: Project coverage map: every Game-Map area and cert mapped to a project. Added Project C (Drug Safety Signal Predictor, replaces ML Dojo classical-baseline quest); Pharma Copilot extended (quantization/vLLM/NIM, Bedrock KB + Guardrails, Terraform VPC, FDE case study); Jarvis extended (n8n, serverless AWS).

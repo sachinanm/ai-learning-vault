@@ -18,11 +18,11 @@ target: "MVP by Week 10, production by Week 18"
 **Why:** multi-agent orchestration, tool calling, MCP, evals, human-in-the-loop safety and cloud deployment, in a system used every day. The AI Learning Hub dashboard is its control room (approval queue).
 
 ## Milestones
-- [ ] **Gateway (Weeks 1–2):** Cache, LLM client with retries, `/chat` API, rate limiter
-- [ ] **Knowledge agent (Weeks 3–6):** RAG over the learning vault (reuses the Pharma Copilot retrieval library)
-- [ ] **MVP (Weeks 7–10):** Orchestrator + Content agent (post drafts) + Job-search agent; approval queue; eval per agent
-- [ ] **Fit scorer (Weeks 11–13):** Classical ML / small model scoring JD ↔ profile
-- [ ] **Production (Weeks 15–18):** Outreach agent (drafts only), AWS deploy, tracing, cost tracking
+- [ ] **Gateway (Weeks 2–3):** FastAPI, TTL cache, async LLM client, Claude streaming, structured outputs, rate limiter
+- [ ] **Knowledge agent (Weeks 5–8):** RAG over the learning vault (reuses the Pharma Copilot retrieval library)
+- [ ] **MVP (Weeks 9–12):** Orchestrator + Content agent + Job-search agent; MCP server; approval queue; per-agent + trajectory evals; one n8n workflow calling the gateway webhook
+- [ ] **Fit scorer (Weeks 13–15):** JD ↔ profile scoring, reusing the Signal Predictor ML pipeline
+- [ ] **Production (Weeks 16–20):** Outreach agent (drafts only); serverless AWS (Lambda tools, Step Functions, EventBridge schedule, DynamoDB), Bedrock option, tracing, cost tracking, red-team report
 
 ## Resume-ready checklist
 - [ ] Public repo with README + architecture diagram

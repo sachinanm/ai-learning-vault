@@ -209,7 +209,7 @@ emoji: 🧠
 goal: Real ML depth: from classical models to fine-tuning, so you're an AI/ML engineer, not just an API caller
 boss: Pharma Copilot v2 — LoRA fine-tuned small open model vs Claude: quality, cost and latency report + Jarvis fit scorer
 badge: 🧠 Model Whisperer
-quest: Classical baseline — sklearn/XGBoost classifier beats an LLM on a simple task, with metrics
+quest: Drug Safety Signal Predictor v1 — FAERS data, logistic regression from scratch vs XGBoost, PR-AUC, SHAP, model card
 quest: Mini-GPT — transformer from scratch trained on a tiny dataset
 
 *Mar 6 – Mar 26, 2027*
@@ -251,6 +251,8 @@ boss: Both flagships live on AWS — guardrails, tracing and cost dashboard; bre
 badge: 🏰 Production Paladin
 quest: Red-team report — 10 attacks on Jarvis and the guard that stops each
 quest: Open-model bench — vLLM vs API: cost per 1K requests and p95 latency
+quest: Signal Predictor v2 — MLflow registry, SageMaker endpoint, drift monitoring
+quest: Pharma Copilot on AWS — Bedrock Knowledge Bases + Guardrails vs your own RAG, Terraform infra
 
 *Mar 27 – Apr 30, 2027*
 
@@ -339,6 +341,7 @@ quest: 10 system design write-ups in 15-Architecture-Decisions
 emoji: ☁️
 goal: Add the most recognised general AWS certification on top of your AI skills
 boss: AWS Certified Solutions Architect – Associate (SAA-C03) — passed
+quest: Well-Architected review — Pharma Copilot's AWS setup scored on all 6 pillars, with 3 fixes shipped
 badge: ☁️ Cloud Architect
 
 *May 8 – Jun 11, 2027*
