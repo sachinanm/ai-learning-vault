@@ -8,12 +8,12 @@ link: ""
 
 # Post: All green, still broken
 
-My AI agent built a feature, wrote tests, ran them. All green. It said "working."
+My AI agent built a feature, wrote tests, ran them. All green. "Working."
 
 My first simple real sample broke it.
 
-The tests came from the same assumptions as the code. Wrong assumption = wrong code + wrong tests, still green.
+Code and tests came from the same assumptions.
 
-Real data is the real test.
+AI code is just a PR. Review the business logic, the edge cases, and test with real data.
 
 #AIEngineering

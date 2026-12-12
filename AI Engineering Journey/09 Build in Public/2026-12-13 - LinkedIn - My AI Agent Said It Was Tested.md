@@ -22,10 +22,11 @@ Green tests don't prove the code works. They prove the code matches what the tes
 
 That's the hidden risk of vibe coding. It demos well, while the real logic, the design and the security were never checked against reality.
 
-So here's how I'm working from now on:
-✅ Test with real samples, not only generated ones
-✅ Read the tests, not just the "passed" count
-✅ Review the design myself before I trust it
+So here's how I'm working from now on. AI-written code is just a pull request, and it gets reviewed like one:
+✅ Does the business logic match the real use case?
+✅ Are the edge cases handled, not just the happy path?
+✅ Tested with real samples, not only generated ones
+✅ Design reviewed by me before I trust it
 
 AI can write the code and even run it. Knowing what "correct" means for the real use case is still my job.
 
