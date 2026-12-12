@@ -6,16 +6,18 @@ post-date: "2026-12-12"
 link: ""
 ---
 
-# Post: LLMs write code without running it
+# Post: LLMs write code without running it (2-tweet thread)
 
-Day 1/180 of my AI Engineer journey 🚀
+**Tweet 1**
+Q: How does a next-token predictor write working code?
 
-How can a next-token predictor write working code?
-To predict well, it learned syntax, meaning and intent.
+A: It learned what working code looks like. It never executes any of it.
 
-But it never runs what it writes.
-Plausible code ≠ correct or secure code.
+Plausible ≠ correct ≠ secure. 🧵
 
-So: tests + Bandit/Semgrep + human review. Always.
+**Tweet 2 (reply to tweet 1)**
+That's the real risk of vibe coding: it compiles, it demos, and it hides missing edge cases, weak architecture and security holes.
 
-#AI #BuildInPublic
+AI can write the code. You still have to own the design, the logic and the tests.
+
+#AIEngineering #LLM
