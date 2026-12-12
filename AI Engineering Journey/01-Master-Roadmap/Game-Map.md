@@ -258,6 +258,7 @@ quest: Open-model bench — vLLM vs API: cost per 1K requests and p95 latency
 - [ ] Input guardrails & output validation [AI Security]: check both ends | ex: Input classifier + output schema/safety check; test 20 bad inputs
 - [ ] PII redaction & data leakage [AI Security]: critical in pharma | ex: Redact names, emails, phones before logging (regex + NER); 15 unit tests
 - [ ] Least-privilege tools & tool sandboxing [AI Security]: limit what agents can do | ex: Each agent gets only its tools; run untrusted code in a container
+- [ ] Security testing: Bandit, Semgrep, dependency scanning, human review [AI Security]: catch flaws normal tests miss (AI-written code especially) | ex: Add Bandit + Semgrep + pip-audit to CI for Jarvis Gateway; fix 3 findings and write a 1-page security review checklist | link: https://semgrep.dev/docs/
 - [ ] Secrets management [AI Security]: keys never in code | ex: Keys in AWS Secrets Manager; secret scanning in CI
 - [ ] Agent authorization & human approval [AI Security]: Jarvis's send gate | ex: Per-action permissions: Outreach agent can draft, never send
 - [ ] RAG access control [AI Security]: users see only their documents | ex: Two users, two document sets; prove A can't retrieve B's chunks
