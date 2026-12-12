@@ -20,7 +20,7 @@ Each day has a **💬 topic** from your mentor. Bring **one AI news item** you s
 
 ## Week 1 (Dec 12 – Dec 18): Python Forge — Revision by Hand, Days 1–7
 *AY = Angela Yu 100 Days of Code, done in order, 4 course days per study day (Days 1–40 in 10 days; ~45–60 min, go fast where you're fluent, keep game/GUI days short), then the quest ([[Roadmap Gap Check & Angela Yu Mapping (2026-12-11)]]). Revision, not from zero: write every line yourself (no vibe coding / no AI autocomplete during the sprint), test it, commit it. Roadmap: [[Game-Map]]. No DSA until Demo Day (Jan 8): foundations first; DSA starts Week 5 at ~3 h/week.*
-- [x] **Sat Dec 12 (Day 1):** AY Days 1–4 · Python revision: setup uv + pytest + git; strings, f-strings, lists, dicts, comprehensions → start Quest 1 *Prompt Toolkit* (`text_utils.py` + tests)
+- [ ] **Sat Dec 12 (Day 1):** AY Days 1–4 · Python revision: setup uv + pytest + git; strings, f-strings, lists, dicts, comprehensions → start Quest 1 *Prompt Toolkit* (`text_utils.py` + tests)
 - [ ] **Sun Dec 13 (Day 2):** AY Days 5–8 · Python revision: functions (args/kwargs, scope, closures, lambdas) + errors & custom exceptions → finish ✅ Quest 1 *Prompt Toolkit* (`prompt_builder.py` + pytest.raises)
 - [ ] **Mon Dec 14 (Day 3):** AY Days 9–12 · Python revision: pathlib, files, JSON, CSV, .env → start Quest 2 *Notes Organizer* (scan your vault's markdown files, tests with tmp_path)
 - [ ] **Tue Dec 15 (Day 4):** AY Days 13–16 · Python revision: OOP, @dataclass, properties, dunder methods → finish ✅ Quest 2 *Notes Organizer* (Note/Vault classes, tags + wikilinks → JSON report)
