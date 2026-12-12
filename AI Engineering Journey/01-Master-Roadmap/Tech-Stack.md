@@ -67,6 +67,12 @@ rings: "core = use daily, interview-deep · working = can build with it · aware
 - CrewAI / AutoGen · ring: awareness · level: 4 · why: other multi-agent frameworks
 - A2A protocol · ring: awareness · level: 4 · why: agent-to-agent communication
 
+## Workflow Automation & Low-code
+- n8n · ring: working · level: 4 · why: most popular open-source AI workflow tool; self-hostable, AI Agent node, used a lot by startups
+- Make / Zapier · ring: awareness · level: 4 · why: no-code automation that business teams use; know when they are enough
+- Flowise / Langflow / Dify · ring: awareness · level: 4 · why: visual LLM and agent builders for fast prototypes
+- Power Automate · ring: bonus · level: 4 · why: you already know it; good bridge story in interviews (low-code to code)
+
 ## Evals & Observability
 - Custom eval harness (golden sets, LLM-as-judge) · ring: core · level: 3–4 · why: prove changes help
 - Ragas / DeepEval / promptfoo · ring: working · level: 3–4 · why: ready-made eval metrics

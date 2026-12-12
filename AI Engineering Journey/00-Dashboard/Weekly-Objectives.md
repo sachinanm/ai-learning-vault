@@ -35,8 +35,8 @@ Each day has a **💬 topic** from your mentor. Bring **one AI news item** you s
 - [ ] **Mon Dec 21 (Day 10):** AY reference Days 39–40 · 🏆 Capstone *VaultSearch CLI*: index your vault, TF-IDF search from scratch, chunk + JSON export, argparse, logging, README, GitHub · **Python Forge boss**
 - [ ] **Tue Dec 22 (Day 11):** Big Project 1 *Jarvis Gateway*: FastAPI skeleton, Pydantic schemas, /health, API tests (HTTP & REST, API design)
 - [ ] **Wed Dec 23 (Day 12):** Big Project 1: /chat using your TTL cache + async client (mocked LLM), error formats, idempotency key · DSA: 1
-- [ ] **Thu Dec 24 (Day 13):** Big Project 1: first real Claude API call (key in .env) + streaming via SSE · Claude 101 course
-- [ ] **Fri Dec 25 (Day 14):** Light day: weekly review + first SKILL.md (daily-log-reviewer)
+- [ ] **Thu Dec 24 (Day 13):** Big Project 1: first real Claude API call (key in .env) + streaming via SSE · Claude 101 course · 🎓 Andrew Ng *AI Prompting* course part 1 (~1.25 h)
+- [ ] **Fri Dec 25 (Day 14):** Light day: 🎓 Andrew Ng *AI Prompting* course part 2 (~1.25 h) + weekly review + first SKILL.md (daily-log-reviewer)
 - **Week 2 Exit Gate:** VaultSearch CLI on GitHub; gateway answers with a real Claude call.
 
 ## Week 3 (Dec 26 – Jan 1): Big Project 1 Done → Big Project 2 (Pharma Label Pipeline)

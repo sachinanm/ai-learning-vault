@@ -140,3 +140,4 @@ Built gradually; one capability per phase:
 - 2026-12-11: Added maths (linear algebra L2, probability/descriptive stats L3, inferential stats L4, calculus L5), ML concepts + algorithms (L5) and MLOps (MLflow, registry, DVC, retraining, drift, SageMaker awareness; L6) to Game-Map and Tech-Stack.
 - 2026-12-11: Jarvis Lab side track (12 Sunday vibe-coding labs) + mentor wins-monitoring duty added.
 - 2026-12-11: FDE path merged (8 free courses into Claude Track; FDE delivery skills in Level 7; FDE/AI Solutions Engineer as second target title).
+- 2026-12-12: Added Andrew Ng AI Prompting course (DeepLearning.AI, ~2.5 h) on Days 13-14 next to the first Claude API call; skipped the 22 h freeCodeCamp GenAI Essentials full run. Added workflow automation (n8n core-working, Make/Zapier, Flowise/Langflow/Dify) to Level 4 + Tech-Stack; rule: build it in code first, then compare with low-code.

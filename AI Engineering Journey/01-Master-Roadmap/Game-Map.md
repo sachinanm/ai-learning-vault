@@ -183,6 +183,9 @@ quest: Post Drafter agent — turns a daily log into a LinkedIn draft you approv
 - [ ] Error recovery [Agents]: handle tool failures gracefully | ex: Inject tool failures (timeout, 500); agent retries or degrades gracefully
 - [ ] Agent frameworks [Agents]: LangGraph after building raw | ex: Read LangGraph's core concepts and map them onto your raw agent loop
 - [ ] LangChain / LangGraph hands-on [Agents]: the framework most job posts name | ex: Rebuild the Post Drafter in LangGraph; compare code size and control with your raw version | link: https://langchain-ai.github.io/langgraph/
+- [ ] Workflow automation: n8n, Make, Zapier [Agents]: low-code pipelines with triggers, webhooks and LLM nodes (your Power Automate skills transfer) | ex: Self-host n8n in Docker: RSS feed → Claude summary → vault note → you approve in Slack/Telegram | link: https://docs.n8n.io/
+- [ ] n8n AI Agent node & low-code agent builders (Flowise, Langflow, Dify) [Agents]: agents without code | ex: Rebuild the Post Drafter as an n8n AI Agent workflow; compare with your code version on cost, control and evals
+- [ ] Code vs low-code decision [AI System Design]: when to use n8n/Make and when to write Python | ex: 1-page decision table (volume, logic, testing, cost, vendor lock-in); n8n calls your Jarvis Gateway via webhook
 - [ ] CrewAI / AutoGen awareness [Agents]: other popular multi-agent frameworks | ex: Read the docs; 5-line comparison table vs LangGraph
 - [ ] A2A protocol [Agents]: agents talking to agents | ex: Sketch Agent Cards for Jarvis agents from the A2A spec
 - [ ] Computer use [Agents]: agents operating apps | ex: Run a computer-use demo in a sandbox VM; list 3 risks you saw
