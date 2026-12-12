@@ -1,7 +1,7 @@
 ---
 type: "social-post"
 platform: "X"
-status: "ready"
+status: "idea"
 post-date: "2026-12-12"
 link: ""
 ---
