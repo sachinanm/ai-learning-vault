@@ -55,7 +55,6 @@ quest: Concurrent API Fetcher — async httpx calls to public openFDA endpoints 
 - [ ] TTL cache with injected clock [Backend]: Lesson 1, first Jarvis component | ex: Lesson 1 spec: TTLCache with FakeClock, 7 tests incl. the exact-expiry boundary
 - [ ] Retries & backoff [Backend]: retry failures without hammering the server | ex: Exponential backoff with jitter; test the delay sequence with a fake sleep
 - [ ] Timeouts [Backend]: never wait forever on a dependency | ex: httpx timeout against a slow mock server; test it raises within 1 s
-- [ ] NeetCode: Arrays & Hashing, Two Pointers, Sliding Window [DSA]: ~10 problems | ex: Two Sum, Valid Anagram, Group Anagrams, Valid Palindrome, 3Sum, Buy/Sell Stock, Longest Substring Without Repeating | link: https://neetcode.io/practice
 - [ ] Model slot: the 4-family model map [LLM]: closed, open-weight, special-purpose, small | ex: Fill 3 rows of your Model Encyclopedia using the 5-question filter
 - [ ] Daily AI discussion habit started [Career]: topic + news + 3-bullet log | ex: Log 7 discussions with 3 bullets each in Daily AI Discussion
 
@@ -100,7 +99,6 @@ quest: Big Project 2: Pharma Label Pipeline — openFDA drug-label client, secti
 - [ ] Building with the Claude API course [LLM]: Anthropic Academy badge | ex: Complete it and port one lesson exercise into your gateway | link: https://academy.claude.com/
 - [ ] First SKILL.md: daily-log-reviewer [Agents]: your first agent skill | ex: Write daily-log-reviewer SKILL.md and test it on 3 of your logs
 - [ ] Model slots: Claude, GPT, Gemini families [LLM]: weekly 30-min deep look | ex: Encyclopedia rows for each family's big/medium/small tiers
-- [ ] NeetCode: Stack, Binary Search [DSA]: ~10 problems | ex: Valid Parentheses, Min Stack, Daily Temperatures, Binary Search, Search Rotated Array, Koko Eating Bananas | link: https://neetcode.io/practice
 - [ ] First LinkedIn post + resume quick fixes [Career]: headline, one page, numbers | ex: Post "I built a TTL cache…" with a code screenshot and one number
 
 ## Level 3 · Pharma RAG Quest · Weeks 5-8
@@ -149,8 +147,9 @@ quest: Eval Set v1 — 50 pharma questions with expected answers and sources
 - [ ] AWS Certified AI Practitioner (AIF-C01) [Cloud]: ~Week 8–9 | ex: 2 practice tests at 80%+, then book | link: https://aws.amazon.com/certification/certified-ai-practitioner/
 - [ ] Claude Platform 101 + Claude Code in action [LLM]: Anthropic Academy badges | ex: Complete it; try batching or prompt caching in your project | link: https://academy.claude.com/
 - [ ] Model slots: embeddings, Llama, Qwen & DeepSeek [LLM]: weekly deep look | ex: Encyclopedia rows + run one open model locally with Ollama
-- [ ] NeetCode: Linked List, Trees [DSA]: ~15 problems | ex: Reverse List, Merge Two Lists, List Cycle, Invert Tree, Max Depth, Level Order, Validate BST | link: https://neetcode.io/practice
 - [ ] Blog post #1: Pharma Copilot architecture [Career]: HLD + eval numbers | ex: 1,000-word post with HLD diagram and eval table
+- [ ] NeetCode: Arrays & Hashing, Two Pointers, Sliding Window [DSA]: ~10 problems | ex: Two Sum, Valid Anagram, Group Anagrams, Valid Palindrome, 3Sum, Buy/Sell Stock, Longest Substring Without Repeating | link: https://neetcode.io/practice
+- [ ] NeetCode: Stack, Binary Search [DSA]: ~10 problems | ex: Valid Parentheses, Min Stack, Daily Temperatures, Binary Search, Search Rotated Array, Koko Eating Bananas | link: https://neetcode.io/practice
 
 ## Level 4 · Agent Arena · Weeks 9-12
 emoji: 🤖
@@ -200,8 +199,8 @@ quest: Post Drafter agent — turns a daily log into a LinkedIn draft you approv
 - [ ] Claude courses: tool use, MCP intro + advanced, agent skills, subagents, evals [Agents]: Anthropic Academy badges | ex: Finish all; post 2 badges | link: https://academy.claude.com/
 - [ ] SKILL.md: code-review-mentor + post-drafter [Agents]: Jarvis Content agent seed | ex: Write both skills; test each on 3 real inputs
 - [ ] Model slots: Mistral, Nemotron, small models, model cards [LLM]: weekly deep look | ex: Encyclopedia rows; read one model card end to end
-- [ ] NeetCode: Graphs, Heaps [DSA]: ~15 problems | ex: Number of Islands, Clone Graph, Course Schedule, Kth Largest, Top K Frequent, Merge K Lists | link: https://neetcode.io/practice
 - [ ] Resume rewrite + LinkedIn repositioning [Career]: lead with AI projects (Week 12) | ex: AI headline + Projects section; get 2 peer reviews
+- [ ] NeetCode: Linked List, Trees [DSA]: ~15 problems | ex: Reverse List, Merge Two Lists, List Cycle, Invert Tree, Max Depth, Level Order, Validate BST | link: https://neetcode.io/practice
 
 ## Level 5 · ML Dojo · Weeks 13-15
 emoji: 🧠
@@ -238,8 +237,8 @@ quest: Mini-GPT — transformer from scratch trained on a tiny dataset
 - [ ] Distillation [LLM]: big model teaches small model | ex: Train the small model on Claude's answers; compare with the base model
 - [ ] JD-fit scoring model [ML]: Jarvis ranks jobs for you | ex: Label 100 JDs fit/no-fit, train a classifier, report F1
 - [ ] Model slots: Ollama vs vLLM, quantization, benchmarks [LLM]: weekly deep look | ex: Run Ollama locally and benchmark tokens/sec
-- [ ] NeetCode: Dynamic Programming basics [DSA]: ~10 problems | ex: Climbing Stairs, House Robber, Coin Change, LIS, Word Break | link: https://neetcode.io/practice
 - [ ] 🚀 Start applying + referrals (Mar 13) [Career]: Job Hunt unlocked | ex: 10 targeted applications + 5 referral requests per week
+- [ ] NeetCode: Graphs, Heaps [DSA]: ~15 problems | ex: Number of Islands, Clone Graph, Course Schedule, Kth Largest, Top K Frequent, Merge K Lists | link: https://neetcode.io/practice
 
 ## Level 6 · Production Citadel · Weeks 16-20
 emoji: 🏰
@@ -297,6 +296,7 @@ quest: Open-model bench — vLLM vs API: cost per 1K requests and p95 latency
 - [ ] Jarvis Outreach agent (drafts only, you send) [Agents]: completes Jarvis | ex: Draft 5 referral emails from job matches; you approve or edit each
 - [ ] Model slots: multimodal, speech, Bedrock catalogue, Indic models [LLM]: weekly deep look | ex: Encyclopedia rows; try one speech and one vision model
 - [ ] Blog post #2 + first mock interview [Career]: production story | ex: Production-story post + one full mock interview with a feedback log
+- [ ] NeetCode: Dynamic Programming basics [DSA]: ~10 problems | ex: Climbing Stairs, House Robber, Coin Change, LIS, Word Break | link: https://neetcode.io/practice
 
 ## Level 7 · System Design Summit · Weeks 21-24
 emoji: 👑

@@ -36,7 +36,7 @@ Master AI, Python, AI/ML fundamentals, and system design (classic + AI) → land
   - Phase 0 (wk 1–2) Python + backend foundations → Phase 1 (3–6) LLM apps + RAG → Phase 2 (7–10) Agents + Evals → Phase 3 (11–14) ML/DL core + fine-tuning → Phase 4 (15–18) Production, AWS, LLMOps → Phase 5 (19–24) System design + interview loop.
   - Start applying ~week 14. Interview-ready ~week 24.
 - **Start:** Saturday **2026-12-12**, beginning with **Python revision (Krish Naik videos, selected topics only)** + **DSA revision**, then Lesson 1 (TTL cache).
-- **DSA:** 3 h/week throughout (keeps big-tech loops open).
+- **DSA:** none in Weeks 1–4 (foundations first, per Sachin 2026-12-12); from Week 5 (Level 3) ~3 h/week to keep big-tech loops open. NeetCode lines shifted one level later in Game-Map.
 - **Demoted to awareness only:** distributed training (ML-02), Firecracker sandbox (AI-03), deep training debugging (ML-05).
 - **Added:** DSA, classic system design, classical ML + statistics, fine-tuning/open models, AWS + LLMOps, career layer (resume, LinkedIn, referrals, mocks, negotiation).
 - The older 160-concept ledger and AI-01..05 / ML-01..05 challenges still apply, re-ordered into the phases above. M01–M03 notes are legacy reference.
@@ -143,3 +143,4 @@ Built gradually; one capability per phase:
 - 2026-12-12: Added Andrew Ng AI Prompting course (DeepLearning.AI, ~2.5 h) on Days 13-14 next to the first Claude API call; skipped the 22 h freeCodeCamp GenAI Essentials full run. Added workflow automation (n8n core-working, Make/Zapier, Flowise/Langflow/Dify) to Level 4 + Tech-Stack; rule: build it in code first, then compare with low-code.
 - 2026-12-12: Angela Yu changed from picked days to sequential, 4 days per study day (Days 1–40 in Python Forge), per Sachin.
 - 2026-12-12: Added resources: Learn Git Branching (Day 7), FastAPI tutorial (Day 8), DataLemur + StrataScratch (SQL drills), StatQuest + 3Blue1Brown neural nets (ML Dojo), Hugging Face LLM/Agents courses + LangChain Academy LangGraph (Level 4).
+- 2026-12-12: DSA removed from Weeks 1–4 (Python Forge + Python Projects); starts Week 5 with Level 3. Game-Map NeetCode lines shifted: L3 arrays/two pointers/sliding window + stack/binary search, L4 linked list/trees, L5 graphs/heaps, L6 DP, L7 timed mocks.
