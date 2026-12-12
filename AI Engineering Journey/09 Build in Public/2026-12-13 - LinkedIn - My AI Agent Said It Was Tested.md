@@ -14,7 +14,7 @@ The very first simple sample I tried broke it. Not an edge case. The basic happy
 
 That moment taught me more than any tutorial this week.
 
-An LLM never runs the code it writes. It has learned what working code looks like, not what it actually does. Even agents that can run tests often test what they imagine, not what real data looks like.
+An LLM writes code by predicting it, not by running it. It has learned what working code looks like, not what it actually does. Even agents that can run tests often test what they imagine, not what real data looks like.
 
 That's why vibe-coded apps demo beautifully and then fail quietly:
 → logic that was never really checked
