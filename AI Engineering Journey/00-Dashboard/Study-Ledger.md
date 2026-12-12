@@ -9,3 +9,4 @@ type: study-ledger
 | Date | Hours | Focus | Built / Learned | Mood |
 | :--- | ---: | :--- | :--- | :---: |
 | 2026-12-12 | 1.25 | Anglina yu 4 days done |  | 4 |
+| 2026-12-12 | 1.25 |  |  | 3 |
