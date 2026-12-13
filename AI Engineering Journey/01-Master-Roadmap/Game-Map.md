@@ -115,6 +115,7 @@ quest: Eval Set v1 — 50 pharma questions with expected answers and sources
 - [ ] ★ Cosine similarity [RAG]: how close two meanings are | ex: Implement cosine from scratch (M02) and verify against NumPy on 100 pairs
 - [ ] ★ Chunking [RAG]: split documents the right way | ex: Fixed vs overlap vs section-aware chunking on 10 labels: chunk counts and hit rate
 - [ ] Vector databases [RAG]: Qdrant (your ARIS experience) | ex: Load chunks into Qdrant (Docker), query top-5 with payloads | link: https://qdrant.tech/documentation/
+- [ ] Managed vector DB + LangChain: AstraDB (TuteDude Assignment 37) [RAG]: cloud vector store, PDF → splitter → embeddings → retriever → LLM | ex: Do the assignment in one timeboxed 3-hour block using a public FDA label PDF; then write a 5-line comparison vs Qdrant and pgvector (setup, cost, filtering, lock-in) | link: https://docs.datastax.com/en/astra-db-serverless/index.html
 - [ ] pgvector [RAG]: vectors inside Postgres | ex: Same data in Postgres + pgvector; compare code and speed with Qdrant | link: https://github.com/pgvector/pgvector
 - [ ] HNSW index [RAG]: fast approximate search | ex: Tune HNSW m/ef in Qdrant; chart recall vs latency
 - [ ] Metadata filters [RAG]: filter by drug, date, section | ex: Filter by drug and section; test the wrong-drug leak case
