@@ -130,6 +130,9 @@ quest: Eval Set v1 — 50 pharma questions with expected answers and sources
 - [ ] Citations [RAG]: show the source of every answer | ex: Every answer cites [label, section]; test the cited text really contains the claim
 - [ ] GraphRAG [RAG]: retrieval over entity graphs | ex: Tiny drug→interaction graph from 20 labels; answer one multi-hop question
 - [ ] Agentic RAG [RAG]: the agent decides what to retrieve | ex: Model searches again when confidence is low; log its decisions
+- [ ] Tables & images in documents (multimodal RAG) [RAG]: FDA labels have dosage tables | ex: Extract label tables to markdown (or use a vision model); compare answers on 10 table questions with and without it
+- [ ] Embedding model choice & fine-tuning [RAG]: pick by benchmark, tune only when hybrid isn't enough | ex: Compare 3 embedding models on your eval set (MTEB as a guide); try a small fine-tune on 200 pharma pairs only if Recall@5 stays low | link: https://huggingface.co/spaces/mteb/leaderboard
+- [ ] RAG vs long context trade-off [RAG]: when to just put the document in the prompt | ex: Same 20 questions: full label in a long-context prompt vs RAG; compare accuracy, latency and cost per query
 - [ ] Recall@k [RAG]: did we find the right chunk? | ex: Recall@1/5/10 on your 50-question set
 - [ ] MRR & nDCG [RAG]: how high the right answer ranks | ex: Implement MRR and nDCG from scratch; report before/after reranking
 - [ ] Postgres, indexes & transactions [Backend]: the default database done right | ex: Labels + chunks schema with indexes; EXPLAIN ANALYZE a slow query and fix it; ingest inside a transaction
