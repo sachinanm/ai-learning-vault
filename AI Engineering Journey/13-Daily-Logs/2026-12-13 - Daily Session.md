@@ -13,3 +13,6 @@ actual-hours: 4.77
 - 15:02 · +0.08h
 - 16:59 · +1.94h
 - 16:59 · +1.94h
+
+## Learned today (mentor log)
+- How neural networks learn: layers, weights, bias, activation, loss, backprop, gradient descent, learning rate, Adam (pharma tablet-inspection analogy). Posted on LinkedIn.

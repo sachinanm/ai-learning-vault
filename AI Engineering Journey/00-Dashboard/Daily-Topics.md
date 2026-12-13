@@ -147,3 +147,7 @@ note: "One section per day. Heading format: ## YYYY-MM-DD · Title. The dashboar
 - **Discuss:** One news item, one opinion, one post idea.
 - **Log:** what it is · why it matters · my opinion
 
+## 2027-01-09 · Why do LLMs hallucinate?
+- **Watch/read:** Search: "why LLMs hallucinate" (pick one article or video)
+- **Discuss:** Name 3 engineering techniques that reduce hallucination. Which one did ARIS at Merck use?
+- **Log:** what it is · why it matters · my opinion
