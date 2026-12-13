@@ -4,10 +4,10 @@
   "startedAt": null,
   "accumulated": 10214491,
   "logged": 3220863,
-  "onBreak": true,
-  "breakStartedAt": 1797161364059,
+  "onBreak": false,
+  "breakStartedAt": null,
   "breakMs": 2748933,
   "breaks": 2,
   "nudgeMin": 90,
-  "updatedAt": 1797161364059
+  "updatedAt": 1797161366611
 }
