@@ -12,4 +12,4 @@ type: study-ledger
 | 2026-12-12 | 1.25 |  |  | 3 |
 | 2026-12-12 | 0.5 | Focus sessions (auto) | 1 session, at 20:16 |  |
 | 2026-12-13 | 4.77 | Focus sessions (auto) | 4 sessions, last at 16:59 |  |
-| 2026-12-14 | 2.09 | Focus sessions (auto) | 1 session, at 20:23 |  |
+| 2026-12-14 | 3.74 | Focus sessions (auto) | 2 sessions, last at 22:02 |  |
