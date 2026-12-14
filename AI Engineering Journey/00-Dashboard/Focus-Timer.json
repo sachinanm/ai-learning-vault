@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-13",
-  "running": false,
-  "startedAt": null,
-  "accumulated": 10228477,
-  "logged": 10228477,
+  "date": "2026-12-14",
+  "running": true,
+  "startedAt": 1797252300800,
+  "accumulated": 0,
+  "logged": 0,
   "onBreak": false,
   "breakStartedAt": null,
-  "breakMs": 2748933,
-  "breaks": 2,
+  "breakMs": 0,
+  "breaks": 0,
   "nudgeMin": 90,
-  "updatedAt": 1797161388932
+  "updatedAt": 1797252300800
 }
