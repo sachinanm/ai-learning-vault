@@ -3,11 +3,11 @@
   "running": true,
   "startedAt": 1797260040350,
   "accumulated": 7527325,
-  "logged": 0,
+  "logged": 7527325,
   "onBreak": false,
   "breakStartedAt": null,
   "breakMs": 1011,
   "breaks": 1,
   "nudgeMin": 90,
-  "updatedAt": 1797260040350
+  "updatedAt": 1797260042269
 }
