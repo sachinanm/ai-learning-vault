@@ -23,7 +23,7 @@ Each day has a **💬 topic** from your mentor. Bring **one AI news item** you s
 - [x] **Sat Dec 12 (Day 1):** AY Days 1–4 · Python revision: setup uv + pytest + git; strings, f-strings, lists, dicts, comprehensions → start Quest 1 *Prompt Toolkit* (`text_utils.py` + tests)
 - [x] **Sun Dec 13 (Day 2):** AY Days 5–8 · Python revision: functions (args/kwargs, scope, closures, lambdas) + errors & custom exceptions → finish ✅ Quest 1 *Prompt Toolkit* (`prompt_builder.py` + pytest.raises)
 - [x] **Mon Dec 14 (Day 3):** AY Days 9–12 · Python revision: pathlib, files, JSON, CSV, .env → start Quest 2 *Notes Organizer* (scan your vault's markdown files, tests with tmp_path)
-- [ ] **Tue Dec 15 (Day 4):** AY Days 13–16 · Python revision: OOP, @dataclass, properties, dunder methods → finish ✅ Quest 2 *Notes Organizer* (Note/Vault classes, tags + wikilinks → JSON report)
+- [x] **Tue Dec 15 (Day 4):** AY Days 13–16 · Python revision: OOP, @dataclass, properties, dunder methods → finish ✅ Quest 2 *Notes Organizer* (Note/Vault classes, tags + wikilinks → JSON report)
 - [ ] **Wed Dec 16 (Day 5):** AY Days 17–20 · Python revision: type hints + Pydantic → start Quest 3 *LLM Response Validator* (validate fake LLM JSON, test invalid cases)
 - [ ] **Thu Dec 17 (Day 6):** AY Days 21–24 · Python revision: generators, decorators, context managers → finish ✅ Quest 3 (`@retry`, timer, generator chunker, all tested)
 - [ ] **Fri Dec 18 (Day 7):** AY Days 25–28 · pytest deep dive (fixtures, parametrize, mocking) → raise Quests 1–3 to 80% coverage + weekly review · 🎮 Learn Git Branching (Main + Remote levels, ~45 min) before the capstone push
