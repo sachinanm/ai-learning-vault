@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and after the transformer</title>
+<meta name="claude:search" content="A game-style interactive history, with eight levels to clear and an XP bar, of how language AI evolved: word counting, Word2Vec embeddings, RNNs and LSTMs, attention, the 2017 transformer, the scale era of BERT, GPT and ChatGPT, the limits of attention, and what may come next such as state space models and hybrids. Each era has a small playable demo showing how it worked and where it broke, plus discussion questions and a quiz. Like a visual timeline or interactive primer on large language models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080f;--ink:#eef0ff;--mut:#9aa0c0;--card:#11131f;--line:#2a2e48;--acc:#ff6f59;--g:#00463c;--lime:#e6f5c8;--co:#ff6f59;--bl:#5aa9e6;--pu:#c79cf2;--tl:#2bb38f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0 0 .4em;letter-spacing:-.01em}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:72px 0;position:relative;background:var(--bg);color:var(--ink);overflow:hidden}p{max-width:68ch}.mut{color:var(--mut)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--co);outline-offset:2px}button.on{background:var(--co);border-color:var(--co);color:#1b0d0a}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.card{background:var(--card);border-radius:18px;padding:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.era{display:inline-flex;gap:8px;align-items:center;font:700 13px 'JetBrains Mono',monospace;padding:5px 12px;border-radius:6px;border:1.5px solid var(--acc);color:var(--acc);margin-bottom:14px;text-transform:none}
+.flaw{background:color-mix(in srgb,#ff3b3b 12%,transparent);border:1.5px solid #ff5a5a;border-radius:12px;padding:12px 14px 12px 14px;margin:14px 0;position:relative}.flaw::before{content:'BOSS';font:700 11px 'JetBrains Mono',monospace;background:#ff5a5a;color:#1a0505;padding:2px 8px;border-radius:4px;margin-right:8px}.flaw b{color:#ff8a8a}
+.fix{background:color-mix(in srgb,#3dffb0 10%,transparent);border:1.5px solid #3dd9a0;border-radius:12px;padding:12px 14px;margin:14px 0}.fix::before{content:'POWER-UP';font:700 11px 'JetBrains Mono',monospace;background:#3dd9a0;color:#03150e;padding:2px 8px;border-radius:4px;margin-right:8px}
+.q{font-weight:600}.q span{color:var(--acc);font-family:'JetBrains Mono',monospace}
+.card{border:1.5px solid var(--line);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 15%,transparent),0 18px 50px -20px color-mix(in srgb,var(--acc) 45%,transparent)}
+button.on{background:var(--acc);border-color:var(--acc)}
+input[type=range]{width:220px;accent-color:var(--co);height:32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* per-level worlds */
+#ngram{--bg:#000;--card:#03120a;--ink:#8dffad;--mut:#43b86a;--line:#15542b;--acc:#39ff7a;font-family:'JetBrains Mono',monospace}
+#ngram h2,#ngram h3{font-family:'JetBrains Mono',monospace;font-size:clamp(24px,3.2vw,34px);text-shadow:0 0 12px rgba(57,255,122,.55)}
+#ngram::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px)}
+#ngram .w{position:relative;z-index:1}
+#ngram .sent .ctx{color:#001a07;font-weight:700;background:#39ff7a}
+#ngram p,#ngram .flaw,#ngram .fix{font-size:15px}
+#w2v{--bg:#060a22;--card:#0b1236;--ink:#eef1ff;--mut:#a4b0e6;--line:#28336a;--acc:#8fa8ff;background:radial-gradient(1.2px 1.2px at 12% 20%,#fff 50%,transparent),radial-gradient(1px 1px at 33% 70%,#cfd8ff 50%,transparent),radial-gradient(1.4px 1.4px at 58% 12%,#fff 50%,transparent),radial-gradient(1px 1px at 82% 44%,#cfd8ff 50%,transparent),radial-gradient(1.2px 1.2px at 90% 85%,#fff 50%,transparent),radial-gradient(1px 1px at 22% 92%,#fff 50%,transparent),radial-gradient(ellipse at 70% 30%,#1a2466 0,#060a22 60%)}
+#w2v circle{filter:drop-shadow(0 0 6px currentColor)}
+#rnn{--bg:#130c03;--card:#1f1505;--ink:#ffe1a6;--mut:#c99c52;--line:#5c4214;--acc:#ffb000;background:radial-gradient(ellipse at 20% 0,#2b1a05,#130c03 65%)}
+#rnn h2{font-family:'JetBrains Mono',monospace;font-size:clamp(24px,3.2vw,34px);color:#ffb000}
+#attn{--bg:#0a2440;--card:#0e3158;--ink:#eaf4ff;--mut:#a8cbee;--line:#4677ad;--acc:#5fc4ff;background-color:#0a2440;background-image:linear-gradient(rgba(150,200,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(150,200,255,.12) 1px,transparent 1px);background-size:28px 28px}
+#attn h2{font-family:'JetBrains Mono',monospace;font-size:clamp(24px,3.2vw,34px)}
+#trans{--bg:#04030a;--card:#0f0b1c;--ink:#fff;--mut:#c2bcd9;--line:#3a2f5a;--acc:#ff3d9a;background:radial-gradient(ellipse at 80% 10%,rgba(255,61,154,.22),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(61,220,255,.18),transparent 55%),#04030a}
+#trans h2{font-size:clamp(32px,4.6vw,52px);text-shadow:0 0 24px rgba(255,61,154,.45)}
+#trans .card{border-color:#ff3d9a}
+#scale{--bg:#0c0a14;--card:#16121f;--ink:#fff3ea;--mut:#c8b6a8;--line:#3d3040;--acc:#ff8a3d;background:linear-gradient(180deg,#0c0a14 0,#1d0f0a 100%)}
+#limits{--bg:#121107;--card:#1c1a0b;--ink:#fff8d1;--mut:#d1c482;--line:#4b4520;--acc:#ffd24a}
+#limits::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(-45deg,#ffd24a 0 18px,#121107 18px 36px)}
+#next{--bg:#02171a;--card:#052629;--ink:#e6fffb;--mut:#8fd6ca;--line:#165157;--acc:#3dffd0;background:radial-gradient(ellipse at 50% 0,#063b3d,#02171a 60%)}
+#next .fut div{border-top:0;border:1.5px solid #1d6e70;background:linear-gradient(160deg,rgba(61,255,208,.10),rgba(143,168,255,.08) 60%,rgba(255,61,154,.08))}
+#discuss{--bg:#07080f;--card:#11131f;--ink:#eef0ff;--mut:#9aa0c0;--line:#2a2e48;--acc:#ffd24a}
+.ms div::before{background:var(--bg)!important;border-color:var(--acc)!important}.ms div.k::before{background:var(--acc)!important}.ms em{color:var(--acc)!important}
+.pc .tr{background:#0c0a14!important}.pc .tr i{background:linear-gradient(90deg,#ff3d9a,#ff8a3d)!important}
+footer{background:#05060d!important;color:#c9cdf0!important;border-top:1px solid #20243c}
+.cleared{position:absolute;top:22px;right:22px;font:700 12px 'JetBrains Mono',monospace;color:var(--acc);border:1.5px dashed var(--acc);border-radius:6px;padding:4px 10px;opacity:.85;transition:opacity .3s,transform .3s}
+.cleared.yes{opacity:1;border-style:solid;transform:rotate(-4deg);box-shadow:0 0 16px -2px var(--acc)}
+</style>
+<style>
+/* scroll motion */
+.rv{opacity:0;transform:translateY(36px) scale(.985);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.card{transform:translateY(46px) rotate(-1.2deg) scale(.97)}.rv.card.in{transform:none}
+.fut .rv{transform:translateY(30px) scale(.95)}
+.era.in-glow{animation:pulse 1.6s ease-out 1}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--acc)}100%{box-shadow:0 0 0 14px transparent}}
+.hero h1,.hero .kick,.hero p{will-change:transform}
+@media (prefers-reduced-motion:reduce){.rv,.rv.card{opacity:1;transform:none}}
+</style>
+<style>
+.plain{border-radius:12px;padding:12px 14px;margin:0 0 16px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);font-size:17px;line-height:1.5;color:var(--ink);font-family:Inter,sans-serif}
+.plain::before{content:'IN PLAIN WORDS';display:block;font:700 11px 'JetBrains Mono',monospace;color:var(--acc);margin-bottom:4px;letter-spacing:.05em}
+.ladder{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14.5px}
+.ladder span{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}
+.ladder span b{color:var(--acc)}.ladder i{font-style:normal;color:var(--acc);font-weight:700}
+</style>
+<style>
+.rc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.rc button{border-radius:14px;min-height:96px;text-align:left;padding:12px;display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.rc button b{font:700 12px 'JetBrains Mono',monospace;color:var(--acc)}.rc button span{font:700 16px "Space Grotesk",Inter,sans-serif}
+.rc button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg));color:var(--ink)}
+#lanes text{font-family:Inter,sans-serif;fill:var(--ink)}
+.lnInfo{min-height:64px;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);font-size:15.5px}
+.lnInfo b{color:var(--acc)}
+.flav{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:14px 0}
+.flav div{background:var(--card);border:1.5px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:14px}
+.flav b{display:block;font:700 18px "Space Grotesk",Inter,sans-serif;color:var(--c)}
+.flav small{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+@media(max-width:700px){.rc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.hal .step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;margin:8px 0;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.hal .step.show{opacity:1;transform:none}
+.hal .step i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px 'JetBrains Mono',monospace;background:var(--acc);color:#1a1400}
+.hal .ans{border-radius:12px;padding:12px 14px;margin-top:6px;font-size:16px}
+.hal .bad{background:color-mix(in srgb,#ff3b3b 14%,transparent);border:1.5px solid #ff5a5a}
+.hal .good{background:color-mix(in srgb,#3dffb0 10%,transparent);border:1.5px solid #3dd9a0}
+.hal .src{display:block;margin-top:6px;font-size:13.5px;color:var(--mut)}
+.hal .chunk{background:var(--bg);border:1.5px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:14px;margin-top:4px}
+.hal .chunk mark{background:#ffd24a;color:#1a1400;border-radius:4px;padding:0 3px}
+.hal .pb{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.hal .pb span.b{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.hal .pb span.b em{display:block;height:100%;background:#ff5a5a}
+</style>
+<style>
+.note2{border-radius:12px;padding:12px 14px;margin:14px 0;border:1.5px dashed var(--acc);font-size:15px}
+.note2 b{color:var(--acc)}
+.drift .pr{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:500 13.5px 'JetBrains Mono',monospace;margin:6px 0;white-space:pre-wrap}
+.drift .rs{border-radius:10px;padding:10px 12px;font-size:14.5px;margin:6px 0}
+.drift .rs.bad{background:color-mix(in srgb,#ff3b3b 14%,transparent);border:1.5px solid #ff5a5a}
+.drift .rs.good{background:color-mix(in srgb,#3dffb0 10%,transparent);border:1.5px solid #3dd9a0}
+.drift .lbl{font:700 11px 'JetBrains Mono',monospace;color:var(--mut);margin-top:8px}
+.turn{display:grid;grid-template-columns:3.4em minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:14px;margin:4px 0;animation:tin .35s ease-out}
+@keyframes tin{from{opacity:0;transform:translateX(-8px)}}
+.turn b{font:700 12px 'JetBrains Mono',monospace;color:var(--acc)}
+.turn .m{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.turn .m i{display:block;height:100%}
+.turn small{font-size:12px;color:var(--mut);text-align:right}
+.recipe{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.recipe div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.recipe b{display:block;font:700 12px 'JetBrains Mono',monospace;color:var(--acc);margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:flex-end;background:#05060d;color:#fff;overflow:hidden;padding:0 0 34px}
+#web{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#05060d 30%,rgba(5,6,13,.55) 62%,rgba(5,6,13,0) 90%);z-index:0}
+.hero .w{position:relative;z-index:1;width:100%}
+.kick{font:700 13px 'JetBrains Mono',monospace;color:#ff8f7a;letter-spacing:.04em}
+.hero h1{font-size:clamp(38px,6.2vw,76px);color:#fff;max-width:16ch;margin-top:10px;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.hero p{color:#c9cdf0;font-size:18px;max-width:56ch}
+.tl{display:grid;grid-template-columns:repeat(8,minmax(120px,1fr));gap:8px;overflow-x:auto;margin-top:26px;padding-bottom:6px}
+.tl a{text-decoration:none;color:#fff;padding:12px;border-radius:12px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);transition:transform .2s,border-color .2s,background .2s}
+.tl a:hover,.tl a:focus-visible{transform:translateY(-4px);border-color:var(--c);background:rgba(255,255,255,.09)}
+.tl a i{display:block;font:700 11px 'JetBrains Mono',monospace;font-style:normal;color:var(--c)}
+.tl b{display:block;font:700 19px "Space Grotesk",Inter,sans-serif;margin-top:2px}
+.tl span{font-size:13.5px;color:#d7daf5}
+.tl a.done{border-color:var(--c);box-shadow:0 0 18px -4px var(--c)}
+.tl a.done i::after{content:' ✓ cleared'}
+.hud{position:sticky;top:0;z-index:20;background:rgba(5,6,13,.88);backdrop-filter:blur(8px);border-bottom:1px solid #20243c;color:#fff}
+.hud .w{display:flex;align-items:center;gap:16px;min-height:48px;flex-wrap:wrap}
+.hud b{font:700 13px 'JetBrains Mono',monospace;color:#ff8f7a}
+.xp{flex:1;min-width:120px;height:10px;border-radius:5px;background:#1c2036;overflow:hidden}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#39ff7a,#5aa9e6,#ffb000,#ff3d9a);transition:width .6s}
+.hud span{font:500 13px 'JetBrains Mono',monospace;color:#c9cdf0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,220%);visibility:hidden;background:#ffd24a;color:#1a1400;font:700 15px 'JetBrains Mono',monospace;padding:12px 20px;border-radius:12px;z-index:30;transition:transform .35s;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+@media(max-width:860px){.tl{grid-template-columns:repeat(8,150px)}}
+</style>
+<header class="hero">
+ <canvas id="web" aria-hidden="true"></canvas>
+ <div class="w">
+  <div class="kick">A TIME MACHINE FOR LANGUAGE AI · 8 LEVELS · 30 YEARS</div>
+  <h1>How machines learned to read</h1>
+  <p>Every era beat the last one's boss and spawned a new one. Play each level's demo to clear it. Clear all eight and you'll be able to explain the transformer in any interview.</p>
+  <nav class="tl" aria-label="Levels">
+   <a href="#ngram" style="--c:#39ff7a" data-l="ngram"><i>LVL 1</i><b>1990s</b><span>Counting words</span></a>
+   <a href="#w2v" style="--c:#8fa8ff" data-l="w2v"><i>LVL 2</i><b>2013</b><span>Word2Vec</span></a>
+   <a href="#rnn" style="--c:#ffb000" data-l="rnn"><i>LVL 3</i><b>2014</b><span>RNN → LSTM</span></a>
+   <a href="#attn" style="--c:#5fc4ff" data-l="attn"><i>LVL 4</i><b>2014–15</b><span>Attention: look back</span></a>
+   <a href="#trans" style="--c:#ff3d9a" data-l="trans"><i>LVL 5</i><b>2017</b><span>Transformer</span></a>
+   <a href="#scale" style="--c:#ff8a3d" data-l="scale"><i>LVL 6</i><b>2018–26</b><span>The scale era</span></a>
+   <a href="#limits" style="--c:#ffd24a" data-l="limits"><i>LVL 7</i><b>Now</b><span>The limits</span></a>
+   <a href="#next" style="--c:#3dffd0" data-l="next"><i>LVL 8</i><b>Next</b><span>After transformers?</span></a>
+  </nav>
+ </div>
+</header>
+<div class="hud"><div class="w"><b>XP</b><div class="xp"><i id="xpBar"></i></div><span id="xpT">0 / 8 levels cleared</span></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.corp{font-size:15px;color:var(--mut);background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0}
+.pred{display:grid;gap:8px;margin-top:10px}
+.pred div{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--bl);transition:width .5s}
+.sent{font-size:20px;line-height:1.9}
+.sent .w0{opacity:.6}.sent .ctx{background:var(--bl);color:#061a2b;border-radius:6px;padding:0 4px}.sent .gap{border-bottom:3px solid var(--co);padding:0 18px}
+</style>
+<section id="ngram">
+ <div class="cleared" data-c="ngram">NOT CLEARED</div>
+ <div class="w two">
+  <div>
+   <span class="era">LEVEL 1 · 1990s · statistics</span>
+   <div class="plain">Like autocomplete on an old phone: it guesses the next word from only the last one or two words.</div>
+   <h2>Counting words: guess the next word from the last one or two</h2>
+   <p>Early language models (n-grams) just counted. After "the batch", how often did each word come next in all the text we have? Predict the most frequent one. Early phone keyboards suggested words in a similar way.</p>
+   <div class="flaw"><b>The flaw:</b> it only sees the last 1 to 2 words. Anything further back is invisible, and any phrase it never counted gets zero chance.</div>
+   <p class="q"><span>Try it:</span> switch to the long sentence. The word that matters, "sterility", is too far back for the counter to see.</p>
+  </div>
+  <div class="card">
+   <div class="ctl"><button id="ng1" class="on">Short sentence</button><button id="ng2">Long sentence</button></div>
+   <div class="sent" id="ngS"></div>
+   <div class="ctl"><label for="ngN" style="display:flex;gap:10px;align-items:center">Words it can look back <input id="ngN" type="range" min="1" max="2" step="1" value="2"><b id="ngNV">2</b></label></div>
+   <div class="corp" id="ngC"></div>
+   <div class="pred" id="ngP"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#w2vS{width:100%;display:block}#w2vS text{font:600 14px Inter,sans-serif;fill:var(--ink)}
+</style>
+<section id="w2v">
+ <div class="cleared" data-c="w2v">NOT CLEARED</div>
+ <div class="w two">
+  <div>
+   <span class="era">LEVEL 2 · 2013 · Word2Vec</span>
+   <div class="plain">It turns every word into a list of numbers, so words with similar meanings end up as neighbours.</div>
+   <h2>Word2Vec: every word becomes a point, and similar words sit close together</h2>
+   <p>Instead of counting phrases, Word2Vec learned a list of numbers (a vector) for each word by guessing which words appear near each other. Words used in similar places end up close: tablet, capsule and pill form one cluster. It even learned directions: <i>king − man + woman ≈ queen</i>.</p>
+   <div class="fix">This is the same idea as the embeddings in your RAG system, just much simpler.</div>
+   <div class="flaw"><b>The flaw:</b> one word gets one point, whatever the sentence. "Bank" in "river bank" and "bank loan" is the same vector, stuck between two meanings.</div>
+   <p class="q"><span>Try it:</span> tap the two "bank" sentences. A 2013 model can't move the dot. Keep that in mind for the transformer section.</p>
+  </div>
+  <div class="card">
+   <svg id="w2vS" viewBox="0 0 460 340" role="img" aria-label="Word map: medicine words cluster together, money words cluster together, river words cluster together, and bank sits between money and river"></svg>
+   <div class="ctl"><button id="bk1">"sat on the river bank"</button><button id="bk2">"took a bank loan"</button><button id="kq">king − man + woman</button></div>
+   <p class="mut" id="w2vT" style="margin:0;font-size:15px">Word positions are illustrative, squeezed from hundreds of dimensions down to two.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+#rnnS{width:100%;display:block}#rnnS text{font:600 13px Inter,sans-serif;fill:var(--ink)}
+</style>
+<section id="rnn">
+ <div class="cleared" data-c="rnn">NOT CLEARED</div>
+ <div class="w two">
+  <div>
+   <span class="era">LEVEL 3 · 2014 · RNN and LSTM</span>
+   <div class="plain">Word2Vec gave words meaning. An RNN added memory by reading words in order. An LSTM is an upgraded RNN whose memory lasts much longer.<div class="ladder"><span><b>Word2Vec</b> words → numbers</span><i>→</i><span><b>RNN</b> + memory</span><i>→</i><span><b>LSTM</b> + longer memory</span></div></div>
+   <h2>RNNs read one word at a time with a memory; LSTMs gave that memory gates</h2>
+   <p><b>How it builds on Level 2:</b> each word first becomes a vector, like the ones Word2Vec makes. The RNN then reads those vectors in order, which Word2Vec alone never did, so word order and context finally count.</p>
+   <p><b>Plain RNN:</b> reads word 1, updates its memory, reads word 2, updates again, like reading a book through a straw. Every new word overwrites part of the memory, so early words fade fast.</p>
+   <p><b>LSTM, the improved RNN</b> (invented 1997, widely used from about 2014): it adds a separate memory lane and three gates that learn what to do at each word.</p>
+   <ul style="margin:0 0 8px;padding-left:20px">
+    <li><b>Forget gate:</b> how much of the old memory to keep</li>
+    <li><b>Input gate:</b> how much of the new word to write in</li>
+    <li><b>Output gate:</b> how much of the memory to use right now</li>
+   </ul>
+   <p>So "Patient" can be written in strongly and kept, while filler words like "the" barely get in. Google Translate switched to LSTMs in 2016.</p>
+   <div class="fix"><b>LSTM's win:</b> memory lasts far longer than a plain RNN's.</div>
+   <div class="flaw"><b>Still forgets:</b> over hundreds of words even an LSTM fades, because the memory has a fixed size.</div>
+   <div class="flaw"><b>Still slow:</b> word 30 must wait for word 29, for both RNN and LSTM. You can't use thousands of GPU cores at once, so models stayed small.</div>
+   <p class="q"><span>Try it:</span> press Read it, then set 40 words between and read again. Compare the two memory bars when the model reaches "allergic".</p>
+  </div>
+  <div class="card">
+   <svg id="rnnS" viewBox="0 0 460 380" role="img" aria-label="Animation: words enter as vectors; a plain RNN memory and an LSTM memory are compared as the first word fades"></svg>
+   <div class="ctl"><label for="rnnL" style="display:flex;gap:10px;align-items:center">Words between <input id="rnnL" type="range" min="2" max="40" step="1" value="12"><b id="rnnLV">12</b></label></div>
+   <div class="ctl"><button id="rnnGo">Read it</button><span class="mut" id="rnnT" style="font-size:15px"></span></div>
+   <p class="mut" style="margin:0;font-size:13.5px">Memory percentages are illustrative, to show the trend.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+#atS{width:100%;display:block}#atS text{font:600 15px Inter,sans-serif;fill:var(--ink)}#atS .hi{font-family:"Noto Sans Devanagari",Inter,sans-serif}
+</style>
+<section id="attn">
+ <div class="cleared" data-c="attn">NOT CLEARED</div>
+ <div class="w two">
+  <div>
+   <span class="era">LEVEL 4 · 2014 · attention</span>
+   <div class="plain">Think of an open-book exam. An RNN answers from memory, so details fade. Attention lets the model flip straight back to the exact earlier words it needs, at the moment it needs them.</div>
+   <h2>Attention: instead of remembering everything, look back at the words that matter</h2>
+   <p>Level 3 ended with a problem: by the time the model reaches "allergic", its memory of <b>who</b> is allergic has faded. Attention fixes this by letting the model <b>look back at every earlier word</b> and score how useful each one is right now. The useful words get most of the focus; the rest are mostly ignored.</p>
+   <p>It first appeared in 2014 in translation models (Bahdanau and colleagues), but the idea works for any text: summarising, answering questions, or working out who "she" refers to.</p>
+   <div class="fix"><b>Attention's win:</b> distance stops mattering. Word 40 can reach word 1 directly instead of through a fading memory.</div>
+   <div class="flaw"><b>The flaw:</b> in 2014 attention was bolted onto RNNs, which still read one word at a time. Still slow, still hard to scale.</div>
+   <p class="q"><span>Try it:</span> switch between closed book and open book, then tap "She", "allergic" or "her" to see which earlier words each one looks back at.</p>
+  </div>
+  <div class="card">
+   <div class="ctl"><button id="atClosed">Closed book: RNN memory</button><button id="atOpen" class="on">Open book: attention</button></div>
+   <svg id="atS" viewBox="0 0 460 300" role="img" aria-label="Attention lines from a chosen later word back to the earlier words it focuses on"></svg>
+   <div class="ctl" id="atB"></div>
+   <p class="mut" style="margin:0;font-size:14px">Attention weights are illustrative.</p>
+  </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#trS{width:100%;display:block}#trS text{font:600 15px Inter,sans-serif;fill:var(--ink)}
+
+</style>
+<section id="trans">
+ <div class="cleared" data-c="trans">NOT CLEARED</div>
+ <div class="w two">
+  <div>
+   <span class="era">LEVEL 5 · 2017 · the transformer</span>
+   <div class="plain">Every word looks at every other word at the same time. Nothing is forgotten, and it runs fast on many chips at once.</div>
+   <h2>"Attention Is All You Need": drop the RNN, let every word look at every word at once</h2>
+   <p>Eight Google researchers kept attention and removed the slow word-by-word reading. In <b>self-attention</b>, every word compares itself with every other word in the sentence, all at the same time, and builds its meaning from the words that matter.</p>
+   <div class="fix"><b>Fixes forgetting:</b> word 1 and word 1,000 are one step apart.<br><b>Fixes speed:</b> every word is processed in parallel, so thousands of GPU cores work together. That made huge models possible.<br><b>Fixes "bank":</b> each word's meaning now depends on its sentence.</div>
+   <p>It also stacks many <b>heads</b>: each head looks for a different kind of link, such as "what does this pronoun refer to" or "which words sit next to me".</p>
+   <p>Back to our patient: in "Patient Meera thanked the nurse because she…", who is "she"? It depends on how the sentence ends, and the transformer works it out by letting "she" look at every word at once.</p>
+   <p class="q"><span>Try it:</span> tap "she", then switch the ending between "felt better" and "was kind". The same word "she" points to a different person, because the meaning changed.</p>
+  </div>
+  <div class="card">
+   <div class="ctl"><button id="tTired" class="on">…she felt better</button><button id="tWide">…she was kind</button></div>
+   <div class="ctl"><button id="h1" class="on">Head 1: what refers to what</button><button id="h2">Head 2: neighbours</button></div>
+   <svg id="trS" viewBox="0 0 460 330" role="img" aria-label="Self-attention lines from a chosen word to every other word in the sentence"></svg>
+   <p class="mut" id="trT" style="margin:0;font-size:15px"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.ms{display:grid;gap:0;margin-top:18px;border-left:3px solid var(--line);padding-left:22px}
+.ms div{position:relative;padding:10px 0 14px}
+.ms div::before{content:"";position:absolute;left:-31px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--g)}
+.ms div.k::before{background:var(--co);border-color:var(--co)}
+.ms b{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px}.ms em{font-style:normal;color:var(--co);font-weight:700;margin-right:8px}
+.pc{display:grid;gap:10px;margin-top:12px}
+.pc div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.pc .tr{height:26px;background:var(--bg);border-radius:13px;position:relative}
+.pc .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:13px;background:var(--co)}
+.pc .tr em{position:absolute;left:8px;top:3px;font-style:normal;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+</style>
+<section id="scale">
+ <div class="cleared" data-c="scale">NOT CLEARED</div>
+ <div class="w">
+  <div class="two">
+   <div>
+    <span class="era">LEVEL 6 · 2018 to 2026 · scale</span>
+    <div class="plain">Because transformers train in parallel, labs could make them enormous. Every big chatbot today, GPT, Claude, Gemini, Llama, is a transformer cooked with the same three-step recipe.</div>
+    <h2>One recipe, many chefs: how GPT, Claude and Gemini are all made</h2>
+    <p>Researchers found that adding more data, parameters and compute improved results in a smooth, predictable way, so the race became one of scale. GPT-3 (2020) had 175 billion parameters. The big closed labs stopped publishing sizes after that; open models such as Llama still do.</p>
+    <p>The same transformer idea now also runs image models, speech, and protein structure prediction (AlphaFold 2).</p>
+   </div>
+   <div class="card">
+    <h3>The base recipe every lab follows</h3>
+    <div class="rc" id="rc"></div>
+    <p id="rcT" style="margin:12px 0 0;font-size:15.5px"></p>
+   </div>
+  </div>
+  <div class="card" style="margin-top:26px">
+   <h3>Who built what, and when</h3>
+   <p class="mut" style="margin:0 0 8px;font-size:14.5px">Tap any dot to see what that model changed.</p>
+   <div style="overflow-x:auto"><svg id="lanes" viewBox="0 0 1000 330" style="min-width:760px;width:100%;display:block" role="img" aria-label="Timeline of major language models by lab from 2018 to 2026"></svg></div>
+   <div class="lnInfo" id="lnInfo" aria-live="polite"></div>
+   <p class="mut" style="font-size:13px;margin:8px 0 0">As of December 2026. 2026 releases checked against <a href="https://help.openai.com/en/articles/9624314-model-release-notes" style="color:inherit">OpenAI release notes</a>, <a href="https://ai.google.dev/gemini-api/docs/changelog" style="color:inherit">Gemini API changelog</a> and <a href="https://www.anthropic.com/news/claude-opus-5-5" style="color:inherit">Anthropic's Opus 5.5 announcement</a>. Labs release new versions every few weeks, so only the main milestones are shown.</p>
+  </div>
+  <h3 style="margin-top:32px">Same recipe, different flavours: why each one is good at different things</h3>
+  <div class="flav" id="flav"></div>
+  <p class="mut" style="font-size:14px">Differences come mostly from the data mix, model size, and what each lab rewards during post-training. Labs don't publish their full designs, and the leaderboard changes every few months.</p>
+ </div>
+</section>
+
+<style>
+.cost{display:grid;gap:10px;margin-top:12px}
+.cost div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.cost .tr{height:28px;background:var(--bg);border-radius:14px;position:relative;overflow:hidden}
+.cost .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:14px;transition:width .4s}
+.cost .tr em{position:absolute;left:10px;top:4px;font-style:normal;font-size:13px;font-weight:600;color:var(--ink)}
+</style>
+<section id="limits">
+ <div class="cleared" data-c="limits">NOT CLEARED</div>
+ <div class="w two">
+  <div>
+   <span class="era">LEVEL 7 · now · the limits</span>
+   <div class="plain">Three big limits. Longer text costs far more: twice the words means about four times the attention work. It can confidently make things up, which is why we connect it to trusted documents (RAG). And it answers what you wrote, not what you meant, so vague prompts and long chats send it off course.</div>
+   <h2>The transformer's weak spot: every word compares with every word</h2>
+   <p>Self-attention compares each token with all the others, so the work grows with the <b>square</b> of the length. Double the document, four times the attention work. The model also keeps a memory entry for every past token (the KV cache), which grows with every word it reads or writes.</p>
+   <div class="flaw"><b>Other limits:</b> it still predicts likely words, so it can hallucinate; training and running it costs huge energy and GPUs; and researchers warn that high-quality training text is running out.</div>
+   <p>This is why RAG exists in practice: you send the few chunks that matter instead of the whole 200-page guideline.</p>
+   <p class="q"><span>Try it:</span> drag the length from a short email to a whole book.</p>
+  </div>
+  <div class="card">
+   <label for="lenS" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">Text length <input id="lenS" type="range" min="0" max="5" step="1" value="1"><b id="lenV"></b></label>
+   <div class="cost" id="cost"></div>
+   <p class="mut" style="font-size:14px;margin:10px 0 0">Bars on a log scale. Attention pairs = tokens × tokens. A linear model does work in proportion to the tokens.</p>
+  </div>
+ </div>
+ <div class="w hal">
+  <h2 style="margin-top:48px">Limit 2: it can make things up, and how RAG fixes it</h2>
+  <div class="two">
+   <div>
+    <p>A transformer always writes the <b>most likely next word</b>. Nothing inside it checks facts. If the answer isn't in what it learned, it still produces something that <i>sounds</i> right. That's a <b>hallucination</b>: fluent, confident and wrong.</p>
+    <p><b>Example:</b> ask a model about Meera, the patient from Levels 3 to 5. It never saw her hospital notes in training, so it guesses the most common allergy it knows: penicillin. In a hospital, that confident guess could hurt someone.</p>
+    <div class="fix"><b>RAG (retrieval-augmented generation):</b> before answering, search a <b>knowledge base</b> of trusted documents, here Meera's notes, and give the matching passages to the model. It now answers from real text, shows the source, and can say "not found" instead of guessing.</div>
+    <div class="note2"><b>Note on today's models:</b> newer chatbots are trained to say "I don't know" when a question is clearly about something they can't know, like a stranger called Meera. Try it and you'll often get a refusal, not a guess. They still hallucinate, just less obviously: on questions that <i>sound</i> answerable, such as a specific number, a quote, a citation, a niche software setting or a fake drug name. RAG still matters, because it gives the right answer with a source, not just "I don't know".</div>
+    <p class="mut" style="font-size:14.5px">This is exactly how a company assistant over SOPs works: the SOPs are the knowledge base, and every answer cites the chunk it came from.</p>
+    <p class="q"><span>Try it:</span> pick a question, then switch between "Model alone" and "With RAG".</p>
+   </div>
+   <div class="card">
+    <div class="ctl" id="hq"></div>
+    <div class="ctl"><button id="hNo" class="on">Model alone</button><button id="hRag">With RAG</button></div>
+    <div id="hOut" aria-live="polite"></div>
+    <p class="mut" style="margin:10px 0 0;font-size:13.5px">Illustrative example. Meera and her notes are fictional.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="w drift">
+  <h2 style="margin-top:56px">Limit 3: vague prompts and long chats send it off course</h2>
+  <div class="two">
+   <div>
+    <p>The model answers <b>what you wrote, not what you meant</b>. When a prompt leaves gaps, it fills them with the most common guess. Ask "Plan a weekend trip for me" and it may suggest flights to Goa, beach parties and a costly hotel, when you meant a cheap family drive with two small kids.</p>
+    <p>Long chats add a second problem: <b>drift</b>. Every earlier message, including the model's own wrong answers, becomes part of its input. One wrong assumption gets built on, your original instructions get buried, and it carries away in a different direction.</p>
+    <div class="fix"><b>The fix is prompt engineering:</b> say who it's for, the exact goal, the real details, the limits and the format you want, and ask it to check with you if anything is unclear. Then work in a loop: try the answer, paste back the error, refine. When a chat drifts, start a fresh one with a full, clean prompt.</div>
+    <p class="q"><span>Try it:</span> compare the vague and clear trip prompts, then press "Next message" to watch a long chat drift, and "Start fresh" to fix it.</p>
+   </div>
+   <div class="card">
+    <div class="ctl"><button id="pv" class="on">Vague prompt</button><button id="pc2">Clear prompt</button></div>
+    <div id="pOut"></div>
+    <h3 style="margin-top:18px;font-size:17px">A long chat drifting</h3>
+    <div id="dOut"></div>
+    <div class="ctl"><button id="dNext">Next message</button><button id="dReset">Start fresh with a full prompt</button></div>
+   </div>
+  </div>
+  <h3 style="margin-top:26px">A prompt recipe that works with any model</h3>
+  <div class="recipe" id="recipe"></div>
+ </div>
+</section>
+
+<style>
+#memS{width:100%;display:block}#memS text{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.fut{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:22px}
+.fut div{background:var(--card);border-radius:14px;padding:14px 16px;border-top:5px solid var(--pu)}
+.fut b{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;display:block;margin-bottom:4px}
+</style>
+<section id="next">
+ <div class="cleared" data-c="next">NOT CLEARED</div>
+ <div class="w">
+  <div class="two">
+   <div>
+    <span class="era">LEVEL 8 · next · after the transformer?</span>
+   <div class="plain">New designs mix a cheap, compact memory with a little attention, to read much longer text for less.</div>
+    <h2>The likely next step is a mix: attention where precision matters, cheaper memory elsewhere</h2>
+    <p><b>State space models</b> such as Mamba (2023) go back to reading in order, like an RNN, but with a smarter, trainable memory and training that still runs in parallel. Their cost grows only in a straight line with length, and their memory stays a fixed size.</p>
+    <div class="flaw"><b>Their flaw:</b> a fixed-size memory must compress, so exact recall of something deep in a long text (a phone number, a clause) is weaker. That's the old RNN problem in a milder form.</div>
+    <div class="fix"><b>The fix researchers are converging on: hybrids.</b> Mostly SSM layers for cheap long reading, plus a few attention layers for exact look-ups. Jamba (2024) was an early example. By 2026, SSMs and hybrids had moved into production models, though transformers still dominate at the frontier.</div>
+    <p class="q"><span>Try it:</span> drag the length and compare how much memory each design needs.</p>
+   </div>
+   <div class="card">
+    <svg id="memS" viewBox="0 0 460 300" role="img" aria-label="Chart: transformer memory grows with length, state space model memory stays flat, hybrid sits in between"></svg>
+    <label for="memL" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">Tokens read <input id="memL" type="range" min="1" max="100" step="1" value="40"><b id="memLV"></b></label>
+    <p class="mut" style="font-size:14px;margin:6px 0 0">Illustrative shapes, not measured sizes. A hybrid with 1 attention layer in 8 keeps about an eighth of the transformer's cache.</p>
+   </div>
+  </div>
+  <h3 style="margin-top:34px">Other directions being explored</h3>
+  <div class="fut">
+   <div><b>Mixture of experts</b>Many expert sub-networks, only a few switched on per token. Big knowledge, smaller cost per word.</div>
+   <div><b>Thinking at answer time</b>Spend more compute reasoning before answering, instead of only making the model bigger.</div>
+   <div><b>Linear attention and RWKV</b>Attention variants that avoid the length² cost, often trained like a transformer but run like an RNN.</div>
+   <div><b>Diffusion for text</b>Write a whole draft at once and refine it in steps, the way image models remove noise.</div>
+   <div><b>Agents and memory</b>Models that use tools, keep notes outside the model, and work in loops for hours.</div>
+   <div><b>Smaller, specialised models</b>Fine-tuned small models for one job, running cheaply on a laptop or inside a company's cloud.</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.dq{display:grid;gap:12px}.dq details{background:var(--card);border-radius:14px;padding:14px 18px}.dq summary{cursor:pointer;font-weight:600;min-height:28px}
+.src{font-size:14px;color:var(--mut)}.src a{color:inherit}
+footer{background:var(--g);color:var(--lime);padding:28px 0;font-size:14px}
+</style>
+<section id="discuss">
+ <div class="w">
+  <h2>Questions to discuss, and answers to check yourself</h2>
+  <p class="mut">Answer out loud first, then open each one.</p>
+  <div class="dq" id="dq"></div>
+  <h3 style="margin-top:30px">Sources</h3>
+  <p class="src">
+   <a href="https://arxiv.org/abs/1706.03762">Vaswani et al., Attention Is All You Need (2017)</a> ·
+   <a href="https://arxiv.org/abs/1409.0473">Bahdanau et al., Neural Machine Translation by Jointly Learning to Align and Translate (2014)</a> ·
+   <a href="https://arxiv.org/abs/1301.3781">Mikolov et al., Word2Vec (2013)</a> ·
+   <a href="https://arxiv.org/abs/2312.00752">Gu and Dao, Mamba (2023)</a> ·
+   <a href="https://arxiv.org/abs/2510.05364">The End of Transformers? A survey of sub-quadratic architectures (2025)</a> ·
+   <a href="https://arxiv.org/abs/2510.04800">Hybrid architectures for language models (2026)</a>
+  </p>
+ </div>
+</section>
+<footer><div class="w">Each era fixed the last one's biggest flaw. Counting couldn't see far, Word2Vec gave one meaning per word, RNNs forgot and were slow, transformers fixed all three but cost grows with length², and hybrids are trying to fix that.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+
+/* ---------- n-gram ---------- */
+{const S={short:{w:['The','batch','failed','the'],gap:'test',corp:'Sample counts: "failed the test" ×42 · "failed the audit" ×19 · "failed the batch" ×6 · "the batch was" ×30 · "passed the test" ×51',p1:[['batch',.38],['test',.31],['audit',.17],['product',.14]],p2:[['test',.63],['audit',.29],['batch',.08]]},
+ long:{w:['The','batch','that','was','made','on','line','3','last','week','in','the','new','clean','room','failed','its','sterility','check','and','the'],gap:'batch',corp:'The right next word is "batch" or "line" because of what came 15 words earlier. A counter only sees "and the".',p1:[['batch',.38],['test',.31],['audit',.17],['product',.14]],p2:[['result',.33],['team',.27],['batch',.21],['test',.19]]}};
+ let cur='short';
+ function r(){const s=S[cur],n=+$('#ngN').value;$('#ngNV').textContent=n;
+  $('#ngS').innerHTML=s.w.map((x,i)=>`<span class="${i>=s.w.length-n?'ctx':'w0'}">${x}</span>`).join(' ')+' <span class="gap" aria-label="next word"></span>';
+  $('#ngC').textContent=s.corp;
+  $('#ngP').innerHTML='<div class="mut" style="display:block;font-size:14px">Prediction for the next word:</div>'+(n===1?s.p1:s.p2).map(([w,p])=>`<div><span>${w}</span><span class="bar"><i style="width:${p*100}%"></i></span><span>${Math.round(p*100)}%</span></div>`).join('')}
+ $('#ng1').onclick=()=>{cur='short';$('#ng1').classList.add('on');$('#ng2').classList.remove('on');r()};
+ $('#ng2').onclick=()=>{cur='long';$('#ng2').classList.add('on');$('#ng1').classList.remove('on');r()};
+ $('#ngN').oninput=r;r()}
+
+/* ---------- word2vec ---------- */
+{const W=[['tablet',90,90,'#2bb38f'],['capsule',130,70,'#2bb38f'],['pill',110,125,'#2bb38f'],['dose',150,110,'#2bb38f'],
+ ['loan',360,80,'#5aa9e6'],['money',390,120,'#5aa9e6'],['deposit',330,125,'#5aa9e6'],
+ ['river',340,270,'#c79cf2'],['shore',390,250,'#c79cf2'],['water',300,290,'#c79cf2'],
+ ['king',90,230,'#ff6f59'],['queen',150,280,'#ff6f59'],['man',60,270,'#ff6f59'],['woman',120,320,'#ff6f59']];
+ const sv=$('#w2vS');let mode=0;
+ function r(){let h=`<g opacity=".9"><text x="120" y="40" text-anchor="middle" style="fill:#2bb38f">medicine</text><text x="370" y="40" text-anchor="middle" style="fill:#5aa9e6">money</text><text x="430" y="300" text-anchor="middle" style="fill:#c79cf2">river</text></g>`;
+  if(mode===3)h+=`<line x1="90" y1="230" x2="60" y2="270" stroke="#ff6f59" stroke-dasharray="4 4"/><line x1="120" y1="320" x2="150" y2="280" stroke="#ff6f59" stroke-dasharray="4 4"/><text x="20" y="215" style="font-size:12px;fill:var(--mut)">same direction: male → female</text>`;
+  h+=W.map(([t,x,y,c])=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}"/><text x="${x+11}" y="${y+5}">${t}</text>`).join('');
+  const bx=355,by=185;if(mode===1||mode===2){const tx=mode===1?360:375,ty=mode===1?265:100;h+=`<line x1="${bx}" y1="${by}" x2="${tx}" y2="${ty}" stroke="#ff6f59" stroke-width="2" stroke-dasharray="5 5"/><text x="${bx-14}" y="${by+(mode===1?30:-20)}" text-anchor="end" style="font-size:12px;fill:#ff6f59">should move ${mode===1?'down to river':'up to money'}</text>`}
+  h+=`<circle cx="${bx}" cy="${by}" r="10" fill="#ff6f59"/><text x="${bx+14}" y="${by+5}" style="font-weight:700">bank</text>`;
+  sv.innerHTML=h;
+  $('#w2vT').textContent=mode===0?'Word positions are illustrative, squeezed from hundreds of dimensions down to two.':mode===3?'Moving from "man" to "woman" is the same direction as "king" to "queen". The vectors learned it from text alone.':`"Bank" stays in the same spot in both sentences. ${mode===1?'Here it should sit near river and shore.':'Here it should sit near loan and money.'} A transformer fixes this.`;
+  ['bk1','bk2','kq'].forEach((id,i)=>$('#'+id).classList.toggle('on',mode===i+1))}
+ $('#bk1').onclick=()=>{mode=mode===1?0:1;r()};$('#bk2').onclick=()=>{mode=mode===2?0:2;r()};$('#kq').onclick=()=>{mode=mode===3?0:3;r()};r()}
+
+/* ---------- RNN vs LSTM ---------- */
+{const sv=$('#rnnS');let tm,pos=-1;
+ const imp=new Set(['Patient','allergic','dye','fall','is']);
+ function words(){const n=+$('#rnnL').value;const fill=['who','was','admitted','on','Monday','after','a','fall','at','home','and','then','moved','to','ward','6','where','the','night','team','checked','her','notes','twice','before','the','morning','round','and','she','said','she','is','badly','allergic','to','the','dye','used','in'];return ['Patient',...fill.slice(0,n-2),'is','allergic']}
+ const R=.86,K=.975,vec=w=>Array.from({length:8},(_,k)=>{let h=0;for(const c of w)h=(h*31+c.charCodeAt(0)+k*7)%997;return h/997});
+ function bar(y,label,mem,col){const lx=mem>.45?30:Math.max(30,20+420*mem+10),lc=mem>.45?'#061a2b':'var(--ink)';
+  return `<text x="20" y="${y-8}" style="font-size:12px;fill:var(--mut)">${label}</text><rect x="20" y="${y}" width="420" height="30" rx="8" fill="none" stroke="var(--line)"/><rect x="20" y="${y}" width="${420*mem}" height="30" rx="8" fill="${col}" opacity=".9"/><text x="${lx}" y="${y+20}" style="fill:${lc};font-weight:700">${pos>=0?'"Patient": '+Math.round(mem*100)+'% remembered':''}</text>`}
+ function draw(){const ws=words(),n=ws.length,p=Math.max(0,pos),show=Math.min(pos,n-1),mr=pos<0?0:Math.pow(R,p),ml=pos<0?0:Math.pow(K,p);
+  const vis=ws.slice(Math.max(0,show-4),show+1),cw=ws[Math.max(0,show)];
+  let h=`<text x="20" y="24" style="font-size:12px;fill:var(--mut)">Reading word ${Math.max(0,show+1)} of ${n}</text>`;
+  vis.forEach((w,i)=>{const x=20+i*86,cur=i===vis.length-1&&pos>=0;h+=`<rect x="${x}" y="36" width="78" height="34" rx="8" fill="${cur?'#ff6f59':'none'}" fill-opacity="${cur?.2:1}" stroke="${cur?'#ff6f59':'var(--line)'}"/><text x="${x+39}" y="58" text-anchor="middle">${w}</text>`;
+   h+=vec(w).map((v,k)=>`<rect x="${x+3+k*9.2}" y="76" width="8" height="10" rx="2" fill="hsl(${v>.5?200:28} 80% ${35+v*35}%)"/>`).join('')});
+  h+=`<text x="20" y="104" style="font-size:11.5px;fill:var(--mut)">each word enters as a vector, like Word2Vec's</text>`;
+  h+=bar(136,'Plain RNN memory (overwritten by every word)',mr,'#5aa9e6');
+  h+=bar(196,'LSTM memory lane (gates protect it)',ml,'#3dd9a0');
+  const keep=Math.round(K*100),write=pos<0?0:(imp.has(cw)?90:8);
+  const gates=[['Forget gate',`keep ${keep}%`],['Input gate',pos<0?'—':`write "${cw}" ${write}%`],['Output gate','use what\'s needed']];
+  gates.forEach(([g,v],i)=>{const x=20+i*142;h+=`<rect x="${x}" y="240" width="134" height="44" rx="8" fill="none" stroke="#3dd9a0" stroke-opacity=".7"/><text x="${x+10}" y="258" style="font-size:12px;font-weight:700;fill:#3dd9a0">${g}</text><text x="${x+10}" y="276" style="font-size:11.5px;fill:var(--ink)">${v.length>22?v.slice(0,21)+'…"':v}</text>`});
+  const done=pos>=n-1;h+=`<text x="20" y="318" style="font-size:14.5px;font-weight:700">${done?(mr<.2&&ml>=.2?'RNN has forgotten "Patient". The LSTM still remembers it.':mr<.2?'Both are fading: even an LSTM forgets over long text.':'Both still remember "Patient" over this short gap.'):''}</text>`;
+  h+=`<text x="20" y="352" style="font-size:12px;fill:var(--mut)">Steps taken one after another: ${Math.max(0,show+1)} (no parallel work possible for either)</text>`;
+  sv.innerHTML=h}
+ $('#rnnL').oninput=e=>{$('#rnnLV').textContent=e.target.value;clearInterval(tm);pos=-1;draw();$('#rnnT').textContent=''};
+ $('#rnnGo').onclick=()=>{clearInterval(tm);pos=-1;const n=words().length;tm=setInterval(()=>{pos++;draw();if(pos>=n-1){clearInterval(tm);$('#rnnT').textContent=`At the end: RNN ${Math.round(Math.pow(R,n-1)*100)}%, LSTM ${Math.round(Math.pow(K,n-1)*100)}%`}},Math.max(60,1800/n))};
+ draw()}
+
+/* ---------- attention: open book ---------- */
+{const W=['Patient','Meera,','admitted','on','Monday','after','a','fall,','was','moved','to','ward','6','where','the','night','team','checked','her','notes.','She','is','allergic','to','the','dye.'];
+ const Q={18:{1:.55,0:.3,7:.05},20:{1:.6,0:.25,18:.08},22:{1:.42,20:.33,0:.17,18:.08},25:{22:.6,20:.15,1:.1}};
+ const names={18:'her',20:'She',22:'allergic',25:'dye.'};let sel=22,open=true;
+ const pos=i=>{const row=Math.floor(i/7),col=i%7;return {x:16+col*62+29,y:40+row*62}};
+ function r(){const q=Q[sel];let h='';
+  if(open){Object.entries(q).forEach(([j,w])=>{j=+j;const a=pos(sel),b=pos(j);h+=`<path d="M${a.x} ${a.y-14} C${a.x} ${a.y-60} ${b.x} ${b.y+60} ${b.x} ${b.y+14}" fill="none" stroke="var(--acc)" stroke-width="${1+w*12}" opacity="${.25+w*.9}"/>`})}
+  W.forEach((w,i)=>{const p=pos(i),isQ=i===sel,wt=open?(q[i]||0):0,before=i<sel;
+   const op=isQ?1:open?(before?(.55+wt*1.2):.4):(before?Math.max(.45,Math.pow(.86,sel-i)):.4);
+   h+=`<g opacity="${Math.min(1,op)}"><rect x="${p.x-29}" y="${p.y-14}" width="58" height="28" rx="7" fill="${isQ?'#ff6f59':wt>.2?'var(--acc)':'none'}" fill-opacity="${isQ?.35:wt>.2?.25:1}" stroke="${isQ?'#ff6f59':wt>.2?'var(--acc)':'var(--line)'}" stroke-width="${isQ||wt>.2?2:1}"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle" style="font-size:${w.length>7?11:12.5}px">${w}</text></g>`;
+   if(open&&wt>=.1)h+=`<text x="${p.x}" y="${p.y+28}" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:var(--acc)">${Math.round(wt*100)}%</text>`});
+  const top=Object.entries(q).sort((a,b)=>b[1]-a[1])[0];
+  h+=`<text x="16" y="292" style="font-size:14px;font-weight:700;fill:var(--ink)">${open?`"${names[sel]}" looks straight back at "${W[top[0]].replace(/[,.]/g,'')}" (${Math.round(top[1]*100)}%).`:`Closed book: memory of "Meera" is down to ${Math.round(Math.pow(.86,sel-1)*100)}%.`}</text>`;
+  $('#atS').innerHTML=h;$('#atB').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===sel));$('#atOpen').classList.toggle('on',open);$('#atClosed').classList.toggle('on',!open)}
+ $('#atB').innerHTML=Object.keys(names).map(i=>`<button data-i="${i}">${names[i].replace('.','')}</button>`).join('');
+ $('#atB').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;r()}});
+ $('#atOpen').onclick=()=>{open=true;r()};$('#atClosed').onclick=()=>{open=false;r()};r()}
+
+/* ---------- transformer self-attention ---------- */
+{let end='better',head=1,sel=6;
+ const base=['Patient','Meera','thanked','the','nurse','because','she'];
+ function words(){return [...base,...(end==='better'?['felt','better']:['was','kind'])]}
+ function weights(i){const ws=words(),n=ws.length;let a=new Array(n).fill(.02);const who=end==='better'?1:4,other=end==='better'?4:1;
+  if(head===1){if(i===6){a[who]=.6;a[other]=.12;a[8]=.14}
+   else if(i===8){a[6]=.35;a[who]=.4}else if(i===7){a[6]=.4;a[8]=.3}else if(i===1){a[0]=.45;a[1]=.2}else if(i===4){a[3]=.3;a[2]=.25;a[1]=.15}else{a[i]=.4;a[Math.min(n-1,i+1)]=.25}}
+  else{a[i]=.3;if(i>0)a[i-1]=.3;if(i<n-1)a[i+1]=.3}
+  const s=a.reduce((x,y)=>x+y,0);return a.map(x=>x/s)}
+ const xs=i=>{const row=i<5?0:1,col=i<5?i:i-5;return {x:(row?62:20)+col*86+40,y:row?250:70}};
+ function r(){const ws=words(),a=weights(sel);let h='';
+  ws.forEach((w,j)=>{if(j===sel)return;const p=xs(sel),q=xs(j);const my=(p.y+q.y)/2+(p.y===q.y?(p.y<150?60:-60):0);h+=`<path d="M${p.x} ${p.y+(p.y<150?18:-18)} Q${(p.x+q.x)/2} ${my} ${q.x} ${q.y+(q.y<150?18:-18)}" fill="none" stroke="#ff3d9a" stroke-width="${.5+a[j]*16}" opacity="${.2+a[j]*1.4}"/>`});
+  ws.forEach((w,j)=>{const p=xs(j),on=j===sel,top=Math.max(...a.filter((_,k)=>k!==sel));const strong=!on&&a[j]===top;
+   h+=`<g data-i="${j}" style="cursor:pointer"><rect x="${p.x-38}" y="${p.y-17}" width="76" height="34" rx="8" fill="${on?'#ff3d9a':strong?'#3ddcff':'var(--bg)'}" fill-opacity="${on||strong?.3:1}" stroke="${on?'#ff3d9a':strong?'#3ddcff':'var(--line)'}" stroke-width="${on||strong?2:1}"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle" style="font-size:${w.length>7?12:14}px">${w}</text><title>Tap to see what "${w}" pays attention to</title></g>`;
+   if(!on&&a[j]>=.1)h+=`<text x="${p.x}" y="${p.y+(p.y<150?-24:34)}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#3ddcff">${Math.round(a[j]*100)}%</text>`});
+  h+=`<text x="230" y="160" text-anchor="middle" style="font-size:12px;fill:var(--mut)">all 9 words processed at the same time · tap any word</text>`;
+  $('#trS').innerHTML=h;
+  const top=a.map((v,j)=>[v,j]).filter(([,j])=>j!==sel).sort((x,y)=>y[0]-x[0])[0];
+  $('#trT').textContent=`"${ws[sel]}" pays most attention to "${ws[top[1]]}" (${Math.round(top[0]*100)}%). ${sel===6&&head===1?(end==='better'?'The patient is the one who felt better, so "she" means Meera.':'The nurse is the one who was kind, so "she" means the nurse.'):head===2?'This head just links each word to its neighbours, which helps with word order.':''}`;
+  $('#tTired').classList.toggle('on',end==='better');$('#tWide').classList.toggle('on',end==='kind');$('#h1').classList.toggle('on',head===1);$('#h2').classList.toggle('on',head===2)}
+ $('#trS').addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g){sel=+g.dataset.i;r()}});
+ $('#tTired').onclick=()=>{end='better';r()};$('#tWide').onclick=()=>{end='kind';r()};$('#h1').onclick=()=>{head=1;r()};$('#h2').onclick=()=>{head=2;r()};r()}
+
+/* ---------- recipe, lanes, flavours ---------- */
+{const R=[['STEP 1','Build a transformer','Stack many attention layers. The lab chooses the size (number of layers and parameters). At this point every knob is random and the model knows nothing.'],
+ ['STEP 2','Pre-train','Show it a huge pile of text, books and code, and have it predict the next token trillions of times. No human labels needed: the next word is the answer. Result: a base model that can continue any text but does not follow instructions well.'],
+ ['STEP 3','Post-train','Teach it to be an assistant: example answers written by people, then ratings of its replies (human feedback, AI feedback or written principles), plus practice on tasks like maths and code. Result: ChatGPT, Claude, Gemini.']];let rs=0;
+ function rr(){$('#rc').innerHTML=R.map((x,i)=>`<button data-i="${i}" class="${i===rs?'on':''}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('');$('#rcT').textContent=R[rs][2]}
+ $('#rc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rs=+b.dataset.i;rr()}});rr();
+ const LN=[['OpenAI','#10a37f',[[2018,'GPT-1','The first GPT: a decoder transformer pre-trained on books, then fine-tuned.'],[2019,'GPT-2','1.5 billion parameters; wrote fluent paragraphs.'],[2020,'GPT-3','175 billion parameters; learned new tasks from a few examples in the prompt.'],[2022.9,'ChatGPT','Post-training with human feedback (RLHF) turned GPT into a chat assistant; 100 million users in about two months.'],[2023.2,'GPT-4','Stronger reasoning and image input.'],[2024.7,'o1','A "reasoning" model that thinks step by step before answering.'],[2025.6,'GPT-5','A unified model that decides how long to think.'],[2026.3,'GPT-5.5','Released in April 2026, six weeks after GPT-5.4, as release cycles sped up.'],[2026.85,'GPT-6 · 6.2 Astra','GPT-6 arrived in autumn 2026. In November, GPT-6.2 Astra became OpenAI\'s frontier model for advanced reasoning, coding and complex professional work, alongside GPT-6.2 Sol.']]],
+  ['Anthropic','#ff8a3d',[[2021.4,'Founded','Started by former OpenAI researchers with a focus on AI safety.'],[2022.95,'Constitutional AI','Training method where the model critiques its own answers against a written set of principles, alongside human ratings.'],[2023.2,'Claude','First public Claude model.'],[2024.2,'Claude 3','A family of three sizes (Haiku, Sonnet, Opus) with image input and long context.'],[2025.4,'Claude 4','Built for long agentic and coding work using tools.'],[2026.44,'Fable 5','June 2026: the first Mythos-class models. Claude Fable 5 is the widely available version with extra safeguards; Mythos 5 stays limited to trusted partners.'],[2026.73,'Opus · Sonnet 5.5','September 2026: Opus 5.5 performs at about Fable 5.1 level on most work at around 40% lower cost; Sonnet 5.5 followed a week later, more than 30% faster than Sonnet 5.']]],
+  ['Google','#5fa8ff',[[2018.8,'BERT','An encoder transformer for understanding text; it powered Google Search from 2019.'],[2019.8,'T5','Treated every task as text in, text out.'],[2022.3,'PaLM','A 540-billion-parameter model trained on Google\'s own TPU chips.'],[2023.9,'Gemini','Built multimodal from the start: text, images, audio and video together.'],[2025.2,'Gemini 2.5','Added "thinking" and very long context.'],[2025.88,'Gemini 3','November 2025: the Gemini 3 series, followed by Gemini 3.1 Pro in February 2026.'],[2026.55,'Gemini 3.5+','2026: a fast run of Flash models (3.5 in May up to 3.8 in September), plus Gemini Omni for video. Gemini 4 has been teased.']]],
+  ['Meta','#c79cf2',[[2023.1,'Llama','Open weights: anyone could download the model and run it themselves.'],[2023.5,'Llama 2','Licensed for commercial use, so companies could host their own.'],[2024.3,'Llama 3','Much stronger open models, trained on far more data.']]],
+  ['Open challengers','#ffd24a',[[2023.82,'Mistral 7B','A small French model that punched above its size.'],[2023.5,'Qwen','Alibaba\'s open model family, strong in many languages.'],[2025.05,'DeepSeek-R1','An open reasoning model from China that matched top models at a fraction of the reported training cost.']]]];
+ const X=y=>150+(y-2018)/(2027.05-2018)*820;let pick=[0,3];
+ function rl(){let h='';for(let y=2018;y<=2026;y++){h+=`<line x1="${X(y)}" x2="${X(y)}" y1="22" y2="300" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${X(y)}" y="320" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">${y}</text>`}
+  LN.forEach(([n,c,ms],li)=>{const y=46+li*58;h+=`<text x="10" y="${y+5}" style="font-size:14px;font-weight:700;fill:${c}">${n}</text><line x1="150" x2="980" y1="${y}" y2="${y}" stroke="${c}" stroke-opacity=".35" stroke-width="2"/>`;
+   ms.forEach(([yr,t],mi)=>{const on=pick[0]===li&&pick[1]===mi,x=X(yr),up=mi%2===0;h+=`<g data-l="${li}" data-m="${mi}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${on?11:8}" fill="${c}" stroke="${on?'#fff':'none'}" stroke-width="2.5"/><text x="${x}" y="${up?y-15:y+25}" text-anchor="middle" style="font-size:12px;font-weight:${on?700:500}">${t}</text><title>${t}</title></g>`})});
+  $('#lanes').innerHTML=h;const [n,c,ms]=LN[pick[0]],m=ms[pick[1]];$('#lnInfo').innerHTML=`<b style="color:${c}">${n} · ${m[1]} (${Math.floor(m[0])})</b><br>${m[2]}`}
+ $('#lanes').addEventListener('click',e=>{const g=e.target.closest('[data-l]');if(g){pick=[+g.dataset.l,+g.dataset.m];rl()}});rl();
+ $('#flav').innerHTML=[['GPT','OpenAI','#10a37f','Scaled first and launched ChatGPT; a broad general assistant. Latest: the GPT-6 family, including GPT-6.2 Astra and Sol.'],
+  ['Claude','Anthropic','#ff8a3d','Post-trained with Constitutional AI (written principles plus feedback); widely used for coding, writing and long documents. Latest: Opus 5.5 and Sonnet 5.5, with Fable at the top tier.'],
+  ['Gemini','Google','#5fa8ff','Multimodal from day one, trained on Google\'s own TPU chips, tied into Search and Workspace. Latest: Gemini 3.x Flash models and Gemini Omni.'],
+  ['Llama','Meta','#c79cf2','Open weights: download it and run it in your own cloud, so data never leaves the company.'],
+  ['DeepSeek, Qwen, Mistral','Open challengers','#ffd24a','Strong open models with efficient designs such as mixture of experts; cheap to run and fine-tune.']]
+  .map(([n,o,c,d])=>`<div style="--c:${c}"><b>${n}</b><small>${o}</small>${d}</div>`).join('')}
+
+/* ---------- quadratic cost ---------- */
+{const L=[['A short email',500],['A 10-page SOP',5000],['A 200-page guideline',100000],['A long book',500000],['A whole manual set',1000000],['A small library',10000000]];
+ const lo=2,hi=Math.log10(1e14);
+ function r(){const [n,t]=L[+$('#lenS').value];$('#lenV').textContent=`${n}, about ${t.toLocaleString('en-IN')} tokens`;
+  const rows=[['Linear work',t,'#2bb38f'],['Attention pairs',t*t,'#ff6f59']];
+  $('#cost').innerHTML=rows.map(([k,v,c])=>`<div><span>${k}</span><span class="tr"><i style="width:${Math.max(3,(Math.log10(v)-lo)/(hi-lo)*100)}%;background:${c};opacity:.55"></i><em>${v>=1e12?(v/1e12).toFixed(v>=1e13?0:1)+' trillion':v>=1e9?(v/1e9).toFixed(v>=1e10?0:1)+' billion':v>=1e6?(v/1e6).toFixed(v>=1e7?0:1)+' million':v.toLocaleString('en-IN')}</em></span></div>`).join('')}
+ $('#lenS').oninput=r;r()}
+
+/* ---------- hallucination vs RAG ---------- */
+{const Q=[
+ {q:'What is Meera allergic to?',guess:[['penicillin',34],['peanuts',21],['latex',12],['contrast dye',6]],bad:'Meera is allergic to <b>penicillin</b>.',why:'Penicillin is the allergy it read about most often, so it is the most likely next word. It never saw Meera\'s notes.',chunk:'Ward 6 notes, Mon: patient Meera, 64. <mark>Allergy: iodine-based contrast dye.</mark> Rash after CT scan in 2023.',good:'Meera is allergic to <b>iodine-based contrast dye</b>.',src:'Source: Ward 6 notes, Monday'},
+ {q:'Which ward is Meera in?',guess:[['ward 3',29],['ICU',22],['ward 6',18],['ward 1',11]],bad:'Meera is in <b>ward 3</b>.',why:'"Ward 3" just sounded likely. Close to right is still wrong in a hospital.',chunk:'Transfer log: Meera <mark>moved to ward 6</mark> after her fall, Monday 18:40.',good:'Meera is in <b>ward 6</b>, moved there on Monday evening.',src:'Source: transfer log, Monday'},
+ {q:'What is Meera\'s blood group?',guess:[['O positive',38],['A positive',27],['B positive',14],['AB negative',4]],bad:'Meera\'s blood group is <b>O positive</b>.',why:'O positive is the most common blood group, so the model says it with full confidence. It is a pure guess.',chunk:null,good:'Her notes <b>don\'t record a blood group</b>. Please check with the lab before any transfusion.',src:'Searched: ward notes, transfer log, discharge plan · no match'}];
+ let qi=0,rag=false,tm=[];
+ function show(){tm.forEach(clearTimeout);tm=[];const x=Q[qi],o=$('#hOut');let h='';
+  if(!rag){h+=`<div class="step"><i>1</i><div>Question goes straight to the model.<div class="chunk">"${x.q}"</div></div></div>`;
+   h+=`<div class="step"><i>2</i><div>It picks the most likely next words from training:${x.guess.map(([w,p])=>`<div class="pb"><span>${w}</span><span class="b"><em style="width:${p*2.2}%"></em></span><span>${p}%</span></div>`).join('')}</div></div>`;
+   h+=`<div class="step"><i>3</i><div><div class="ans bad">${x.bad}<span class="src">No source. ${x.why}</span></div></div></div>`}
+  else{h+=`<div class="step"><i>1</i><div>Search the knowledge base (Meera's records) for: <div class="chunk">"${x.q}"</div></div></div>`;
+   h+=`<div class="step"><i>2</i><div>${x.chunk?`Best matching passage found:<div class="chunk">${x.chunk}</div>`:'<div class="chunk">No passage matches. Nothing to answer from.</div>'}</div></div>`;
+   h+=`<div class="step"><i>3</i><div>${x.chunk?'The model answers <b>only from that passage</b>:':'No evidence, so the model <b>says so instead of guessing</b>:'}<div class="ans good">${x.good}<span class="src">${x.src}</span></div></div></div>`}
+  o.innerHTML=h;[...o.querySelectorAll('.step')].forEach((s,i)=>tm.push(setTimeout(()=>s.classList.add('show'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:250+i*650)));
+  $('#hq').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===qi));$('#hNo').classList.toggle('on',!rag);$('#hRag').classList.toggle('on',rag)}
+ $('#hq').innerHTML=Q.map((x,i)=>`<button data-i="${i}">${x.q}</button>`).join('');
+ $('#hq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qi=+b.dataset.i;show()}});
+ $('#hNo').onclick=()=>{rag=false;show()};$('#hRag').onclick=()=>{rag=true;show()};show()}
+
+/* ---------- prompts and drift ---------- */
+{const V={vague:{p:'Plan a weekend trip for me.',r:'How about Goa? Fly in Friday night, stay at a beach resort (about ₹12,000 a night), try the famous nightlife and water sports…',v:'Wrong place, wrong budget, wrong people. The model filled every gap with the most common guess.',ok:false},
+ clear:{p:'Plan a 2-day trip this Saturday and Sunday\nfrom Pune for my family: 2 adults and 2 kids (6 and 9).\nWe travel by car, total budget ₹15,000,\nvegetarian food, no long hikes.\nGive a day-by-day plan in a table with drive times.\nIf anything is unclear, ask me before answering.',r:'Lonavala, about 1.5 hours by car. Day 1: Bhushi Dam and a kid-friendly wax museum, lunch at a veg thali place, family hotel around ₹4,000. Day 2: Tiger Point at sunrise, short walk only… One question: do the kids get car-sick on ghat roads?',v:'Right place, right budget, right for kids, and it asks about the one real gap.',ok:true}};
+ let mode='vague';
+ function rp(){const x=V[mode];$('#pOut').innerHTML=`<div class="lbl">YOUR PROMPT</div><div class="pr">${x.p}</div><div class="lbl">MODEL'S ANSWER (illustrative)</div><div class="rs ${x.ok?'good':'bad'}">${x.r}<br><span style="font-size:13px;color:var(--mut)">${x.v}</span></div>`;$('#pv').classList.toggle('on',mode==='vague');$('#pc2').classList.toggle('on',mode==='clear')}
+ $('#pv').onclick=()=>{mode='vague';rp()};$('#pc2').onclick=()=>{mode='clear';rp()};rp();
+ const T=[['You','"Plan our weekend trip."',5],['Model','Assumes flights to Goa.',22],['You','"No, by car from Pune. Kids are small."',30],['Model','Keeps Goa: an 8-hour drive with kids.',48],['You','"Too far! Budget is ₹15,000."',58],['Model','Cheaper hotel, still Goa, adds nightlife.',76],['You','"We\'re vegetarian, and no nightlife!"',85],['Model','Rewrites everything; forgets the kids and the budget.',96]];
+ let k=0;
+ function rd(){const h=T.slice(0,k).map(([w,t,d])=>`<div class="turn"><b>${w}</b><span>${t}</span><span style="display:grid;gap:2px"><span class="m"><i style="width:${d}%;background:${d>60?'#ff5a5a':d>30?'#ffd24a':'#3dd9a0'}"></i></span><small style="white-space:nowrap">${d}% off track</small></span></div>`).join('');
+  $('#dOut').innerHTML=h||'<p class="mut" style="font-size:14px;margin:6px 0">Press "Next message" to play a real-feeling chat.</p>';
+  if(k>=T.length)$('#dOut').innerHTML+=`<div class="rs bad" style="margin-top:8px">Eight messages in, the chat is mostly the model's own mistakes. Patching it further makes it worse.</div>`}
+ $('#dNext').onclick=()=>{if(k<T.length)k++;rd()};
+ $('#dReset').onclick=()=>{k=0;$('#dOut').innerHTML=`<div class="turn"><b>You</b><span>New chat, one full prompt: from Pune by car, 2 adults and 2 kids, ₹15,000, vegetarian, day-by-day table.</span><span style="display:grid;gap:2px"><span class="m"><i style="width:4%;background:#3dd9a0"></i></span><small style="white-space:nowrap">4% off track</small></span></div><div class="rs good" style="margin-top:8px">Fresh context, every requirement in one place: the model gets it right in one or two messages.</div>`};
+ rd();
+ $('#recipe').innerHTML=[['1 · CONTEXT','Who it is for: "My family: 2 adults and 2 kids, aged 6 and 9."'],['2 · GOAL','The exact outcome: "A 2-day trip this weekend from Pune."'],['3 · DETAILS','Real facts: travelling by car, vegetarian food, leaving Saturday 8 am.'],['4 · CONSTRAINTS','What it must or must not do: "Total budget ₹15,000. No long hikes."'],['5 · OUTPUT','The format you want: a day-by-day table with drive times.'],['6 · EXAMPLE','Show one example: "Something like our Mahabaleshwar trip last year."'],['7 · ASK FIRST','"If anything is unclear, ask me before answering."'],['8 · LOOP','Check the answer, say what is wrong, refine. If the chat drifts, start fresh with one full prompt.']].map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join('')}
+
+/* ---------- memory: transformer vs SSM vs hybrid ---------- */
+{const sv=$('#memS');
+ function r(){const L=+$('#memL').value;$('#memLV').textContent=`${(L*1000).toLocaleString('en-IN')}`;
+  const X=v=>50+v/100*380,Y=m=>250-m/100*200;
+  const lines=[['Transformer (cache grows)','#ff6f59',v=>v],['Hybrid (1 attention layer in 8)','#c79cf2',v=>6+v/8],['State space model (fixed state)','#2bb38f',v=>6]];
+  let h=`<line x1="50" y1="250" x2="430" y2="250" stroke="var(--line)"/><line x1="50" y1="50" x2="50" y2="250" stroke="var(--line)"/><text x="50" y="275" style="fill:var(--mut);font-size:12px">0</text><text x="430" y="275" text-anchor="end" style="fill:var(--mut);font-size:12px">100,000 tokens</text><text x="56" y="44" style="fill:var(--mut);font-size:12px">memory needed while reading</text>`;
+  h+=`<line x1="${X(L)}" y1="50" x2="${X(L)}" y2="250" stroke="var(--mut)" stroke-dasharray="3 4"/>`;
+  lines.forEach(([n,c,f],k)=>{let d='';for(let v=0;v<=100;v+=2)d+=(v?'L':'M')+X(v)+' '+Y(f(v));h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${X(L)}" cy="${Y(f(L))}" r="6" fill="${c}"/>`;
+   h+=`<text x="${k?X(100):X(55)}" y="${[66,Y(f(100))-8,Y(f(100))+18][k]}" text-anchor="end" style="fill:${c};font-size:12px">${n.split(' (')[0]}: ${Math.round(f(L))} at this length</text>`});
+  sv.innerHTML=h}
+ $('#memL').oninput=r;r()}
+
+/* ---------- discussion ---------- */
+$('#dq').innerHTML=[
+ ['Each era fixed one flaw of the last. Name the flaw each one fixed.','Word2Vec fixed counting\'s lack of meaning (similar words get similar vectors). RNNs fixed the fixed short window (memory carried forward). Attention fixed forgetting in long sentences. The transformer fixed slowness (parallel) and one-meaning-per-word (meaning from context). Hybrids try to fix the transformer\'s length² cost.'],
+ ['Why was parallel training the real game changer, more than accuracy?','Because it let researchers use thousands of GPUs at once, which made models trained on most of the public internet possible. Scale, not just the architecture, produced the jump to GPT-3 and ChatGPT.'],
+ ['In "Patient Meera thanked the nurse because she was kind", how does the model know "she" means the nurse?','Self-attention lets "she" compare itself with every word at the same time. From training, the model learned that the one being thanked for kindness is usually the other person, so the attention from "she" shifts to "nurse". Change the ending to "felt better" and it shifts to "Meera".'],
+ ['Your RAG system sends a few chunks instead of a whole 200-page guideline. How does that connect to the transformer\'s limits?','Attention cost grows with the square of the input length, and price grows with tokens. Retrieving only the relevant chunks keeps the input short, cheap and focused, and reduces noise that can confuse the model.'],
+ ['What is the main weakness of state space models, and why do hybrids help?','A fixed-size memory has to compress, so exact recall of details deep in a long text is weaker. Hybrids keep a few attention layers for precise look-ups and use SSM layers for cheap long-range reading.'],
+ ['Will transformers be replaced? Give a balanced answer.','Probably not overnight. Transformers still dominate the frontier, and the ecosystem (hardware, software, training recipes) is built around them. The likely path is evolution: hybrids, mixture of experts, cheaper attention, and more compute spent on reasoning at answer time.']
+].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+<script>
+{
+/* hero: floating tokens with attention links */
+const cv=document.getElementById('web'),cx=cv.getContext('2d');
+const W=['the','tablet','it','attention','batch','token','king','queen','river','bank','model','learns','word','vector','memory','GPT','context','meaning','next','layer','weight','because','she','nurse','patient'];
+const C=['#39ff7a','#8fa8ff','#ffb000','#5fc4ff','#ff3d9a','#ff8a3d','#ffd24a','#3dffd0'];
+let P=[],w=0,h=0,mx=-999,my=-999,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const d=Math.min(2,devicePixelRatio||1);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
+ const n=Math.round(Math.min(60,w*h/16000));P=Array.from({length:n},(_,i)=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,t:W[i%W.length],c:C[i%C.length]}))}
+function frame(){cx.clearRect(0,0,w,h);
+ for(let i=0;i<P.length;i++){const a=P[i];if(!still){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1}
+  for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<150){cx.strokeStyle=a.c;cx.globalAlpha=(1-d/150)*.35;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  const dm=Math.hypot(a.x-mx,a.y-my);if(dm<140){cx.strokeStyle='#fff';cx.globalAlpha=(1-dm/140)*.85;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(mx,my);cx.lineTo(a.x,a.y);cx.stroke()}}
+ cx.globalAlpha=1;cx.font='600 13px JetBrains Mono, monospace';
+ for(const a of P){cx.fillStyle=a.c;cx.globalAlpha=.85;cx.fillText(a.t,a.x+5,a.y-5);cx.beginPath();cx.arc(a.x,a.y,2.6,0,7);cx.fill()}
+ if(mx>-500){cx.globalAlpha=1;cx.fillStyle='#fff';cx.beginPath();cx.arc(mx,my,4,0,7);cx.fill();cx.globalAlpha=.25;cx.beginPath();cx.arc(mx,my,12,0,7);cx.fill()}
+ cx.globalAlpha=1;if(!still)requestAnimationFrame(frame)}
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*w;my=(e.clientY-r.top)/r.height*h;if(still)frame()});
+cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-999});
+new ResizeObserver(()=>{size();if(still)frame()}).observe(cv);size();frame();
+
+/* levels and XP */
+const L=['ngram','w2v','rnn','attn','trans','scale','limits','next'],names={ngram:'Counting words',w2v:'Word2Vec',rnn:'RNN and LSTM',attn:'Attention',trans:'Transformer',scale:'The scale era',limits:'The limits',next:'After transformers'};
+let done=new Set();try{(JSON.parse(localStorage.getItem('lvl-done')||'[]')).forEach(x=>done.add(x))}catch(e){}
+let tt;
+function paint(){const n=done.size;document.getElementById('xpBar').style.width=(n/8*100)+'%';document.getElementById('xpT').textContent=n===8?'8 / 8 cleared · transformer master':`${n} / 8 levels cleared · ${n*100} XP`;
+ L.forEach(id=>{const b=document.querySelector(`.cleared[data-c="${id}"]`);b.classList.toggle('yes',done.has(id));b.textContent=done.has(id)?'CLEARED ✓':'NOT CLEARED';const a=document.querySelector(`.tl a[data-l="${id}"]`);if(a)a.classList.toggle('done',done.has(id))})}
+function clear(id){if(done.has(id))return;done.add(id);try{localStorage.setItem('lvl-done',JSON.stringify([...done]))}catch(e){}paint();
+ const t=document.getElementById('toast');t.textContent=done.size===8?'ALL 8 LEVELS CLEARED · you can explain the transformer':`LEVEL ${L.indexOf(id)+1} CLEARED · ${names[id]} · +100 XP`;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+L.forEach(id=>{const sec=document.getElementById(id);const h=()=>clear(id);sec.addEventListener('click',e=>{if(e.target.closest('.card button,.card svg,.card [data-i]'))h()});sec.addEventListener('input',e=>{if(e.target.closest('.card'))h()})});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.5)clear('scale')}),{threshold:[.5]});io.observe(document.getElementById('scale'));
+paint();
+}
+</script>
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const els=[];
+document.querySelectorAll('section .w').forEach(w=>{
+ const kids=[...w.querySelectorAll(':scope > div > *, :scope > .card, :scope > h2, :scope > h3, :scope > p, :scope > .dq > details, :scope > .fut > div, :scope > div.two > .card')];
+ kids.forEach((k,i)=>{if(k.classList.contains('rv'))return;k.classList.add('rv');k.style.setProperty('--d',Math.min(i,6)*0.07+'s');els.push(k)})});
+if(still)els.forEach(e=>e.classList.add('in'));
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('era'))e.target.classList.add('in-glow');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
+/* hero parallax */
+if(!still){const h1=document.querySelector('.hero h1'),kick=document.querySelector('.hero .kick'),p=document.querySelector('.hero p'),cv=document.getElementById('web');let tk=false;
+ addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,900);h1.style.transform=`translateY(${y*-.18}px)`;kick.style.transform=`translateY(${y*-.25}px)`;p.style.transform=`translateY(${y*-.1}px)`;cv.style.transform=`translateY(${y*.35}px) scale(${1+y/3000})`;cv.style.opacity=Math.max(.2,1-y/700);tk=false})},{passive:true})}
+}
+</script>
+</body>
+</html>
