@@ -47,6 +47,8 @@ Every skill line in [[Game-Map]] now ends with `| ex:` and a concrete task (191 
 
 **Updated 2026-12-12 (Sachin's call): go through the course in order, 4 course days per study day.** 10 Forge days = AY Days 1–40. Do every day by hand; move fast through what you already know, and keep the Turtle/Tkinter/game days short (do the logic, don't polish the UI). AY is the warm-up (~45–60 min); the quest is the main work.
 
+*Dec 17 was missed, so Forge Days 6–10 moved one date later.*
+
 | Forge Day | Date | Angela Yu days | Forge topic that day |
 | :--- | :--- | :--- | :--- |
 | Day 1 | Sat Dec 12 | 1–4 | Types, strings, lists, dicts, comprehensions |
@@ -54,11 +56,11 @@ Every skill line in [[Game-Map]] now ends with `| ex:` and a concrete task (191 
 | Day 3 | Mon Dec 14 | 9–12 | Files, pathlib, JSON |
 | Day 4 | Tue Dec 15 | 13–16 | OOP, classes |
 | Day 5 | Wed Dec 16 | 17–20 | Type hints, Pydantic |
-| Day 6 | Thu Dec 17 | 21–24 | Decorators, generators, context managers |
-| Day 7 | Fri Dec 18 | 25–28 | pytest |
-| Day 8 | Sat Dec 19 | 29–32 | TTL cache |
-| Day 9 | Sun Dec 20 | 33–36 | APIs, env vars, async |
-| Day 10 | Mon Dec 21 | 37–40 | Capstone |
+| Day 6 | Fri Dec 18 | 21–24 | Decorators, generators, context managers |
+| Day 7 | Sat Dec 19 | 25–28 | pytest |
+| Day 8 | Sun Dec 20 | 29–32 | TTL cache |
+| Day 9 | Mon Dec 21 | 33–36 | APIs, env vars, async |
+| Day 10 | Tue Dec 22 | 37–40 | Capstone |
 
 After Day 40: Days 41–44 (HTML/CSS) skip; 45–53 (scraping, bots) optional; 54–55 decorators and 54–71 Flask are useful before FastAPI work; 72+ (data science) fits Level 5 ML Dojo. Pick these up only when a level needs them.
 

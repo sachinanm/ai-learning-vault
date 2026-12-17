@@ -21,7 +21,7 @@ source: "Source A (160 concepts, 8 areas) + mentor additions (Python, DSA, ML, C
 
 **Side-quest badges**: 🔥 7-day streak · 🔥🔥 30-day streak · ✍️ First post · 🎙️ 10 discussions · 🧩 50 DSA · 🧩🧩 NeetCode 150 · 🏅 First Anthropic badge · 🎓 AWS AI Practitioner · 🎓 AWS GenAI Developer Pro · 🚀 First application sent · 🎤 First interview · 💼 Offer.
 
-**Milestones**: 2026-12-21 Python Forge done (VaultSearch CLI) · 2026-12-27 Jarvis Gateway live · 2027-01-02 Pharma Label Pipeline live · 2027-01-08 Demo Day · 2027-02-05 Pharma Copilot v1 live · 2027-03-05 Jarvis MVP live · 2027-03-13 🚀 start applying · 2027-04-30 both flagships on AWS · 2027-05-28 interview-ready · 2027-06-11 AWS SAA.
+**Milestones**: 2026-12-22 Python Forge done (VaultSearch CLI) · 2026-12-27 Jarvis Gateway live · 2027-01-02 Pharma Label Pipeline live · 2027-01-08 Demo Day · 2027-02-05 Pharma Copilot v1 live · 2027-03-05 Jarvis MVP live · 2027-03-13 🚀 start applying · 2027-04-30 both flagships on AWS · 2027-05-28 interview-ready · 2027-06-11 AWS SAA.
 
 **Practice**: every skill line ends with `| ex:` — a hands-on exercise. **AY = Angela Yu's 100 Days of Code (Python)** day numbers: done in order, 4 days per Forge day (Days 1–40); the day numbers in exercises below are extra references; skip the Turtle, Tkinter-UI, Selenium and web-design days. Gap check vs Krish Naik's Agentic AI roadmap and roadmap.sh: [[Roadmap Gap Check & Angela Yu Mapping (2026-12-11)]].
 
@@ -34,11 +34,11 @@ boss: VaultSearch CLI (capstone) — indexes your Obsidian vault, TF-IDF keyword
 badge: 🐍 Pythonista
 quest: Prompt Toolkit — text_utils + prompt_builder modules with passing tests (Day 2)
 quest: Notes Organizer — scans your vault's markdown, extracts tags and wikilinks into a JSON report, tested (Day 4)
-quest: LLM Response Validator — Pydantic models + @retry decorator + generator chunker, all tested (Day 6)
-quest: TTL Cache — Lesson 1 cache with fake clock, every edge case tested (Day 8)
-quest: Concurrent API Fetcher — async httpx calls to public openFDA endpoints with timeouts and backoff, mocked tests (Day 9)
+quest: LLM Response Validator — Pydantic models + @retry decorator + generator chunker, all tested (Day 7)
+quest: TTL Cache — Lesson 1 cache with fake clock, every edge case tested (Day 9)
+quest: Concurrent API Fetcher — async httpx calls to public openFDA endpoints with timeouts and backoff, mocked tests (Day 10)
 
-*Dec 12 – Dec 21, 2026 (Days 1–10)*
+*Dec 12 – Dec 22, 2026 (Days 1–11, Day 6 missed)*
 
 - [ ] ★ Core types & comprehensions [Python]: strings, lists, dicts, sets, f-strings | ex: AY Days 2, 5 & 26 by hand (tip calculator, password generator, NATO comprehension) + Quest 1 text_utils with 5 tests | link: https://docs.python.org/3/tutorial/datastructures.html
 - [ ] ★ Functions & scope [Python]: args/kwargs, closures, default-argument pitfall | ex: AY Days 8, 10, 12 (Caesar cipher, calculator, scope) + prompt_builder with keyword-only args and 4 tests | link: https://docs.python.org/3/tutorial/controlflow.html#defining-functions
@@ -66,7 +66,7 @@ badge: 🛠️ Builder
 quest: Big Project 1: Jarvis Gateway — FastAPI /chat with TTL cache, async client, real Claude streaming, structured outputs, token-bucket rate limiter, API-key auth, cost counter, tests (Day 16)
 quest: Big Project 2: Pharma Label Pipeline — openFDA drug-label client, section parser, Pydantic models, SQLite/Postgres storage, section-aware chunking to JSONL, CLI, tests (Day 22)
 
-*Dec 22, 2026 – Jan 8, 2027 (Days 11–28)*
+*Dec 23, 2026 – Jan 8, 2027 (Days 12–28)*
 
 - [ ] ★ HTTP & REST [Backend]: methods, status codes, resources | ex: curl GET/POST against your FastAPI app; explain every status code you get | link: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview
 - [ ] ★ API design [Backend]: endpoints, versioning, pagination, error formats | ex: Design /v1/chat request, response and error JSON; tests for 400, 422 and 429 | link: https://fastapi.tiangolo.com/tutorial/
