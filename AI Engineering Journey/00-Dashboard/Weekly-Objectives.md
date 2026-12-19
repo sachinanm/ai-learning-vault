@@ -26,13 +26,13 @@ Each day has a **💬 topic** from your mentor. Bring **one AI news item** you s
 - [x] **Tue Dec 15 (Day 4):** AY Days 13–16 · Python revision: OOP, @dataclass, properties, dunder methods → finish ✅ Quest 2 *Notes Organizer* (Note/Vault classes, tags + wikilinks → JSON report)
 - [x] **Wed Dec 16 (Day 5):** AY Days 17–20 · Python revision: type hints + Pydantic → start Quest 3 *LLM Response Validator* (validate fake LLM JSON, test invalid cases)
 - [ ] **Thu Dec 17 (Day 6):** ❌ Missed: no study today. Plan shifted by one day (Days 6–13 work moves to Dec 18–25; Christmas light day absorbed)
-- [ ] **Fri Dec 18 (Day 7):** AY Days 21–24 · Python revision: generators, decorators, context managers → finish ✅ Quest 3 (`@retry`, timer, generator chunker, all tested)
+- [ ] **Fri Dec 18 (Day 7):** AY Days 21–24 · Python revision: generators, decorators, context managers → finish ✅ Quest 3 (`@retry`, timer, generator chunker, all tested) · 🧩 armancodes #23 timing + #24 retry decorators, #25 lazy file generator, #27 context manager
 - **Week 1 Exit Gate:** Quests 1–2 done (Quest 3 finishes Dec 18), tested, committed; daily logs with real hours.
 
 ## Week 2 (Dec 19 – Dec 25): Python Forge Days 8–11 + Capstone → Big Project 1 Starts
-- [ ] **Sat Dec 19 (Day 8):** AY Days 25–28 · pytest deep dive (fixtures, parametrize, mocking) → raise Quests 1–3 to 80% coverage + weekly review · 🎮 Learn Git Branching (Main + Remote levels, ~45 min) before the capstone push
-- [ ] **Sun Dec 20 (Day 9):** AY Days 29–32 · ✅ Quest 4 *TTL Cache* ([[M04 - Lesson 1 - Anatomy of a Production LLM App (HLD + TTL Cache)]]) with fake clock + Lesson 1 design question · 📘 FastAPI official tutorial: First Steps → Request Body (~1 h, prep for Day 12) · First LinkedIn post · 🤖 Jarvis Lab V1 (prompt anatomy, CLAUDE.md)
-- [ ] **Mon Dec 21 (Day 10):** AY Days 33–36 · asyncio + httpx → ✅ Quest 5 *Concurrent API Fetcher* (public openFDA endpoints, timeouts, backoff, mocked tests)
+- [ ] **Sat Dec 19 (Day 8):** AY Days 25–28 · pytest deep dive (fixtures, parametrize, mocking) → raise Quests 1–3 to 80% coverage + weekly review · 🎮 Learn Git Branching (Main + Remote levels, ~45 min) before the capstone push · 🧩 armancodes #21, #22, #26, #30 as pytest targets
+- [ ] **Sun Dec 20 (Day 9):** AY Days 29–32 · ✅ Quest 4 *TTL Cache* ([[M04 - Lesson 1 - Anatomy of a Production LLM App (HLD + TTL Cache)]]) with fake clock + Lesson 1 design question · 📘 FastAPI official tutorial: First Steps → Request Body (~1 h, prep for Day 12) · First LinkedIn post · 🤖 Jarvis Lab V1 (prompt anatomy, CLAUDE.md) · 🧩 armancodes #29 lru_cache vs your TTL cache
+- [ ] **Mon Dec 21 (Day 10):** AY Days 33–36 · asyncio + httpx → ✅ Quest 5 *Concurrent API Fetcher* (public openFDA endpoints, timeouts, backoff, mocked tests) · 🧩 armancodes #28 concurrent URL fetching
 - [ ] **Tue Dec 22 (Day 11):** AY Days 37–40 · 🏆 Capstone *VaultSearch CLI*: index your vault, TF-IDF search from scratch, chunk + JSON export, argparse, logging, README, GitHub · **Python Forge boss**
 - [ ] **Wed Dec 23 (Day 12):** Big Project 1 *Jarvis Gateway*: FastAPI skeleton, Pydantic schemas, /health, API tests (HTTP & REST, API design)
 - [ ] **Thu Dec 24 (Day 13):** Big Project 1: /chat using your TTL cache + async client (mocked LLM), error formats, idempotency key
