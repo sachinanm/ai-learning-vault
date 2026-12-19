@@ -1,7 +1,7 @@
 ---
 type: find
-source: "Instagram reel, armancodes.ai (Google Drive PDF)"
-url: "https://drive.google.com/drive/folders/1XJOPKc_-hRInFBQPiszFEH6BWm_bW9tO"
+source: "armancodes.ai (screenshots shared by Sachin)"
+url: ""
 area: "Python"
 status: "this-week"
 created: "2026-12-19"
