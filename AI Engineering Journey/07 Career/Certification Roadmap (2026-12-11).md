@@ -35,6 +35,19 @@ Anthropic's proctored Claude certifications (Associate / Developer / Architect) 
 
 ---
 
+## 1b. Free Course Certificates (added 2026-12-20, checked same day)
+From the "5 free AI courses before 2027" reel. All five are free to take and the badge/certificate is free too (CS50's paid edX "verified" option is not needed). **Signal is low** compared with shipped projects and AWS certs: treat them as quick wins and LinkedIn posts, not resume headliners. Each one is on the dashboard calendar (`18-Events/`), placed so it never displaces the daily plan. Tick the box when earned.
+
+| ✔ | When | Course | Cost | Why / how |
+| :---: | :--- | :--- | :---: | :--- |
+| [ ] | **Sun Dec 27** · 1st, quick win | [Google Skills – Introduction to Generative AI](https://www.skills.google/course_templates/536) | Free badge | 45 min, introductory. Finish it, get the badge, write a short post. A warm-up on concepts you'll go deep on in Level 3 |
+| [ ] | **Sat Jan 9 + Sun Jan 10** · 2nd | [Anthropic Academy – AI Fluency](https://anthropic.skilljar.com/ai-fluency-framework-foundations) | Free certificate | ~4 h (2 h per day). Final assessment, then certificate of completion. Beginner-level: the Anthropic course that matters for your role is **Building with the Claude API** (Sun Jan 3 in the plan, used through Level 4 Jarvis work; Anthropic row above) |
+| [ ] | **Sat Mar 6 + Sat Mar 13** · after Level 4 | [OpenAI Academy – Build with AI (API pathway)](https://academy.openai.com) | Free certificate | ~5.5 h over 5 courses (scope, evals, agentic systems, RAG, performance). Need **80%+ on every assessment** for the pathway certificate. Placed after Levels 3–4 so it revises RAG, agents and evals you've already built |
+| [ ] | **Sundays Mar 14 – Apr 25** · after Level 4, optional | [Harvard CS50 AI](https://cs50.harvard.edu/ai/) | Free certificate | Best course of the five. 7 lectures + projects, one per Sunday, alongside ML Dojo (search, uncertainty, optimisation, learning, neural nets, language). Free CS50 certificate needs **70%+ on every project**; skip the paid edX verified certificate |
+| [ ] | **Sat Mar 20 + Sat Mar 27** · optional, low priority | [IBM SkillsBuild – Artificial Intelligence Fundamentals](https://skills.yourlearning.ibm.com/activity/PLAN-7913EE1DB030) | Free badge | ~10 h of beginner AI concepts, also offered in Hindi. Quizzes + final assessment, then a free Credly badge. Only if time allows; never list it above AWS or Anthropic |
+
+---
+
 ## 2. What to Remove / Keep on the Resume
 | Current | Decision |
 | :--- | :--- |
@@ -69,6 +82,7 @@ Anthropic's proctored Claude certifications (Associate / Developer / Architect) 
 - [Databricks — Generative AI Engineer Associate](https://www.databricks.com/learn/certification/genai-engineer-associate)
 - [NVIDIA — Generative AI LLMs Associate](https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/)
 - [Microsoft Learn — retired exams (AI-102)](https://learn.microsoft.com/en-us/credentials/retired-certification-exams)
+- Free courses (checked 2026-12-20): [OpenAI Academy courses (help centre)](https://help.openai.com/en/articles/20001270-openai-academy-courses) · [CS50 AI certificate](https://cs50.harvard.edu/ai/certificate/) · [IBM SkillsBuild AI Fundamentals badge](https://www.credly.com/org/ibm-skillsbuild/badge/artificial-intelligence-fundamentals) · [Anthropic Academy](https://www.anthropic.com/learn)
 - [Anthropic Partner Academy — certifications](https://anthropic-partners.skilljar.com/page/partner-certifications)
 
 ## Related
